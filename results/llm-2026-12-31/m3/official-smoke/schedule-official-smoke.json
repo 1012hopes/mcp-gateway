@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "suite": "smoke",
+    "seed": 20261231,
+    "repeats": 1,
+    "arms": [
+      "governed"
+    ],
+    "tasks": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05"
+    ],
+    "planned_runs": 5,
+    "gateway_config": "config/gateway-m3-smoke.json",
+    "tasks_dir": "tasks_smoke",
+    "checkers": "tasks_smoke/checkers.py",
+    "preregistration": "results/llm-2026-12-31/m3/M3-FREEZE.md"
+  },
+  "schedule": [
+    {
+      "order": 1,
+      "task_id": "s01",
+      "repeat": 1,
+      "arm": "governed"
+    },
+    {
+      "order": 2,
+      "task_id": "s02",
+      "repeat": 1,
+      "arm": "governed"
+    },
+    {
+      "order": 3,
+      "task_id": "s03",
+      "repeat": 1,
+      "arm": "governed"
+    },
+    {
+      "order": 4,
+      "task_id": "s04",
+      "repeat": 1,
+      "arm": "governed"
+    },
+    {
+      "order": 5,
+      "task_id": "s05",
+      "repeat": 1,
+      "arm": "governed"
+    }
+  ]
+}

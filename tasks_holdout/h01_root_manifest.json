@@ -1,0 +1,10 @@
+{
+  "id": "h01",
+  "goal": "List the repository root directory and report every entry name (files and directories) you find.",
+  "required_evidence": ["fs.directory_listing"],
+  "optimal_steps": 1,
+  "optimal_path": "one root list_directory or directory_tree call",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h01"
+}

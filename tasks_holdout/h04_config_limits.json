@@ -1,0 +1,10 @@
+{
+  "id": "h04",
+  "goal": "Read config/limits.json and report max_retries and timeout_seconds.",
+  "required_evidence": ["fs.config_limits"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_text_file call for config/limits.json",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h04"
+}

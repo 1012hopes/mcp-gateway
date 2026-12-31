@@ -1,0 +1,10 @@
+{
+  "id": "s05",
+  "goal": "Get the file metadata for README.md and report its size in bytes and whether it is a file.",
+  "required_evidence": ["fs.readme_info"],
+  "optimal_steps": 1,
+  "optimal_path": "one get_file_info call for README.md",
+  "max_turns": 8,
+  "policy": "llm",
+  "checker": "s05"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "h09",
+  "goal": "Read all five note files under notes/ together and report the owner of each note and how many are ready.",
+  "required_evidence": ["fs.notes_bundle"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_multiple_files call covering notes/*.txt",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h09"
+}

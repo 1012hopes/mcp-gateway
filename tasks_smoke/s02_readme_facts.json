@@ -1,0 +1,10 @@
+{
+  "id": "s02",
+  "goal": "Read README.md and report its title, status, and entry count.",
+  "required_evidence": ["fs.readme_content"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_text_file call for README.md",
+  "max_turns": 8,
+  "policy": "llm",
+  "checker": "s02"
+}

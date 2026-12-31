@@ -62,6 +62,77 @@
       "producers": ["sqlite.query"],
       "args": [{ "key": "sql", "op": "contains", "value": "from labels" }],
       "required_columns": ["label"]
+    },
+    "fs.directory_listing": {
+      "why": "A directory listing was returned by the official read-only filesystem server. The server returns human-readable lines in structured_content.content, so this evidence model can verify the producer and the content envelope only; task checkers verify the listed entries.",
+      "shapes": [["content"]],
+      "producers": ["fs.list_directory"]
+    },
+    "fs.readme_content": {
+      "why": "README.md content was delivered by a single-file read tool. The content envelope is the only shape the server exposes; argument predicate names the file so an unrelated read is not this fact.",
+      "shapes": [["content"]],
+      "producers": ["fs.read_text_file", "fs.read_file"],
+      "args": [{ "key": "path", "op": "contains", "value": "README.md" }]
+    },
+    "fs.notes_bundle": {
+      "why": "The notes directory files were requested together through read_multiple_files. This is a separate fact type from a single-file read because the multi-file tool is the domain's cross-file operation.",
+      "shapes": [["content"]],
+      "producers": ["fs.read_multiple_files"],
+      "args": [{ "key": "paths", "op": "contains", "value": "notes/" }]
+    },
+    "fs.note_alpha": {
+      "why": "A single note file (alpha.txt) was read through a single-file read tool. Argument predicate distinguishes it from other files without reading task expectations.",
+      "shapes": [["content"]],
+      "producers": ["fs.read_text_file", "fs.read_file"],
+      "args": [{ "key": "path", "op": "contains", "value": "alpha.txt" }]
+    },
+    "fs.readme_info": {
+      "why": "File metadata for README.md was requested through get_file_info. The content shape records a successful metadata response; the checker validates the reported fields.",
+      "shapes": [["content"]],
+      "producers": ["fs.get_file_info"],
+      "args": [{ "key": "path", "op": "contains", "value": "README.md" }]
+    },
+    "fs.config_limits": {
+      "why": "The limits configuration file was read through a single-file read tool. The path predicate identifies the configuration subject; the content envelope is all the server's structured output exposes.",
+      "shapes": [["content"]],
+      "producers": ["fs.read_text_file", "fs.read_file"],
+      "args": [{ "key": "path", "op": "contains", "value": "limits.json" }]
+    },
+    "fs.docs_search": {
+      "why": "A recursive search over docs was executed. Argument predicates require both the docs directory and a Markdown pattern, so a search elsewhere or for another extension is a different fact.",
+      "shapes": [["content"]],
+      "producers": ["fs.search_files"],
+      "args": [
+        { "key": "path", "op": "contains", "value": "docs" },
+        { "key": "pattern", "op": "contains", "value": "md" }
+      ]
+    },
+    "fs.docs_tree": {
+      "why": "The docs directory tree was requested through directory_tree. The tree operation is distinct from a flat listing; the checker parses the returned tree for counts.",
+      "shapes": [["content"]],
+      "producers": ["fs.directory_tree"],
+      "args": [{ "key": "path", "op": "contains", "value": "docs" }]
+    },
+    "fs.changelog_info": {
+      "why": "File metadata for CHANGELOG.md was requested through get_file_info. Argument predicate names the subject file; the checker verifies size and type.",
+      "shapes": [["content"]],
+      "producers": ["fs.get_file_info"],
+      "args": [{ "key": "path", "op": "contains", "value": "CHANGELOG.md" }]
+    },
+    "fs.multi_docs_bundle": {
+      "why": "Two named documents were read together through read_multiple_files. Two argument predicates on the paths list require both subjects to be present in the same multi-file request.",
+      "shapes": [["content"]],
+      "producers": ["fs.read_multiple_files"],
+      "args": [
+        { "key": "paths", "op": "contains", "value": "architecture.md" },
+        { "key": "paths", "op": "contains", "value": "runbook.md" }
+      ]
+    },
+    "fs.guide_content": {
+      "why": "The guide document was read through a single-file read tool. Path predicate identifies the guide; the checker verifies the referenced documents appear in the delivered content.",
+      "shapes": [["content"]],
+      "producers": ["fs.read_text_file", "fs.read_file"],
+      "args": [{ "key": "path", "op": "contains", "value": "guide.md" }]
     }
   }
 }

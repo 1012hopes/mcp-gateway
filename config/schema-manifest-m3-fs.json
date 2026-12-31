@@ -1,0 +1,15 @@
+{
+  "tools": {
+    "fs.directory_tree": "4eee606c081ec12ca817d5c7f2e3b778ca6bc95328c93e475a5cbb18eb36b1a5",
+    "fs.get_file_info": "797f862ddd67dc28a0669d8620011cce10b6d76d95daefaca105972ede55cba4",
+    "fs.list_allowed_directories": "c7611592e711cec0e3f9ad09d038dd68456efd4567ee5a77a73c708edab35213",
+    "fs.list_directory": "ae231f2c8829efc2146c2d25d88937aac79d354e53e71c98c522bf1527f35287",
+    "fs.list_directory_with_sizes": "2120a12f14b2c0d51452cc9a7fa147f195b46963d049b3689fd7cdd6c3a36db0",
+    "fs.read_file": "c7bb0aee8ad3b42e101999e3c454c0d65ca8ce0306fa12d318945fdcba642f4a",
+    "fs.read_media_file": "fb69181adc8698c71dafd1c0030df016ada07439ffe3c3cf777beb751d7ca5aa",
+    "fs.read_multiple_files": "bb5951bd152204c4c0c8bbbb5361328892e819c9267f6450756ab5d6f264a8ff",
+    "fs.read_text_file": "8cf0447bc4b150ef56679cd089790d6b334e546790582008599afe1de7ccc34b",
+    "fs.search_files": "34728997edad636c74ab778b914ab9aba3ce2d1bd7f06bed6cc5e047cd7094df"
+  },
+  "version": 1
+}

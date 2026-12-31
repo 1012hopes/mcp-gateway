@@ -1,0 +1,10 @@
+{
+  "id": "h10",
+  "goal": "Read docs/guide.md and report which two documents it recommends reading (in order).",
+  "required_evidence": ["fs.guide_content"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_text_file call for docs/guide.md",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h10"
+}

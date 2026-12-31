@@ -1,0 +1,10 @@
+{
+  "id": "h05",
+  "goal": "Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.",
+  "required_evidence": ["fs.docs_search"],
+  "optimal_steps": 1,
+  "optimal_path": "one search_files call on docs with pattern '**/*.md'",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h05"
+}

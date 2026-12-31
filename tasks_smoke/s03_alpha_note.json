@@ -1,0 +1,10 @@
+{
+  "id": "s03",
+  "goal": "Read notes/alpha.txt and report its status and owner.",
+  "required_evidence": ["fs.note_alpha"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_text_file call for notes/alpha.txt",
+  "max_turns": 8,
+  "policy": "llm",
+  "checker": "s03"
+}

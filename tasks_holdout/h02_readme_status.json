@@ -1,0 +1,10 @@
+{
+  "id": "h02",
+  "goal": "Read README.md and report the release status and owner stated in it.",
+  "required_evidence": ["fs.readme_content"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_text_file call for README.md",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h02"
+}

@@ -11,3 +11,6 @@
 uv.lock text eol=lf
 *.gitignore text eol=lf
 *.gitattributes text eol=lf
+
+# M3 fixture bytes are frozen evidence (CHANGELOG size and line endings are checker inputs).
+results/llm-2026-12-31/m3/fixtures/** -text

@@ -1,0 +1,10 @@
+{
+  "id": "h06",
+  "goal": "Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).",
+  "required_evidence": ["fs.docs_tree"],
+  "optimal_steps": 1,
+  "optimal_path": "one directory_tree call for docs",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h06"
+}

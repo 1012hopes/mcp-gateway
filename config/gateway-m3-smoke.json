@@ -1,0 +1,27 @@
+{
+  "gateway": {
+    "name": "mcp-gateway-m3-smoke",
+    "trace_dir": "traces/runs",
+    "model_id": "mcp-gateway-m3",
+    "schema_manifest": "config/schema-manifest-m3-fs.json",
+    "gating": {
+      "enabled": true,
+      "k": 5,
+      "m": 10,
+      "index": "enriched"
+    }
+  },
+  "upstreams": [
+    {
+      "name": "fs",
+      "command": "node",
+      "args": [
+        "var/m3-official/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+        "--read-only",
+        "results/llm-2026-12-31/m3/fixtures/fs-smoke"
+      ],
+      "cwd": "{root}",
+      "call_timeout_s": 30
+    }
+  ]
+}

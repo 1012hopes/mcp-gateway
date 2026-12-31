@@ -1,0 +1,10 @@
+{
+  "id": "h08",
+  "goal": "Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.",
+  "required_evidence": ["fs.multi_docs_bundle"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_multiple_files call covering both docs",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h08"
+}

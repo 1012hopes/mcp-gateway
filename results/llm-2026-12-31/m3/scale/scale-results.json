@@ -1,0 +1,494 @@
+{
+  "tokenizer": {
+    "name": "tiktoken cl100k_base (OpenAI BPE encoding, real tokenizer)",
+    "package": "tiktoken",
+    "version": "0.12.0",
+    "note": "Not DeepSeek's tokenizer; used only for schema size token counts, clearly labelled."
+  },
+  "definition": {
+    "k": 5,
+    "m": 10,
+    "index": "enriched",
+    "accuracy_at_k": "share of turns in the recorded 20-task deterministic call stream whose chosen tool is inside the K=5 offered window",
+    "schema_serialization": "json.dumps(entry.to_mcp().model_dump(mode='json'), ensure_ascii=False) (default separators)",
+    "chars": "Python len of that serialized JSON string",
+    "bytes": "UTF-8 byte length of that serialized JSON string",
+    "tokens": "len(cl100k_base.encode(serialized JSON))",
+    "cold_start": "turn 1 of each task shows the full catalogue (Selector cold_start=True)",
+    "amortized_total": "sum of offered schema tokens/chars/bytes over all turns (including cold start), divided by number of tasks and number of turns",
+    "synthetic_label": "all tools named synth.* with description 'Synthetic distractor tool ... no real upstream exists'; base 30 tools are real config/gateway.json catalogue"
+  },
+  "base_tool_count": 30,
+  "tasks": [
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10",
+    "t11",
+    "t12",
+    "t13",
+    "t14",
+    "t15",
+    "t16",
+    "t17",
+    "t18",
+    "t19",
+    "t20"
+  ],
+  "recorded_calls": 89,
+  "catalogs": {
+    "30": {
+      "tool_count": 30,
+      "synthetic_count": 0,
+      "real_count": 30,
+      "accuracy_at_5": {
+        "hits": 89,
+        "calls": 89,
+        "value": 1.0
+      },
+      "warm_accuracy_at_5": {
+        "hits": 69,
+        "warm_calls": 69,
+        "value": 1.0
+      },
+      "per_task": {
+        "t01": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t02": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t03": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t04": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t05": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t06": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t07": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t08": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t09": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t10": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t11": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t12": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t13": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t14": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t15": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t16": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t17": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t18": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t19": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t20": {
+          "hits": 7,
+          "calls": 7
+        }
+      },
+      "window_size": {
+        "k": 5,
+        "mean_warm": 5.608695652173913,
+        "median_warm": 5.0,
+        "iqr_warm": [
+          5.0,
+          6.0
+        ],
+        "min_warm": 5,
+        "max_warm": 7
+      },
+      "schema_full_catalog": {
+        "chars": 14578,
+        "bytes": 14584,
+        "tokens": 3639
+      },
+      "offered_schema": {
+        "cold_start_turns": 20,
+        "cold_start_mean": {
+          "chars": 14578.0,
+          "bytes": 14584.0,
+          "tokens": 3639.0
+        },
+        "warm_turns": 69,
+        "warm_mean_per_turn": {
+          "chars": 2109.782608695652,
+          "bytes": 2110.0434782608695,
+          "tokens": 567.0434782608696
+        },
+        "total_all_turns": {
+          "turns": 89,
+          "chars": 437135,
+          "bytes": 437273,
+          "tokens": 111906
+        },
+        "amortized_total": {
+          "per_task_chars": 21856.75,
+          "per_task_bytes": 21863.65,
+          "per_task_tokens": 5595.3,
+          "per_turn_chars": 4911.6292134831465,
+          "per_turn_bytes": 4913.179775280899,
+          "per_turn_tokens": 1257.370786516854
+        },
+        "cold_start_plus_warm_identity": {
+          "cold_total_chars": 291560,
+          "cold_total_bytes": 291680,
+          "cold_total_tokens": 72780,
+          "warm_total_chars": 145575,
+          "warm_total_bytes": 145593,
+          "warm_total_tokens": 39126
+        }
+      }
+    },
+    "100": {
+      "tool_count": 100,
+      "synthetic_count": 70,
+      "real_count": 30,
+      "accuracy_at_5": {
+        "hits": 88,
+        "calls": 89,
+        "value": 0.9887640449438202
+      },
+      "warm_accuracy_at_5": {
+        "hits": 68,
+        "warm_calls": 69,
+        "value": 0.9855072463768116
+      },
+      "per_task": {
+        "t01": {
+          "hits": 3,
+          "calls": 4
+        },
+        "t02": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t03": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t04": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t05": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t06": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t07": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t08": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t09": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t10": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t11": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t12": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t13": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t14": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t15": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t16": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t17": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t18": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t19": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t20": {
+          "hits": 7,
+          "calls": 7
+        }
+      },
+      "window_size": {
+        "k": 5,
+        "mean_warm": 5.579710144927536,
+        "median_warm": 6.0,
+        "iqr_warm": [
+          5.0,
+          6.0
+        ],
+        "min_warm": 5,
+        "max_warm": 7
+      },
+      "schema_full_catalog": {
+        "chars": 49709,
+        "bytes": 49715,
+        "tokens": 12495
+      },
+      "offered_schema": {
+        "cold_start_turns": 20,
+        "cold_start_mean": {
+          "chars": 49709.0,
+          "bytes": 49715.0,
+          "tokens": 12495.0
+        },
+        "warm_turns": 69,
+        "warm_mean_per_turn": {
+          "chars": 2091.7391304347825,
+          "bytes": 2091.8260869565215,
+          "tokens": 561.0289855072464
+        },
+        "total_all_turns": {
+          "turns": 89,
+          "chars": 1138510,
+          "bytes": 1138636,
+          "tokens": 288611
+        },
+        "amortized_total": {
+          "per_task_chars": 56925.5,
+          "per_task_bytes": 56931.8,
+          "per_task_tokens": 14430.55,
+          "per_turn_chars": 12792.247191011236,
+          "per_turn_bytes": 12793.662921348314,
+          "per_turn_tokens": 3242.820224719101
+        },
+        "cold_start_plus_warm_identity": {
+          "cold_total_chars": 994180,
+          "cold_total_bytes": 994300,
+          "cold_total_tokens": 249900,
+          "warm_total_chars": 144330,
+          "warm_total_bytes": 144336,
+          "warm_total_tokens": 38711
+        }
+      }
+    },
+    "300": {
+      "tool_count": 300,
+      "synthetic_count": 270,
+      "real_count": 30,
+      "accuracy_at_5": {
+        "hits": 88,
+        "calls": 89,
+        "value": 0.9887640449438202
+      },
+      "warm_accuracy_at_5": {
+        "hits": 68,
+        "warm_calls": 69,
+        "value": 0.9855072463768116
+      },
+      "per_task": {
+        "t01": {
+          "hits": 3,
+          "calls": 4
+        },
+        "t02": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t03": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t04": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t05": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t06": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t07": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t08": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t09": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t10": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t11": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t12": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t13": {
+          "hits": 3,
+          "calls": 3
+        },
+        "t14": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t15": {
+          "hits": 4,
+          "calls": 4
+        },
+        "t16": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t17": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t18": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t19": {
+          "hits": 7,
+          "calls": 7
+        },
+        "t20": {
+          "hits": 7,
+          "calls": 7
+        }
+      },
+      "window_size": {
+        "k": 5,
+        "mean_warm": 5.6521739130434785,
+        "median_warm": 6.0,
+        "iqr_warm": [
+          5.0,
+          6.0
+        ],
+        "min_warm": 5,
+        "max_warm": 7
+      },
+      "schema_full_catalog": {
+        "chars": 149875,
+        "bytes": 149881,
+        "tokens": 37764
+      },
+      "offered_schema": {
+        "cold_start_turns": 20,
+        "cold_start_mean": {
+          "chars": 149875.0,
+          "bytes": 149881.0,
+          "tokens": 37764.0
+        },
+        "warm_turns": 69,
+        "warm_mean_per_turn": {
+          "chars": 2109.855072463768,
+          "bytes": 2109.942028985507,
+          "tokens": 564.9855072463768
+        },
+        "total_all_turns": {
+          "turns": 89,
+          "chars": 3143080,
+          "bytes": 3143206,
+          "tokens": 794264
+        },
+        "amortized_total": {
+          "per_task_chars": 157154.0,
+          "per_task_bytes": 157160.3,
+          "per_task_tokens": 39713.2,
+          "per_turn_chars": 35315.50561797753,
+          "per_turn_bytes": 35316.92134831461,
+          "per_turn_tokens": 8924.314606741573
+        },
+        "cold_start_plus_warm_identity": {
+          "cold_total_chars": 2997500,
+          "cold_total_bytes": 2997620,
+          "cold_total_tokens": 755280,
+          "warm_total_chars": 145580,
+          "warm_total_bytes": 145586,
+          "warm_total_tokens": 38984
+        }
+      }
+    }
+  }
+}

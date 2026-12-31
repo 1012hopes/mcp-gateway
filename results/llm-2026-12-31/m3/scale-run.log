@@ -1,0 +1,144 @@
+gateway 0.11.0 | run=scale-t01-00c23a | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t01-00c23a.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "scale-t01-00c23a", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+  stream t01: 4 calls, halted
+gateway 0.11.0 | run=scale-t02-a3c7ac | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t02-a3c7ac.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "scale-t02-a3c7ac", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+  stream t02: 7 calls, halted
+gateway 0.11.0 | run=scale-t03-1965e5 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t03-1965e5.jsonl
+task: t03 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which releases were breaking changes, and when was each published?
+--- {"run_id": "scale-t03-1965e5", "task_id": "t03", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+  stream t03: 3 calls, halted
+gateway 0.11.0 | run=scale-t04-882f88 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t04-882f88.jsonl
+task: t04 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: How many commits touch 1012hopes/mcp-gateway, and who authored them?
+--- {"run_id": "scale-t04-882f88", "task_id": "t04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+  stream t04: 3 calls, halted
+gateway 0.11.0 | run=scale-t05-975a5e | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t05-975a5e.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+--- {"run_id": "scale-t05-975a5e", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+  stream t05: 3 calls, halted
+gateway 0.11.0 | run=scale-t06-b87786 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t06-b87786.jsonl
+task: t06 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Who maintains maximhq/bifrost, in what role, and since when?
+--- {"run_id": "scale-t06-b87786", "task_id": "t06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+  stream t06: 3 calls, halted
+gateway 0.11.0 | run=scale-t07-2972d2 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t07-2972d2.jsonl
+task: t07 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.scans, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: What did the most recent security scan find in IBM/mcp-context-forge, and how severe is it?
+--- {"run_id": "scale-t07-2972d2", "task_id": "t07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.scans", "sql.schema"], "missing": []}
+  stream t07: 3 calls, halted
+gateway 0.11.0 | run=scale-t08-2deebd | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t08-2deebd.jsonl
+task: t08 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which labels are attached to incident 2?
+--- {"run_id": "scale-t08-2deebd", "task_id": "t08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+  stream t08: 3 calls, halted
+gateway 0.11.0 | run=scale-t09-09df2b | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t09-09df2b.jsonl
+task: t09 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Name the three most-starred repos and the language of each.
+--- {"run_id": "scale-t09-09df2b", "task_id": "t09", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.repos", "sql.schema"], "missing": []}
+  stream t09: 3 calls, halted
+gateway 0.11.0 | run=scale-t10-b9f13a | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t10-b9f13a.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "scale-t10-b9f13a", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+  stream t10: 4 calls, halted
+gateway 0.11.0 | run=scale-t11-b8ec30 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t11-b8ec30.jsonl
+task: t11 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have a maintainer whose role is 'triage'?
+--- {"run_id": "scale-t11-b8ec30", "task_id": "t11", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+  stream t11: 3 calls, halted
+gateway 0.11.0 | run=scale-t12-36b4fb | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t12-36b4fb.jsonl
+task: t12 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the sev1 and sev2 incidents together with the language of each affected repo.
+--- {"run_id": "scale-t12-36b4fb", "task_id": "t12", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+  stream t12: 4 calls, halted
+gateway 0.11.0 | run=scale-t13-99c968 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t13-99c968.jsonl
+task: t13 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which commits landed after 2026-04-25, and on which repos?
+--- {"run_id": "scale-t13-99c968", "task_id": "t13", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+  stream t13: 3 calls, halted
+gateway 0.11.0 | run=scale-t14-736caa | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t14-736caa.jsonl
+task: t14 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Does 1012hopes/mcp-gateway have a v0.9.0 release, and how many stars does the repo have?
+--- {"run_id": "scale-t14-736caa", "task_id": "t14", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.releases", "sql.rows.repos", "sql.schema"], "missing": []}
+  stream t14: 4 calls, halted
+gateway 0.11.0 | run=scale-t15-14ab69 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t15-14ab69.jsonl
+task: t15 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have no open incident?
+--- {"run_id": "scale-t15-14ab69", "task_id": "t15", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+  stream t15: 4 calls, halted
+gateway 0.11.0 | run=scale-t16-c3f4e6 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t16-c3f4e6.jsonl
+task: t16 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents carry the label 'needs-triage'? If none do, say so.
+--- {"run_id": "scale-t16-c3f4e6", "task_id": "t16", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+  stream t16: 7 calls, halted
+gateway 0.11.0 | run=scale-t17-d4d3d1 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t17-d4d3d1.jsonl
+task: t17 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo depends on 'left-pad', and is that dependency pinned? If no repo does, say so.
+--- {"run_id": "scale-t17-d4d3d1", "task_id": "t17", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+  stream t17: 7 calls, halted
+gateway 0.11.0 | run=scale-t18-f399ad | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t18-f399ad.jsonl
+task: t18 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo published release v9.9.9, and was it breaking? If no repo did, say so.
+--- {"run_id": "scale-t18-f399ad", "task_id": "t18", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+  stream t18: 7 calls, halted
+gateway 0.11.0 | run=scale-t19-883148 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t19-883148.jsonl
+task: t19 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos does maintainer 'nobody' look after? If that handle is unknown, say so.
+--- {"run_id": "scale-t19-883148", "task_id": "t19", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+  stream t19: 7 calls, halted
+gateway 0.11.0 | run=scale-t20-9b0a85 | E:\mcp-gateway\results\llm-2026-12-31\m3\scale\deterministic-traces\scale-t20-9b0a85.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "scale-t20-9b0a85", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+  stream t20: 7 calls, halted
+catalog=30 Accuracy@5=89/89=1.000 warm=69/69=1.000 warm_mean_tokens=567.0 total_schema_tokens=111906 amortized_per_task=5595.3
+catalog=100 Accuracy@5=88/89=0.989 warm=68/69=0.986 warm_mean_tokens=561.0 total_schema_tokens=288611 amortized_per_task=14430.5
+catalog=300 Accuracy@5=88/89=0.989 warm=68/69=0.986 warm_mean_tokens=565.0 total_schema_tokens=794264 amortized_per_task=39713.2
+wrote results\llm-2026-12-31\m3\scale\scale-results.json

@@ -1,0 +1,10 @@
+{
+  "id": "s04",
+  "goal": "Use read_multiple_files to read notes/alpha.txt and notes/beta.txt together and report the status and owner of each.",
+  "required_evidence": ["fs.notes_bundle"],
+  "optimal_steps": 1,
+  "optimal_path": "one read_multiple_files call covering alpha.txt and beta.txt",
+  "max_turns": 8,
+  "policy": "llm",
+  "checker": "s04"
+}

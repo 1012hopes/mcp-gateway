@@ -1,0 +1,10 @@
+{
+  "id": "h07",
+  "goal": "Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.",
+  "required_evidence": ["fs.changelog_info"],
+  "optimal_steps": 1,
+  "optimal_path": "one get_file_info call for CHANGELOG.md",
+  "max_turns": 10,
+  "policy": "llm",
+  "checker": "h07"
+}

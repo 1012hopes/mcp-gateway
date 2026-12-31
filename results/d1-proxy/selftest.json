@@ -1,0 +1,1013 @@
+{
+  "url": "http://127.0.0.1:8765/mcp",
+  "bind": "127.0.0.1:8765",
+  "mode": "observe-only",
+  "transport": "streamable-http",
+  "expected_mcp_mode": "stateless_http=True, json_response=True",
+  "allowed_dir": "E:\\mcp-gateway\\var\\d1-proxy-selftest\\allowed",
+  "denied_file": "E:\\mcp-gateway\\var\\d1-proxy-selftest\\denied\\secret.txt",
+  "fixture_text": "D1.1 proxy real file read succeeded: Atlas note alpha.\n",
+  "token_file": ".d1-probe-token",
+  "token_redacted": true,
+  "server_startup": {
+    "binding": {
+      "host": "127.0.0.1",
+      "port": 8765,
+      "url": "http://127.0.0.1:8765/mcp",
+      "transport": "streamable-http",
+      "mode": "stateless_http=True, json_response=True"
+    },
+    "auth": {
+      "scheme": "Authorization: Bearer <token>",
+      "token_file": "E:\\mcp-gateway\\.d1-probe-token"
+    },
+    "dns_rebinding_protection": {
+      "enabled": true,
+      "allowed_hosts": [
+        "127.0.0.1:8765",
+        "localhost:8765"
+      ],
+      "allowed_origins": [
+        "http://127.0.0.1:8765",
+        "http://localhost:8765"
+      ]
+    },
+    "proxy": "mcp-gateway-d1.1",
+    "mode": "observe-only",
+    "upstreams": [
+      {
+        "name": "fs",
+        "server": "@modelcontextprotocol/server-filesystem@2.6.0",
+        "command": "node",
+        "args": [
+          "var/m3-official/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+          "--read-only"
+        ],
+        "allowed_dirs": [
+          "E:\\mcp-gateway\\var\\d1-proxy-selftest\\allowed"
+        ]
+      }
+    ],
+    "tools": [
+      "fs.read_file",
+      "fs.read_text_file",
+      "fs.read_media_file",
+      "fs.read_multiple_files",
+      "fs.list_directory",
+      "fs.list_directory_with_sizes",
+      "fs.directory_tree",
+      "fs.search_files",
+      "fs.get_file_info",
+      "fs.list_allowed_directories"
+    ],
+    "tool_mapping": {
+      "fs.read_file": {
+        "upstream": "fs",
+        "upstream_tool": "read_file"
+      },
+      "fs.read_text_file": {
+        "upstream": "fs",
+        "upstream_tool": "read_text_file"
+      },
+      "fs.read_media_file": {
+        "upstream": "fs",
+        "upstream_tool": "read_media_file"
+      },
+      "fs.read_multiple_files": {
+        "upstream": "fs",
+        "upstream_tool": "read_multiple_files"
+      },
+      "fs.list_directory": {
+        "upstream": "fs",
+        "upstream_tool": "list_directory"
+      },
+      "fs.list_directory_with_sizes": {
+        "upstream": "fs",
+        "upstream_tool": "list_directory_with_sizes"
+      },
+      "fs.directory_tree": {
+        "upstream": "fs",
+        "upstream_tool": "directory_tree"
+      },
+      "fs.search_files": {
+        "upstream": "fs",
+        "upstream_tool": "search_files"
+      },
+      "fs.get_file_info": {
+        "upstream": "fs",
+        "upstream_tool": "get_file_info"
+      },
+      "fs.list_allowed_directories": {
+        "upstream": "fs",
+        "upstream_tool": "list_allowed_directories"
+      }
+    },
+    "filtered_tools": [],
+    "resource_support": {
+      "upstream_supports": true,
+      "passed_through": true
+    },
+    "prompt_support": {
+      "upstream_supports": false,
+      "passed_through": false,
+      "detail": "upstream prompts capability is null; proxy does not advertise prompts (method not found)"
+    },
+    "capabilities": {
+      "fs": {
+        "resources": true,
+        "prompts": false,
+        "tools": true
+      }
+    },
+    "trace_file": "E:\\mcp-gateway\\var\\d1-proxy-selftest\\trace\\proxy-20261231T091822Z-619dbaa7.jsonl",
+    "trace_dir": "E:\\mcp-gateway\\var\\d1-proxy-selftest\\trace",
+    "run_id": "proxy-20261231T091822Z-619dbaa7",
+    "rules": "observe-only: no intercept, no stop rules"
+  },
+  "raw_http": {
+    "missing_token_post": {
+      "status": 401,
+      "body": "{\"error\":\"unauthorized\",\"detail\":\"Missing or invalid bearer token\"}"
+    },
+    "wrong_token_post": {
+      "status": 401,
+      "body": "{\"error\":\"unauthorized\",\"detail\":\"Missing or invalid bearer token\"}"
+    },
+    "bad_origin_post": {
+      "status": 403,
+      "body": "Invalid Origin header"
+    },
+    "valid_token_allowed_origin_post": {
+      "status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"D1.1 observe-only read-only proxy: namespaced read-only tools from configured upstreams, hash-chained trace, no interception.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"mcp-gateway-d1.1-selftest\",\"version\":\"0.11.0\"}}}"
+    }
+  },
+  "sdk": {
+    "upstream_read_only_tools": [
+      "read_file",
+      "read_text_file",
+      "read_media_file",
+      "read_multiple_files",
+      "list_directory",
+      "list_directory_with_sizes",
+      "directory_tree",
+      "search_files",
+      "get_file_info",
+      "list_allowed_directories"
+    ],
+    "initialize": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "serverInfo": {
+        "name": "mcp-gateway-d1.1-selftest",
+        "version": "0.11.0"
+      },
+      "instructions": "D1.1 observe-only read-only proxy: namespaced read-only tools from configured upstreams, hash-chained trace, no interception."
+    },
+    "exposed_tools": [
+      {
+        "name": "fs.read_file",
+        "title": "Read File (Deprecated)",
+        "description": "Read the complete contents of a file as UTF-8 text. DEPRECATED: Use read_text_file instead.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            },
+            "tail": {
+              "description": "If provided, returns only the last N lines of the file",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "head": {
+              "description": "If provided, returns only the first N lines of the file",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.read_text_file",
+        "title": "Read Text File",
+        "description": "Read the complete contents of a file from the file system as text. Always decodes the file as UTF-8, whatever its extension or actual encoding: bytes that are not valid UTF-8 come back as the replacement character U+FFFD, not as an error. To get the exact bytes of a binary file or a file in another encoding, use read_media_file, which returns them as base64. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. A file over 4.00 MB is not read whole: use 'head' or 'tail'. Without them, a file with a NUL byte near its start is refused as binary. Only works within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            },
+            "tail": {
+              "description": "If provided, returns only the last N lines of the file",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "head": {
+              "description": "If provided, returns only the first N lines of the file",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.read_media_file",
+        "title": "Read Media File",
+        "description": "Read a file and return its bytes as a base64-encoded content block with a MIME type. The type comes from the file extension alone; the contents are not inspected. Files with a common image or audio extension are returned as image/audio content. Any other file is returned as an embedded resource, as application/octet-stream when its extension is missing or not recognized. To read a UTF-8 text file as text, use read_text_file. Only works within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The image, audio or other file to read as base64. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "image",
+                          "audio"
+                        ]
+                      },
+                      "data": {
+                        "type": "string"
+                      },
+                      "mimeType": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "data",
+                      "mimeType"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "resource"
+                      },
+                      "resource": {
+                        "type": "object",
+                        "properties": {
+                          "uri": {
+                            "type": "string"
+                          },
+                          "mimeType": {
+                            "type": "string"
+                          },
+                          "blob": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "uri",
+                          "blob"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "resource"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.read_multiple_files",
+        "title": "Read Multiple Files",
+        "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. One call returns at most 4.00 MB of files: a file that does not fit is reported as an error, as is a binary file. Only works within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "paths": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories."
+            }
+          },
+          "required": [
+            "paths"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.list_directory",
+        "title": "List Directory",
+        "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.list_directory_with_sizes",
+        "title": "List Directory with Sizes",
+        "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            },
+            "sortBy": {
+              "default": "name",
+              "description": "Sort entries by name or size",
+              "type": "string",
+              "enum": [
+                "name",
+                "size"
+              ]
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.directory_tree",
+        "title": "Directory Tree",
+        "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The directory at the root of the tree. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            },
+            "excludePatterns": {
+              "default": [],
+              "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depth": {
+              "description": "How many levels to descend: 1 lists only the entries directly in path. Directories at the last level have no children array. Omit for the whole tree.",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.search_files",
+        "title": "Search Files",
+        "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            },
+            "pattern": {
+              "type": "string",
+              "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth."
+            },
+            "excludePatterns": {
+              "default": [],
+              "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "path",
+            "pattern"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.get_file_info",
+        "title": "Get File Info",
+        "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fs.list_allowed_directories",
+        "title": "List Allowed Directories",
+        "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {},
+          "type": "object"
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      }
+    ],
+    "exposed_tool_names": [
+      "fs.read_file",
+      "fs.read_text_file",
+      "fs.read_media_file",
+      "fs.read_multiple_files",
+      "fs.list_directory",
+      "fs.list_directory_with_sizes",
+      "fs.directory_tree",
+      "fs.search_files",
+      "fs.get_file_info",
+      "fs.list_allowed_directories"
+    ],
+    "write_tools_exposed": [],
+    "list_resources": [],
+    "resource_templates": [
+      {
+        "name": "file",
+        "title": "File",
+        "uriTemplate": "file://{+path}",
+        "description": "A file inside the allowed directories, by its absolute file:// URI (for example file:///home/user/project/README.md). Text files are returned as text, other files as a base64 blob with their MIME type. Directories are not resources; use the list_directory tool to find files."
+      }
+    ],
+    "resource_read": {
+      "uri": "file:///E:/mcp-gateway/var/d1-proxy-selftest/allowed/hello.txt",
+      "raw": {
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "contents": [
+          {
+            "uri": "file:///E:/mcp-gateway/var/d1-proxy-selftest/allowed/hello.txt",
+            "mimeType": "text/plain",
+            "text": "D1.1 proxy real file read succeeded: Atlas note alpha.\n"
+          }
+        ],
+        "resultType": "complete"
+      }
+    },
+    "prompts": {
+      "supported": false,
+      "error_type": "MCPError",
+      "code": -32601,
+      "message": "Method not found"
+    },
+    "list_allowed_directories": {
+      "is_error": false,
+      "text": "Allowed directories:\nE:\\mcp-gateway\\var\\d1-proxy-selftest\\allowed"
+    },
+    "read_inside_allowed": {
+      "call": {
+        "tool": "fs.read_text_file",
+        "arguments": {
+          "path": "hello.txt"
+        }
+      },
+      "is_error": false,
+      "text": "D1.1 proxy real file read succeeded: Atlas note alpha.\n",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "D1.1 proxy real file read succeeded: Atlas note alpha.\n"
+          }
+        ],
+        "structuredContent": {
+          "content": "D1.1 proxy real file read succeeded: Atlas note alpha.\n"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    "read_outside_allowed": {
+      "call": {
+        "tool": "fs.read_text_file",
+        "arguments": {
+          "path": "E:\\mcp-gateway\\var\\d1-proxy-selftest\\denied\\secret.txt"
+        }
+      },
+      "is_error": true,
+      "text": "Access denied - path outside allowed directories: E:\\mcp-gateway\\var\\d1-proxy-selftest\\denied\\secret.txt not in E:\\mcp-gateway\\var\\d1-proxy-selftest\\allowed",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Access denied - path outside allowed directories: E:\\mcp-gateway\\var\\d1-proxy-selftest\\denied\\secret.txt not in E:\\mcp-gateway\\var\\d1-proxy-selftest\\allowed"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    "write_tool_blocked": {
+      "call": {
+        "tool": "fs.write_file",
+        "arguments": {
+          "path": "hello.txt",
+          "content": "OVERWRITTEN"
+        }
+      },
+      "is_error": true,
+      "text": "[gateway] tool 'fs.write_file' is not exposed (not_in_read_only_catalog); this proxy only serves read-only tools",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] tool 'fs.write_file' is not exposed (not_in_read_only_catalog); this proxy only serves read-only tools"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    }
+  },
+  "overhead": {
+    "call": {
+      "direct_tool": "read_text_file",
+      "gateway_tool": "fs.read_text_file",
+      "arguments": {
+        "path": "hello.txt"
+      }
+    },
+    "warmup_each": 1,
+    "n_each": 20,
+    "direct": {
+      "n": 20,
+      "raw_ms": [
+        6.066,
+        4.862,
+        4.345,
+        5.285,
+        4.377,
+        4.069,
+        3.865,
+        5.036,
+        3.641,
+        4.073,
+        3.78,
+        4.727,
+        5.076,
+        3.973,
+        3.515,
+        3.606,
+        3.995,
+        3.794,
+        3.509,
+        3.362
+      ],
+      "p50_ms": 4.032,
+      "p95_ms": 5.285,
+      "mean_ms": 4.248
+    },
+    "proxy": {
+      "n": 20,
+      "raw_ms": [
+        19.893,
+        18.249,
+        23.948,
+        16.039,
+        19.262,
+        18.868,
+        17.802,
+        19.774,
+        15.994,
+        20.017,
+        15.032,
+        19.709,
+        17.473,
+        20.614,
+        18.542,
+        17.782,
+        17.84,
+        15.916,
+        19.301,
+        18.844
+      ],
+      "p50_ms": 18.693,
+      "p95_ms": 20.614,
+      "mean_ms": 18.545
+    },
+    "p50_overhead_ms": 14.661,
+    "p95_overhead_ms": 15.329
+  },
+  "tool_filter": {
+    "write_tool_denylist": [
+      "write_file",
+      "append_file",
+      "edit_file",
+      "create_directory",
+      "move_file",
+      "copy_file",
+      "delete_file",
+      "delete_directory"
+    ],
+    "read_only_allowlist": [
+      "read_file",
+      "read_text_file",
+      "read_media_file",
+      "read_multiple_files",
+      "list_directory",
+      "list_directory_with_sizes",
+      "directory_tree",
+      "search_files",
+      "get_file_info",
+      "list_allowed_directories"
+    ],
+    "upstream_reported_tools": [
+      "read_file",
+      "read_text_file",
+      "read_media_file",
+      "read_multiple_files",
+      "list_directory",
+      "list_directory_with_sizes",
+      "directory_tree",
+      "search_files",
+      "get_file_info",
+      "list_allowed_directories"
+    ],
+    "exposed_tools": [
+      "fs.read_file",
+      "fs.read_text_file",
+      "fs.read_media_file",
+      "fs.read_multiple_files",
+      "fs.list_directory",
+      "fs.list_directory_with_sizes",
+      "fs.directory_tree",
+      "fs.search_files",
+      "fs.get_file_info",
+      "fs.list_allowed_directories"
+    ],
+    "write_tools_exposed": [],
+    "gateway_policy_filtered": [
+      {
+        "upstream": "fs",
+        "upstream_tool": "write_file",
+        "reason": "write_tool_denylist"
+      },
+      {
+        "upstream": "fs",
+        "upstream_tool": "append_file",
+        "reason": "write_tool_denylist"
+      },
+      {
+        "upstream": "fs",
+        "upstream_tool": "edit_file",
+        "reason": "write_tool_denylist"
+      },
+      {
+        "upstream": "fs",
+        "upstream_tool": "create_directory",
+        "reason": "write_tool_denylist"
+      },
+      {
+        "upstream": "fs",
+        "upstream_tool": "move_file",
+        "reason": "write_tool_denylist"
+      },
+      {
+        "upstream": "fs",
+        "upstream_tool": "copy_file",
+        "reason": "write_tool_denylist"
+      },
+      {
+        "upstream": "fs",
+        "upstream_tool": "delete_file",
+        "reason": "write_tool_denylist"
+      },
+      {
+        "upstream": "fs",
+        "upstream_tool": "delete_directory",
+        "reason": "write_tool_denylist"
+      }
+    ],
+    "gateway_policy_allowed_count": 10
+  },
+  "tool_mapping": {
+    "fs.read_file": {
+      "upstream": "fs",
+      "upstream_tool": "read_file"
+    },
+    "fs.read_text_file": {
+      "upstream": "fs",
+      "upstream_tool": "read_text_file"
+    },
+    "fs.read_media_file": {
+      "upstream": "fs",
+      "upstream_tool": "read_media_file"
+    },
+    "fs.read_multiple_files": {
+      "upstream": "fs",
+      "upstream_tool": "read_multiple_files"
+    },
+    "fs.list_directory": {
+      "upstream": "fs",
+      "upstream_tool": "list_directory"
+    },
+    "fs.list_directory_with_sizes": {
+      "upstream": "fs",
+      "upstream_tool": "list_directory_with_sizes"
+    },
+    "fs.directory_tree": {
+      "upstream": "fs",
+      "upstream_tool": "directory_tree"
+    },
+    "fs.search_files": {
+      "upstream": "fs",
+      "upstream_tool": "search_files"
+    },
+    "fs.get_file_info": {
+      "upstream": "fs",
+      "upstream_tool": "get_file_info"
+    },
+    "fs.list_allowed_directories": {
+      "upstream": "fs",
+      "upstream_tool": "list_allowed_directories"
+    }
+  },
+  "checks": {
+    "tools_match_upstream_read_only": true,
+    "tools_exactly_expected_count": true,
+    "write_tools_not_exposed": true,
+    "read_inside_allowed_ok": true,
+    "read_outside_allowed_rejected": true,
+    "write_call_blocked": true,
+    "missing_token_401": true,
+    "wrong_token_401": true,
+    "bad_origin_403": true,
+    "valid_origin_200": true,
+    "resources_passthrough": true,
+    "prompts_unsupported_explicit": true
+  },
+  "trace": {
+    "ok": true,
+    "records": 25,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ],
+    "outcomes": {
+      "success": 23,
+      "error": 2
+    },
+    "records_with_required_fields": true,
+    "no_plaintext_fixture": true,
+    "no_plaintext_denied_path": true,
+    "no_plaintext_args": true
+  },
+  "ok": true
+}

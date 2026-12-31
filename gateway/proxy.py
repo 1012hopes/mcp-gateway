@@ -1,0 +1,802 @@
+"""D1.1 observe-only HTTP proxy for a real stdio MCP upstream.
+
+Scope is deliberately small and isolated from the termination-control gateway:
+
+* one local Streamable HTTP endpoint (``127.0.0.1:8765/mcp``) with the same
+  per-startup Bearer token / Origin / Host checks as the D1 probe;
+* upstream servers are declared in a local JSON config; the example only uses
+  the official ``@modelcontextprotocol/server-filesystem@2.6.0`` read-only mode;
+* the gateway layer independently filters write tools and exposes read-only
+  tools under ``<upstream>.<tool>`` names;
+* every ``tools/call`` appends to a hash-chained trace (hashes, latency and
+  outcome only -- never arguments or result payload bytes);
+* no stop rules run and no call is intercepted: this is observe-only.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import secrets
+import sys
+import time
+import uuid
+from contextlib import AsyncExitStack, asynccontextmanager
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+import anyio
+from mcp import types
+from mcp.server.lowlevel import Server
+from mcp.server.transport_security import TransportSecuritySettings
+from mcp.shared.exceptions import MCPError
+from starlette.responses import JSONResponse
+
+from .policy import redact
+from .session import MAX_RESULT_BYTES, digest_result, result_size_bytes
+from .stop.normalize import normalize_args, spec_for
+from .trace.canonical import digest_of
+from .trace.record import StopCheck, TraceRecord
+from .trace.sink import JsonlSink
+from .upstream import StdioUpstream, UpstreamFailure, tail_of_exception
+from .version import GATEWAY_VERSION
+
+__all__ = [
+    "DEFAULT_PROXY_CONFIG",
+    "DEFAULT_TOKEN_FILE",
+    "EXAMPLE_PROXY_CONFIG",
+    "FILESYSTEM_READ_ONLY_TOOLS",
+    "PROXY_HOST",
+    "PROXY_PATH",
+    "PROXY_PORT",
+    "WRITE_TOOL_DENYLIST",
+    "BearerAuthMiddleware",
+    "ExposedTool",
+    "FilteredTool",
+    "ProxyCatalog",
+    "ProxyConfig",
+    "ProxyRuntime",
+    "ProxyTraceWriter",
+    "ProxyUpstreamSpec",
+    "build_catalog",
+    "create_app",
+    "filter_tools",
+    "generate_token",
+    "load_proxy_config",
+    "resolve_exposed_name",
+]
+
+ROOT = Path(__file__).resolve().parents[1]
+PROXY_HOST = "127.0.0.1"
+PROXY_PORT = 8765
+PROXY_PATH = "/mcp"
+DEFAULT_TOKEN_FILE = ROOT / ".d1-probe-token"
+DEFAULT_PROXY_CONFIG = ROOT / "config" / "local.d1-proxy.json"
+EXAMPLE_PROXY_CONFIG = ROOT / "config" / "gateway-d1-proxy.example.json"
+PROXY_MODE = "observe-only"
+
+#: All tools the official filesystem server 2.6.0 registers that are NOT
+#: read-only. The gateway denies these by name before consulting annotations.
+WRITE_TOOL_DENYLIST: Tuple[str, ...] = (
+    "write_file",
+    "append_file",
+    "edit_file",
+    "create_directory",
+    "move_file",
+    "copy_file",
+    "delete_file",
+    "delete_directory",
+)
+
+#: Official filesystem 2.6.0 read-only tool names (the --read-only catalogue).
+FILESYSTEM_READ_ONLY_TOOLS: Tuple[str, ...] = (
+    "read_file",
+    "read_text_file",
+    "read_media_file",
+    "read_multiple_files",
+    "list_directory",
+    "list_directory_with_sizes",
+    "directory_tree",
+    "search_files",
+    "get_file_info",
+    "list_allowed_directories",
+)
+
+_UPSTREAM_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
+_INVALID_PLACEHOLDER = re.compile(r"^<[^>]+>$")
+
+
+# ---------------------------------------------------------------------------
+# config
+# ---------------------------------------------------------------------------
+
+
+def _resolve_value(value: str) -> str:
+    return value.replace("{python}", sys.executable).replace("{root}", str(ROOT))
+
+
+def _resolve_path(value: str, *, base: Optional[Path] = None) -> Path:
+    candidate = Path(_resolve_value(value))
+    if not candidate.is_absolute():
+        candidate = (base or ROOT) / candidate
+    return candidate.resolve()
+
+
+@dataclass(frozen=True)
+class ProxyUpstreamSpec:
+    name: str
+    command: str
+    args: Tuple[str, ...]
+    allowed_dirs: Tuple[str, ...]
+    cwd: str
+    env: Mapping[str, str] = field(default_factory=dict)
+    call_timeout_s: float = 30.0
+    server: str = ""
+
+    def final_args(self) -> List[str]:
+        return list(self.args) + list(self.allowed_dirs)
+
+
+@dataclass(frozen=True)
+class ProxyConfig:
+    name: str
+    mode: str
+    trace_dir: Path
+    upstreams: Tuple[ProxyUpstreamSpec, ...]
+
+
+def load_proxy_config(path: Optional[str | Path] = None) -> ProxyConfig:
+    """Load and validate a local proxy config JSON.
+
+    ``allowed_dirs`` is appended to ``args`` so the official filesystem server
+    receives its allow-list. Placeholder values like ``<ALLOWED_DIR>`` are
+    rejected at startup: a ge user must put a real directory in the local file.
+    """
+    config_path = Path(path) if path is not None else DEFAULT_PROXY_CONFIG
+    if not config_path.is_absolute():
+        config_path = ROOT / config_path
+    data = json.loads(config_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"proxy config must be a JSON object: {config_path}")
+
+    gateway = data.get("gateway") or {}
+    if not isinstance(gateway, dict):
+        raise ValueError("gateway must be an object")
+    mode = str(gateway.get("mode", PROXY_MODE))
+    if mode != PROXY_MODE:
+        raise ValueError(f"only gateway.mode={PROXY_MODE!r} is supported, got {mode!r}")
+    name = str(gateway.get("name", "mcp-gateway-d1-proxy"))
+    trace_dir = _resolve_path(str(gateway.get("trace_dir", "traces/d1-proxy")))
+
+    raw_upstreams = data.get("upstreams")
+    if not isinstance(raw_upstreams, list) or not raw_upstreams:
+        raise ValueError("proxy config needs a non-empty upstreams list")
+    specs: List[ProxyUpstreamSpec] = []
+    seen: set[str] = set()
+    for raw in raw_upstreams:
+        if not isinstance(raw, dict):
+            raise ValueError("each upstream must be an object")
+        upstream_name = str(raw.get("name", ""))
+        if not _UPSTREAM_NAME.match(upstream_name):
+            raise ValueError(
+                f"upstream name must match {_UPSTREAM_NAME.pattern!r}, got {upstream_name!r}"
+            )
+        if upstream_name in seen:
+            raise ValueError(f"duplicate upstream name: {upstream_name!r}")
+        seen.add(upstream_name)
+        command = _resolve_value(str(raw["command"]))
+        raw_args = raw.get("args") or []
+        if not isinstance(raw_args, list):
+            raise ValueError(f"upstream {upstream_name}: args must be a list")
+        raw_dirs = raw.get("allowed_dirs")
+        if not isinstance(raw_dirs, list) or not raw_dirs:
+            raise ValueError(
+                f"upstream {upstream_name}: allowed_dirs must be a non-empty list"
+            )
+        dirs: List[str] = []
+        for item in raw_dirs:
+            text = str(item)
+            if _INVALID_PLACEHOLDER.match(text.strip()):
+                raise ValueError(
+                    f"upstream {upstream_name}: allowed_dirs contains placeholder "
+                    f"{text!r}; edit the local config with a real directory"
+                )
+            resolved = _resolve_path(text)
+            if not resolved.is_dir():
+                raise ValueError(
+                    f"upstream {upstream_name}: allowed dir does not exist: {resolved}"
+                )
+            dirs.append(str(resolved))
+        cwd = _resolve_path(str(raw.get("cwd", "{root}")))
+        env = {
+            str(k): _resolve_value(str(v))
+            for k, v in (raw.get("env") or {}).items()
+        }
+        specs.append(
+            ProxyUpstreamSpec(
+                name=upstream_name,
+                command=command,
+                args=tuple(_resolve_value(str(a)) for a in raw_args),
+                allowed_dirs=tuple(dirs),
+                cwd=str(cwd),
+                env=env,
+                call_timeout_s=float(raw.get("call_timeout_s", 30.0)),
+                server=str(raw.get("server", "")),
+            )
+        )
+    return ProxyConfig(name=name, mode=mode, trace_dir=trace_dir, upstreams=tuple(specs))
+
+
+# ---------------------------------------------------------------------------
+# tool filtering + namespace mapping
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class FilteredTool:
+    upstream: str
+    upstream_name: str
+    reason: str
+
+    def to_dict(self) -> Dict[str, str]:
+        return {
+            "upstream": self.upstream,
+            "upstream_tool": self.upstream_name,
+            "reason": self.reason,
+        }
+
+
+@dataclass(frozen=True)
+class ExposedTool:
+    upstream: str
+    upstream_name: str
+    exposed_name: str
+    description: str
+    input_schema: Mapping[str, Any]
+    annotations: Any = None
+    output_schema: Any = None
+    title: Optional[str] = None
+
+    def to_mcp(self) -> types.Tool:
+        return types.Tool(
+            name=self.exposed_name,
+            title=self.title,
+            description=self.description or None,
+            input_schema=dict(self.input_schema or {}),
+            annotations=self.annotations,
+            output_schema=self.output_schema,
+        )
+
+    def to_mapping(self) -> Dict[str, Any]:
+        return {
+            "exposed": self.exposed_name,
+            "upstream": self.upstream,
+            "upstream_tool": self.upstream_name,
+        }
+
+
+@dataclass(frozen=True)
+class ProxyCatalog:
+    tools: Tuple[ExposedTool, ...]
+    filtered: Tuple[FilteredTool, ...]
+
+    def by_exposed(self) -> Dict[str, ExposedTool]:
+        return {tool.exposed_name: tool for tool in self.tools}
+
+    def mapping(self) -> Dict[str, Dict[str, str]]:
+        return {
+            tool.exposed_name: {
+                "upstream": tool.upstream,
+                "upstream_tool": tool.upstream_name,
+            }
+            for tool in self.tools
+        }
+
+    def filtered_dicts(self) -> List[Dict[str, str]]:
+        return [tool.to_dict() for tool in self.filtered]
+
+
+def resolve_exposed_name(upstream: str, original_name: str) -> str:
+    """Canonical namespace mapping: ``<upstream>.<original_tool>``."""
+    return f"{upstream}.{original_name}"
+
+
+def _is_read_only(tool: Any) -> bool:
+    annotations = getattr(tool, "annotations", None)
+    return bool(getattr(annotations, "read_only_hint", False))
+
+
+def filter_tools(
+    upstream: str, tools: Sequence[Any]
+) -> Tuple[List[ExposedTool], List[FilteredTool]]:
+    """Gateway-side fail-closed read-only filter.
+
+    Order matters: the explicit write denylist wins even if a broken upstream
+    sets ``readOnlyHint=true`` on a write tool.
+    """
+    exposed: List[ExposedTool] = []
+    filtered: List[FilteredTool] = []
+    for tool in tools:
+        original_name = str(tool.name)
+        if original_name in WRITE_TOOL_DENYLIST:
+            filtered.append(FilteredTool(upstream, original_name, "write_tool_denylist"))
+            continue
+        if original_name not in FILESYSTEM_READ_ONLY_TOOLS and not _is_read_only(tool):
+            filtered.append(FilteredTool(upstream, original_name, "not_read_only"))
+            continue
+        exposed_name = resolve_exposed_name(upstream, original_name)
+        if len(exposed_name) > 64:
+            filtered.append(FilteredTool(upstream, original_name, "exposed_name_too_long"))
+            continue
+        annotations = getattr(tool, "annotations", None)
+        if annotations is None:
+            annotations = types.ToolAnnotations(read_only_hint=True)
+        elif not getattr(annotations, "read_only_hint", False):
+            # Allowlist entries still advertise the read-only hint to callers.
+            annotations = annotations.model_copy(update={"read_only_hint": True})
+        exposed.append(
+            ExposedTool(
+                upstream=upstream,
+                upstream_name=original_name,
+                exposed_name=exposed_name,
+                description=str(getattr(tool, "description", "") or ""),
+                input_schema=dict(getattr(tool, "input_schema", {}) or {}),
+                annotations=annotations,
+                output_schema=getattr(tool, "output_schema", None),
+                title=getattr(tool, "title", None),
+            )
+        )
+    return exposed, filtered
+
+
+def build_catalog(
+    upstream: str, tools: Sequence[Any]
+) -> ProxyCatalog:
+    exposed, filtered = filter_tools(upstream, tools)
+    return ProxyCatalog(tools=tuple(exposed), filtered=tuple(filtered))
+
+
+# ---------------------------------------------------------------------------
+# trace
+# ---------------------------------------------------------------------------
+
+
+class ProxyTraceWriter:
+    """Append-only hash chain for observe-only proxy calls (no plaintext)."""
+
+    def __init__(
+        self,
+        trace_dir: Path,
+        *,
+        run_id: Optional[str] = None,
+        model_id: str = "doubao-work-proxy",
+        session_id: Optional[str] = None,
+    ) -> None:
+        self.trace_dir = Path(trace_dir)
+        self.trace_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        self.run_id = run_id or f"proxy-{stamp}-{uuid.uuid4().hex[:8]}"
+        self.session_id = session_id or f"sess-{uuid.uuid4().hex[:8]}"
+        self.model_id = model_id
+        self.path = self.trace_dir / f"{self.run_id}.jsonl"
+        self.sink = JsonlSink(self.path, run_id=self.run_id)
+
+    def record(
+        self,
+        *,
+        offered: Sequence[str],
+        chosen: str,
+        arguments: Mapping[str, Any],
+        result_payload: Mapping[str, Any],
+        latency_ms: int,
+        decision: str,
+        outcome: str,
+        upstream: str = "",
+        upstream_tool: str = "",
+        blocked: bool = False,
+    ) -> TraceRecord:
+        seq, prev_hash = self.sink.expected_next()
+        args_hash = digest_of(
+            normalize_args(redact(dict(arguments)), spec_for(chosen))
+        )
+        extra: Dict[str, Any] = {
+            "outcome": outcome,
+            "upstream": upstream,
+            "upstream_tool": upstream_tool,
+        }
+        if blocked:
+            extra["blocked"] = True
+        record = TraceRecord(
+            seq=seq,
+            run_id=self.run_id,
+            session_id=self.session_id,
+            turn=seq,
+            model_id=self.model_id,
+            gateway_version=GATEWAY_VERSION,
+            rules_version="observe-only",
+            offered=list(offered),
+            chosen=chosen,
+            args_hash=args_hash,
+            result_digest=digest_result(dict(result_payload)),
+            truncated=result_size_bytes(dict(result_payload)) > MAX_RESULT_BYTES,
+            evidence_added=[],
+            stop_check=StopCheck(),
+            decision=decision,
+            state="RUNNING",
+            latency_ms=max(0, int(latency_ms)),
+            prev_hash=prev_hash,
+            _extra=extra,
+        ).seal()
+        self.sink.append(record)
+        return record
+
+    def close(self) -> None:
+        self.sink.close()
+
+
+# ---------------------------------------------------------------------------
+# auth + runtime
+# ---------------------------------------------------------------------------
+
+
+def generate_token(token_file: Path = DEFAULT_TOKEN_FILE) -> str:
+    """Generate a fresh random token on every startup; never print it."""
+    token = secrets.token_urlsafe(32)
+    token_file.parent.mkdir(parents=True, exist_ok=True)
+    token_file.write_text(token + "\n", encoding="utf-8")
+    try:
+        os.chmod(token_file, 0o600)
+    except OSError:
+        pass
+    return token
+
+
+class BearerAuthMiddleware:
+    """Require ``Authorization: Bearer <token>`` on every HTTP request."""
+
+    def __init__(self, app: Any, token: str) -> None:
+        self.app = app
+        self._expected = f"Bearer {token}".encode("utf-8")
+
+    async def __call__(self, scope: Dict[str, Any], receive: Any, send: Any) -> None:
+        if scope.get("type") != "http":
+            await self.app(scope, receive, send)
+            return
+        auth = None
+        for key, value in scope.get("headers", []):
+            if key.lower() == b"authorization":
+                auth = value
+                break
+        if auth is None or not secrets.compare_digest(auth, self._expected):
+            response = JSONResponse(
+                {"error": "unauthorized", "detail": "Missing or invalid bearer token"},
+                status_code=401,
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+            await response(scope, receive, send)
+            return
+        await self.app(scope, receive, send)
+
+
+def _tool_result_payload(result: types.CallToolResult) -> Dict[str, Any]:
+    return result.model_dump(mode="json", exclude_none=True)
+
+
+def _proxy_error_result(message: str) -> types.CallToolResult:
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=message)], is_error=True
+    )
+
+
+class ProxyRuntime:
+    """Holds the long-lived upstream subprocesses, catalog and trace sink."""
+
+    def __init__(
+        self,
+        config: ProxyConfig,
+        *,
+        trace_dir: Optional[Path] = None,
+        run_id: Optional[str] = None,
+        upstreams: Optional[Sequence[StdioUpstream]] = None,
+    ) -> None:
+        self.config = config
+        self.trace = ProxyTraceWriter(
+            trace_dir or config.trace_dir, run_id=run_id
+        )
+        if upstreams is not None:
+            self.upstreams = list(upstreams)
+        else:
+            self.upstreams = [
+                StdioUpstream(
+                    spec.name,
+                    spec.command,
+                    spec.final_args(),
+                    env=spec.env,
+                    cwd=spec.cwd,
+                    call_timeout_s=spec.call_timeout_s,
+                )
+                for spec in config.upstreams
+            ]
+        self._by_name: Dict[str, StdioUpstream] = {
+            upstream.name: upstream for upstream in self.upstreams
+        }
+        self._stack: Optional[AsyncExitStack] = None
+        self.catalog: Optional[ProxyCatalog] = None
+        self.capabilities: Dict[str, Dict[str, Any]] = {}
+        self.resources_supported = False
+        self.prompts_supported = False
+        self._lock = anyio.Lock()
+        self._trace_broken = False
+
+    async def start(self) -> None:
+        stack = AsyncExitStack()
+        try:
+            for upstream in self.upstreams:
+                await stack.enter_async_context(upstream)
+            exposed_all: List[ExposedTool] = []
+            filtered_all: List[FilteredTool] = []
+            for upstream in self.upstreams:
+                listed = await upstream.session.list_tools()
+                exposed, filtered = filter_tools(upstream.name, listed.tools)
+                exposed_all.extend(exposed)
+                filtered_all.extend(filtered)
+                cap = upstream.session.server_capabilities
+                self.capabilities[upstream.name] = {
+                    "resources": getattr(cap, "resources", None) is not None,
+                    "prompts": getattr(cap, "prompts", None) is not None,
+                    "tools": getattr(cap, "tools", None) is not None,
+                }
+                self.resources_supported = self.resources_supported or (
+                    getattr(cap, "resources", None) is not None
+                )
+                self.prompts_supported = self.prompts_supported or (
+                    getattr(cap, "prompts", None) is not None
+                )
+            self.catalog = ProxyCatalog(
+                tools=tuple(exposed_all), filtered=tuple(filtered_all)
+            )
+            self._stack = stack
+        except BaseException:
+            await stack.aclose()
+            raise
+
+    async def stop(self) -> None:
+        stack, self._stack = self._stack, None
+        if stack is not None:
+            await stack.aclose()
+        self.trace.close()
+
+    def startup_payload(self) -> Dict[str, Any]:
+        catalog = self.catalog or ProxyCatalog((), ())
+        return {
+            "proxy": "mcp-gateway-d1.1",
+            "mode": self.config.mode,
+            "upstreams": [
+                {
+                    "name": spec.name,
+                    "server": spec.server,
+                    "command": spec.command,
+                    "args": list(spec.args),
+                    "allowed_dirs": list(spec.allowed_dirs),
+                }
+                for spec in self.config.upstreams
+            ],
+            "tools": [t.exposed_name for t in catalog.tools],
+            "tool_mapping": catalog.mapping(),
+            "filtered_tools": catalog.filtered_dicts(),
+            "resource_support": {
+                "upstream_supports": self.resources_supported,
+                "passed_through": bool(self.resources_supported),
+            },
+            "prompt_support": {
+                "upstream_supports": self.prompts_supported,
+                "passed_through": False,
+                "detail": "upstream prompts capability is null; proxy does not advertise prompts (method not found)",
+            },
+            "capabilities": self.capabilities,
+            "trace_file": str(self.trace.path),
+            "trace_dir": str(self.trace.path.parent),
+            "run_id": self.trace.run_id,
+            "rules": "observe-only: no intercept, no stop rules",
+        }
+
+    async def handle_list_tools(self, ctx: Any, params: Any) -> types.ListToolsResult:
+        catalog = self.catalog or ProxyCatalog((), ())
+        return types.ListToolsResult(tools=[tool.to_mcp() for tool in catalog.tools])
+
+    async def handle_call_tool(
+        self, ctx: Any, params: types.CallToolRequestParams
+    ) -> types.CallToolResult:
+        async with self._lock:
+            exposed_name = str(params.name)
+            arguments = dict(params.arguments or {})
+            catalog = self.catalog or ProxyCatalog((), ())
+            offered = [tool.exposed_name for tool in catalog.tools]
+            by_exposed = catalog.by_exposed()
+            entry = by_exposed.get(exposed_name)
+            start = time.monotonic()
+            if self._trace_broken:
+                return _proxy_error_result(
+                    "[gateway] observe-only trace is broken; refusing call (fail-closed)"
+                )
+            if entry is None:
+                filtered_reasons = {
+                    resolve_exposed_name(item.upstream, item.upstream_name): item.reason
+                    for item in catalog.filtered
+                }
+                reason = filtered_reasons.get(exposed_name, "not_in_read_only_catalog")
+                result = _proxy_error_result(
+                    f"[gateway] tool {exposed_name!r} is not exposed "
+                    f"({reason}); this proxy only serves read-only tools"
+                )
+                await self._record_or_fail(
+                    offered=offered,
+                    chosen=exposed_name,
+                    arguments=arguments,
+                    result=result,
+                    latency_ms=int(round((time.monotonic() - start) * 1000)),
+                    decision="block_unknown_tool",
+                    outcome="error",
+                    upstream=exposed_name.split(".", 1)[0] if "." in exposed_name else "",
+                    upstream_tool=exposed_name.split(".", 1)[1] if "." in exposed_name else exposed_name,
+                    blocked=True,
+                )
+                return result
+
+            upstream = self._by_name.get(entry.upstream)
+            if upstream is None:
+                result = _proxy_error_result(
+                    f"[gateway] upstream {entry.upstream!r} is not running"
+                )
+                await self._record_or_fail(
+                    offered=offered,
+                    chosen=exposed_name,
+                    arguments=arguments,
+                    result=result,
+                    latency_ms=int(round((time.monotonic() - start) * 1000)),
+                    decision="forward",
+                    outcome="error",
+                    upstream=entry.upstream,
+                    upstream_tool=entry.upstream_name,
+                )
+                return result
+
+            try:
+                result = await upstream.call_tool(entry.upstream_name, arguments)
+                outcome = "error" if result.is_error else "success"
+            except UpstreamFailure as exc:
+                result = _proxy_error_result(
+                    f"[gateway] upstream {entry.upstream}.{entry.upstream_name} failed: "
+                    f"{tail_of_exception(exc)}"
+                )
+                outcome = "error"
+            latency_ms = int(round((time.monotonic() - start) * 1000))
+            await self._record_or_fail(
+                offered=offered,
+                chosen=exposed_name,
+                arguments=arguments,
+                result=result,
+                latency_ms=latency_ms,
+                decision="forward",
+                outcome=outcome,
+                upstream=entry.upstream,
+                upstream_tool=entry.upstream_name,
+            )
+            return result
+
+    async def _record_or_fail(
+        self,
+        *,
+        offered: Sequence[str],
+        chosen: str,
+        arguments: Mapping[str, Any],
+        result: types.CallToolResult,
+        latency_ms: int,
+        decision: str,
+        outcome: str,
+        upstream: str,
+        upstream_tool: str,
+        blocked: bool = False,
+    ) -> None:
+        try:
+            self.trace.record(
+                offered=offered,
+                chosen=chosen,
+                arguments=arguments,
+                result_payload=_tool_result_payload(result),
+                latency_ms=latency_ms,
+                decision=decision,
+                outcome=outcome,
+                upstream=upstream,
+                upstream_tool=upstream_tool,
+                blocked=blocked,
+            )
+        except Exception as exc:  # noqa: BLE001 - fail closed on any trace failure
+            self._trace_broken = True
+            raise TraceWriteFailure(str(exc)) from exc
+
+    async def _require_resources(self) -> StdioUpstream:
+        if not self.resources_supported:
+            raise MCPError(
+                types.METHOD_NOT_FOUND,
+                "resources not supported by configured upstream",
+            )
+        for upstream in self.upstreams:
+            if self.capabilities.get(upstream.name, {}).get("resources"):
+                return upstream
+        raise MCPError(
+            types.METHOD_NOT_FOUND, "resources not supported by configured upstream"
+        )
+
+    async def handle_list_resources(self, ctx: Any, params: Any) -> Any:
+        upstream = await self._require_resources()
+        return await upstream.session.list_resources(params=params)
+
+    async def handle_list_resource_templates(self, ctx: Any, params: Any) -> Any:
+        upstream = await self._require_resources()
+        return await upstream.session.list_resource_templates(params=params)
+
+    async def handle_read_resource(self, ctx: Any, params: Any) -> Any:
+        upstream = await self._require_resources()
+        return await upstream.session.read_resource(params.uri)
+
+
+class TraceWriteFailure(RuntimeError):
+    """Trace persistence failed; the failed call must not deliver its result."""
+
+
+def create_app(
+    config: ProxyConfig,
+    *,
+    port: int = PROXY_PORT,
+    token: Optional[str] = None,
+    token_file: Path = DEFAULT_TOKEN_FILE,
+    trace_dir: Optional[Path] = None,
+    run_id: Optional[str] = None,
+    on_startup: Optional[Any] = None,
+) -> Tuple[Any, ProxyRuntime]:
+    """Build the authenticated stateless HTTP app and its runtime."""
+    active_token = token if token is not None else generate_token(token_file)
+    runtime = ProxyRuntime(config, trace_dir=trace_dir, run_id=run_id)
+
+    @asynccontextmanager
+    async def _lifespan(_server: Any):
+        await runtime.start()
+        if on_startup is not None:
+            on_startup(runtime.startup_payload())
+        try:
+            yield {"runtime": runtime}
+        finally:
+            await runtime.stop()
+
+    server = Server(
+        config.name,
+        version=GATEWAY_VERSION,
+        instructions=(
+            "D1.1 observe-only read-only proxy: namespaced read-only tools from "
+            "configured upstreams, hash-chained trace, no interception."
+        ),
+        lifespan=_lifespan,
+        on_list_tools=runtime.handle_list_tools,
+        on_call_tool=runtime.handle_call_tool,
+        on_list_resources=runtime.handle_list_resources,
+        on_list_resource_templates=runtime.handle_list_resource_templates,
+        on_read_resource=runtime.handle_read_resource,
+    )
+    allowed_hosts = [f"{PROXY_HOST}:{port}", f"localhost:{port}"]
+    allowed_origins = [f"http://{PROXY_HOST}:{port}", f"http://localhost:{port}"]
+    security = TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=allowed_hosts,
+        allowed_origins=allowed_origins,
+    )
+    app = server.streamable_http_app(
+        streamable_http_path=PROXY_PATH,
+        json_response=True,
+        stateless_http=True,
+        transport_security=security,
+        host=PROXY_HOST,
+    )
+    return BearerAuthMiddleware(app, active_token), runtime

@@ -1,0 +1,23 @@
+{
+  "gateway": {
+    "name": "mcp-gateway-d1-proxy",
+    "mode": "observe-only",
+    "trace_dir": "traces/d1-proxy"
+  },
+  "upstreams": [
+    {
+      "name": "fs",
+      "server": "@modelcontextprotocol/server-filesystem@2.6.0",
+      "command": "node",
+      "args": [
+        "var/m3-official/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+        "--read-only"
+      ],
+      "allowed_dirs": [
+        "<ALLOWED_DIR>"
+      ],
+      "cwd": "{root}",
+      "call_timeout_s": 30
+    }
+  ]
+}

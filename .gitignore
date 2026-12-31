@@ -31,6 +31,8 @@ var/
 .d1-probe-token
 config/local.*.yaml
 !config/local.example.yaml
+config/local.*.json
+!config/local.example.json
 
 # 编辑器与系统
 .vscode/

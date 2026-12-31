@@ -1,0 +1,91 @@
+{
+  "write_tool_denylist": [
+    "write_file",
+    "append_file",
+    "edit_file",
+    "create_directory",
+    "move_file",
+    "copy_file",
+    "delete_file",
+    "delete_directory"
+  ],
+  "read_only_allowlist": [
+    "read_file",
+    "read_text_file",
+    "read_media_file",
+    "read_multiple_files",
+    "list_directory",
+    "list_directory_with_sizes",
+    "directory_tree",
+    "search_files",
+    "get_file_info",
+    "list_allowed_directories"
+  ],
+  "upstream_reported_tools": [
+    "read_file",
+    "read_text_file",
+    "read_media_file",
+    "read_multiple_files",
+    "list_directory",
+    "list_directory_with_sizes",
+    "directory_tree",
+    "search_files",
+    "get_file_info",
+    "list_allowed_directories"
+  ],
+  "exposed_tools": [
+    "fs.read_file",
+    "fs.read_text_file",
+    "fs.read_media_file",
+    "fs.read_multiple_files",
+    "fs.list_directory",
+    "fs.list_directory_with_sizes",
+    "fs.directory_tree",
+    "fs.search_files",
+    "fs.get_file_info",
+    "fs.list_allowed_directories"
+  ],
+  "write_tools_exposed": [],
+  "gateway_policy_filtered": [
+    {
+      "upstream": "fs",
+      "upstream_tool": "write_file",
+      "reason": "write_tool_denylist"
+    },
+    {
+      "upstream": "fs",
+      "upstream_tool": "append_file",
+      "reason": "write_tool_denylist"
+    },
+    {
+      "upstream": "fs",
+      "upstream_tool": "edit_file",
+      "reason": "write_tool_denylist"
+    },
+    {
+      "upstream": "fs",
+      "upstream_tool": "create_directory",
+      "reason": "write_tool_denylist"
+    },
+    {
+      "upstream": "fs",
+      "upstream_tool": "move_file",
+      "reason": "write_tool_denylist"
+    },
+    {
+      "upstream": "fs",
+      "upstream_tool": "copy_file",
+      "reason": "write_tool_denylist"
+    },
+    {
+      "upstream": "fs",
+      "upstream_tool": "delete_file",
+      "reason": "write_tool_denylist"
+    },
+    {
+      "upstream": "fs",
+      "upstream_tool": "delete_directory",
+      "reason": "write_tool_denylist"
+    }
+  ]
+}

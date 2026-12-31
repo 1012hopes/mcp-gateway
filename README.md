@@ -8,7 +8,7 @@
 
 - **工具调用 182→65（-64.3%），governed 20/20 停对、误停 0/20**：自制 20 条任务（14 生产型 + 6 对抗型，同一自写 SQLite 种子库）；确定性策略 Agent（无 LLM）驱动；基线 `--no-rules` 是构造的「再验一遍」尾部策略，答案全对、只是停晚；任务集经 `baseline ≥ optimal×3` 筛选，optimal 人工计数。结果表：`results/table.md`。
 - **Schema 14578→1920（K=5，约 -87%）**：`len(json.dumps(...))` 的**字符数**口径，热轮 offered 窗口均值（冷启动全量轮排除）；30 工具目录由 4 个自写上游凑成（wiki/gh 本质是填充语料），Accuracy@5=1.00 是该语料口径。**不是字节、token 或传输量**。
-- **634 tests（静态对账 → 实跑）**：589 个定义 + 继承净增 45 = 634；2026-12-31 实跑 `python -m unittest discover -s tests -t . -v`：Ran 634 tests — 633 passed / 0 failed / 1 skipped（skip 为本机 Windows 符号链接权限，平台相关），230.94s，Python 3.12.1 + mcp 2.3.0。原始日志：`results/m0/unittest-full.log`。
+- **698 tests（M3 实跑）**：2026-12-31 M3 实跑 `python -m unittest discover -s tests -t . -v`：Ran 698 tests — 697 passed / 0 failed / 1 skipped（skip 为本机 Windows 符号链接权限，平台相关），246.57s，Python 3.12.1 + mcp 2.3.0。原始日志：`results/llm-2026-12-31/m3/unittest.log`。（M0 时静态对账为 589 个定义 + 继承净增 45 = 634 tests，系当时口径，不代表当前总数。）
 
 **协议与传输（如实）**：MCP 官方 Python SDK `mcp>=2.3,<3.0`（实测 2.3.0）。**仅 stdio 双向传输**（server 侧 `list_tools`/`call_tool`，client 侧以子进程连上游）；属于**握手时代形态**（客户端 `initialize()` 握手）。**尚未实现** MCP `2026-07-28` 无状态时代（`server/discover`、每请求 `_meta`）与 Streamable HTTP；也没有鉴权、多租户、高可用。
 
@@ -32,7 +32,7 @@
 
 一句话概括差异化：**别的网关管"谁能调"，这个管"什么时候该停"，并且能证明那次停是对的。**
 
-> 状态：**D19 / D19**（轨迹层 + 多上游 + 生命周期 + 参数归一化 + 证据模型 + R1/R2/R3/R4/R6 + run 边界与脱敏 + 20 条任务 + checker 与 **G3 指标表** + 选择器 + 回放视图 + 三天缓冲期 + **可操作的演示页**全部已跑通，**634 tests**（实跑 633 passed / 0 failed / 1 skipped），九个 demo 全部 exit=0；R5 危险动作按 DESIGN §6 显式降低优先级，未做）。进度见 [`PLAN.md`](PLAN.md) 与 [`docs/progress.md`](docs/progress.md)。
+> 状态：**D19 / D19**（轨迹层 + 多上游 + 生命周期 + 参数归一化 + 证据模型 + R1/R2/R3/R4/R6 + run 边界与脱敏 + 20 条任务 + checker 与 **G3 指标表** + 选择器 + 回放视图 + 三天缓冲期 + **可操作的演示页**全部已跑通，**698 tests**（实跑 697 passed / 0 failed / 1 skipped），九个 demo 全部 exit=0；R5 危险动作按 DESIGN §6 显式降低优先级，未做）。进度见 [`PLAN.md`](PLAN.md) 与 [`docs/progress.md`](docs/progress.md)。
 
 ## 它解决什么问题
 
@@ -79,15 +79,15 @@ recursion_limit = 25  # LangGraph
 | D16 | 缓冲期：拿坏文件撞校验器（**4000 条变异记录 0 崩溃 0 谎报**），修六个真 bug：NaN/非 UTF-8 不再让 `verify` 抛异常、退出码分清"断链"与"读不到"、选择器缓存按语料做键、`truncated` 改按字节判定、`_meta` 非对象不再被当成"没声明" | ✅ 539 tests |
 | D17 | 缓冲期：撞写入器（丢换行会**静默毁掉前一条记录**、半截行、两个写者）与规则层（**规则崩溃时那次调用零记录** → `halt_rule_error`）；声明式任务空计划在加载期拒绝（**分母为 0 的"最优解"**） | ✅ 556 tests |
 | D18 | 缓冲期：撞 session / wire / registry。**上游文本里的 `[gateway] halt` 能停下来一个守规矩的 agent**（改成只读网关追加的块）、封不住的记录逃出 fail-closed（`NaN` → `TraceWriteError`）、`parse_notice` 允许字段改名 `kind`、通知实际可能是两行、`"properties": "abc"` 打挂启动、`halt()` 能把已中止的 run 改写成完成 | ✅ 569 tests |
-| D19 | **可操作的界面**：`/play` 挑一条真任务、按一下、**真的起进程跑完**，再逐帧播放——每步调了什么、当时只摆出几个工具、证据凑到第几项、哪一步被规则拦下；「判停规则」开关给出对照组。顺手修了 `_error_page` 拒绝时不读 body 的洞（keep-alive 下那截 JSON 被当成下一条请求） | ✅ 634 tests |
+| D19 | **可操作的界面**：`/play` 挑一条真任务、按一下、**真的起进程跑完**，再逐帧播放——每步调了什么、当时只摆出几个工具、证据凑到第几项、哪一步被规则拦下；「判停规则」开关给出对照组。顺手修了 `_error_page` 拒绝时不读 body 的洞（keep-alive 下那截 JSON 被当成下一条请求） | ✅ 634 tests（当时口径，当前 698） |
 
 ## 快速开始
 
 ```bash
 # 全量测试必须在虚拟环境里跑：需要 SDK 的用例会在裸解释器上 skip。
-# 2026-12-31 实跑（Python 3.12.1 / mcp 2.3.0 / Windows）：
-#   Ran 634 tests in 230.939s — OK (skipped=1)：633 passed / 0 failed / 1 skipped。
-#   原始日志 results/m0/unittest-full.log；对账拆解见 results/m0/BASELINE.md。
+# 2026-12-31 M3 实跑（Python 3.12.1 / mcp 2.3.0 / Windows）：
+#   Ran 698 tests in 246.571s — OK (skipped=1)：697 passed / 0 failed / 1 skipped。
+#   原始日志 results/llm-2026-12-31/m3/unittest.log；M0 基线快照见 results/m0/BASELINE.md。
 uv run python -m unittest discover -s tests -t .
 
 # 端到端：agent -> 网关 -> sqlite 上游 -> 轨迹落盘 -> verify

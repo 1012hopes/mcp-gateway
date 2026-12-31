@@ -1,0 +1,13 @@
+D2.1 治理状态  mode=enforce  generated_at=2026-12-31T17:54:31+08:00
+规则命中计数: R1=0 R2=1 R3=0 | 动作计数: forward=6 cache=0 block=1
+当前窗口: 6/16 条，TTL=300s
+  #1 tool=fs.read_text_file args_hash=453e9c4f9264 result_digest=8c826dd0aa64 first=2026-12-31T17:54:31+08:00 expires_in=299.836s
+  #2 tool=fs.read_text_file args_hash=ab677d47356d result_digest=8c826dd0aa64 first=2026-12-31T17:54:31+08:00 expires_in=299.859s
+  #3 tool=fs.read_text_file args_hash=f11af05a82d6 result_digest=8c826dd0aa64 first=2026-12-31T17:54:31+08:00 expires_in=299.888s
+  #4 tool=fs.read_text_file args_hash=d5046bd7e6ce result_digest=8c826dd0aa64 first=2026-12-31T17:54:31+08:00 expires_in=299.917s
+  #5 tool=fs.list_directory args_hash=4ae486c3a48f result_digest=dbaeea8990b5 first=2026-12-31T17:54:31+08:00 expires_in=299.972s
+  #6 tool=fs.read_text_file args_hash=03eef38a4c57 result_digest=8c826dd0aa64 first=2026-12-31T17:54:31+08:00 expires_in=300.0s
+  R2: 连续无变化=2 阈值=4 tripped=False state_hash=b395708dd473
+  R3: 最近60秒=6/120次 最近3600秒=6/1800次 等待(分/时)=0s/0s
+最近拦截/回填 (1 条):
+  [2026-12-31T17:54:31+08:00] action=block rule=R2 tool=fs.read_text_file args_hash=03eef38a4c57 decision=halt_no_progress reason=R2 无进展：连续 4 次调用的结果指纹与已尝试工具集合未变化；工具 fs.read_text_file 已在本次窗口内尝试过，后续同类调用已被拦截。

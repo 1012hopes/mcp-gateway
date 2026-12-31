@@ -1,0 +1,100 @@
+{
+  "schema": "d2-governance-status-v1",
+  "generated_at": "2026-12-31T17:54:38+08:00",
+  "mode": "enforce",
+  "rules": {
+    "R1": {
+      "enabled": true,
+      "window_size": 16,
+      "ttl_s": 300
+    },
+    "R2": {
+      "enabled": true,
+      "window": 4
+    },
+    "R3": {
+      "enabled": true,
+      "max_calls_per_minute": 2,
+      "max_calls_per_hour": 100
+    }
+  },
+  "rule_hits": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1
+  },
+  "action_counts": {
+    "forward": 2,
+    "cache": 0,
+    "block": 1
+  },
+  "current_window": {
+    "size": 2,
+    "max_size": 16,
+    "ttl_s": 300,
+    "entries": [
+      {
+        "seq": 1,
+        "first_seq": 1,
+        "tool": "fs.read_text_file",
+        "args_hash": "e8431db604e430d5fdada997c171413c118cb9c0521275c30e34a237413be413",
+        "result_digest": "3d6c1cf0f5533f3b6149e49377af303d73ed89c5d281402e8989fb1c857a0ce5",
+        "first_called_at": "2026-12-31T17:54:37+08:00",
+        "last_called_at": "2026-12-31T17:54:37+08:00",
+        "age_s": 0.25,
+        "expires_in_s": 299.75
+      },
+      {
+        "seq": 2,
+        "first_seq": 2,
+        "tool": "fs.read_text_file",
+        "args_hash": "24d993c657040701ccad2759018f3e29785b35ce95056aeb1aca1848a1dc0a97",
+        "result_digest": "96d5323b1c2f39e8901c3cc1be66ece925eabb25e0d65d7420a8bd90ba67dd70",
+        "first_called_at": "2026-12-31T17:54:38+08:00",
+        "last_called_at": "2026-12-31T17:54:38+08:00",
+        "age_s": 0.022,
+        "expires_in_s": 299.978
+      }
+    ],
+    "r2": {
+      "window": 4,
+      "consecutive_unchanged": 1,
+      "tripped": false,
+      "state_hash": "d92207f3068d15ecc97c27850b203e57904f8fd714a37a075d158c08142880a0",
+      "explored_tools": [
+        "fs.read_text_file"
+      ],
+      "seen_result_count": 2
+    },
+    "r3": {
+      "max_calls_per_minute": 2,
+      "max_calls_per_hour": 100,
+      "minute_calls": 2,
+      "hour_calls": 2,
+      "minute_wait_s": 60,
+      "hour_wait_s": 0
+    }
+  },
+  "recent_interceptions": [
+    {
+      "time": "2026-12-31T17:54:38+08:00",
+      "action": "block",
+      "rule": "R3",
+      "tool": "fs.read_text_file",
+      "args_hash": "2ffa50ea16e9ca806fe465d0210832f3d17f8fcc0735c03ae2c81479daba0e3b",
+      "decision": "halt_budget",
+      "reason": "R3 预算超限：每分钟调用上限 2 次已用完（最近 60 秒已调用 2 次）"
+    }
+  ],
+  "recent_blocks": [
+    {
+      "time": "2026-12-31T17:54:38+08:00",
+      "action": "block",
+      "rule": "R3",
+      "tool": "fs.read_text_file",
+      "args_hash": "2ffa50ea16e9ca806fe465d0210832f3d17f8fcc0735c03ae2c81479daba0e3b",
+      "decision": "halt_budget",
+      "reason": "R3 预算超限：每分钟调用上限 2 次已用完（最近 60 秒已调用 2 次）"
+    }
+  ]
+}

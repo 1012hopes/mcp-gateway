@@ -1,6 +1,6 @@
-"""D1.1 observe-only HTTP proxy for a real stdio MCP upstream.
+"""D2.1 read-only HTTP proxy for a real stdio MCP upstream with generic governance.
 
-Scope is deliberately small and isolated from the termination-control gateway:
+Scope stays isolated from the task-bound termination-control gateway:
 
 * one local Streamable HTTP endpoint (``127.0.0.1:8765/mcp``) with the same
   per-startup Bearer token / Origin / Host checks as the D1 probe;
@@ -8,9 +8,11 @@ Scope is deliberately small and isolated from the termination-control gateway:
   the official ``@modelcontextprotocol/server-filesystem@2.6.0`` read-only mode;
 * the gateway layer independently filters write tools and exposes read-only
   tools under ``<upstream>.<tool>`` names;
-* every ``tools/call`` appends to a hash-chained trace (hashes, latency and
-  outcome only -- never arguments or result payload bytes);
-* no stop rules run and no call is intercepted: this is observe-only.
+* every ``tools/call`` appends to a hash-chained trace (hashes, latency,
+  action/rule/window summary and outcome only -- never argument/result bytes);
+* R1 duplicate replay, R2 no-progress plateau and R3 per-minute/hour budget
+  are enforced through :class:`gateway.governance.GovernanceEngine` (default
+  ``enforce``, configurable to ``observe-only`` or ``off`` per rule).
 """
 from __future__ import annotations
 
@@ -34,6 +36,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from mcp.shared.exceptions import MCPError
 from starlette.responses import JSONResponse
 
+from .governance import GovernanceConfig, GovernanceEngine
 from .policy import redact
 from .session import MAX_RESULT_BYTES, digest_result, result_size_bytes
 from .stop.normalize import normalize_args, spec_for
@@ -145,6 +148,7 @@ class ProxyConfig:
     mode: str
     trace_dir: Path
     upstreams: Tuple[ProxyUpstreamSpec, ...]
+    governance: GovernanceConfig = field(default_factory=GovernanceConfig)
 
 
 def load_proxy_config(path: Optional[str | Path] = None) -> ProxyConfig:
@@ -226,7 +230,17 @@ def load_proxy_config(path: Optional[str | Path] = None) -> ProxyConfig:
                 server=str(raw.get("server", "")),
             )
         )
-    return ProxyConfig(name=name, mode=mode, trace_dir=trace_dir, upstreams=tuple(specs))
+    raw_governance = data.get("governance")
+    if raw_governance is None:
+        raw_governance = gateway.get("governance")
+    governance = GovernanceConfig.from_dict(raw_governance)
+    return ProxyConfig(
+        name=name,
+        mode=mode,
+        trace_dir=trace_dir,
+        upstreams=tuple(specs),
+        governance=governance,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -363,8 +377,13 @@ def build_catalog(
 # ---------------------------------------------------------------------------
 
 
+def call_args_hash(chosen: str, arguments: Mapping[str, Any]) -> str:
+    """Shared redact -> normalize -> digest call identity used by R1 + trace."""
+    return digest_of(normalize_args(redact(dict(arguments)), spec_for(chosen)))
+
+
 class ProxyTraceWriter:
-    """Append-only hash chain for observe-only proxy calls (no plaintext)."""
+    """Append-only hash chain for the proxy (no payload/argument plaintext)."""
 
     def __init__(
         self,
@@ -396,18 +415,39 @@ class ProxyTraceWriter:
         upstream: str = "",
         upstream_tool: str = "",
         blocked: bool = False,
+        action: str = "forward",
+        rule: Optional[str] = None,
+        window_summary: Optional[Mapping[str, Any]] = None,
+        enforced: bool = True,
+        would_action: Optional[str] = None,
+        attempted: Optional[Sequence[str]] = None,
+        args_hash: Optional[str] = None,
+        rules_version: str = "observe-only",
     ) -> TraceRecord:
         seq, prev_hash = self.sink.expected_next()
-        args_hash = digest_of(
-            normalize_args(redact(dict(arguments)), spec_for(chosen))
-        )
+        if args_hash is None:
+            args_hash = call_args_hash(chosen, arguments)
         extra: Dict[str, Any] = {
             "outcome": outcome,
             "upstream": upstream,
             "upstream_tool": upstream_tool,
+            "action": action,
+            "rule": rule,
+            "window_summary": dict(window_summary or {}),
+            "enforced": bool(enforced),
         }
+        if would_action is not None:
+            extra["would_action"] = would_action
         if blocked:
             extra["blocked"] = True
+        summary = dict(window_summary or {})
+        stop_hit = rule is not None and (action in {"cache", "block"} or not enforced)
+        stop_check = StopCheck(
+            rule=rule,
+            hit=bool(stop_hit),
+            attempted=list(attempted or []),
+            state_hash=summary.get("r2_state_hash") if isinstance(summary.get("r2_state_hash"), str) else None,
+        )
         record = TraceRecord(
             seq=seq,
             run_id=self.run_id,
@@ -415,14 +455,14 @@ class ProxyTraceWriter:
             turn=seq,
             model_id=self.model_id,
             gateway_version=GATEWAY_VERSION,
-            rules_version="observe-only",
+            rules_version=rules_version,
             offered=list(offered),
             chosen=chosen,
             args_hash=args_hash,
             result_digest=digest_result(dict(result_payload)),
             truncated=result_size_bytes(dict(result_payload)) > MAX_RESULT_BYTES,
             evidence_added=[],
-            stop_check=StopCheck(),
+            stop_check=stop_check,
             decision=decision,
             state="RUNNING",
             latency_ms=max(0, int(latency_ms)),
@@ -529,6 +569,21 @@ class ProxyRuntime:
         self.prompts_supported = False
         self._lock = anyio.Lock()
         self._trace_broken = False
+        self.governance: Optional[GovernanceEngine] = None
+        self.status_file = self.trace.path.parent / "governance-status.json"
+
+    def _ensure_governance(self) -> GovernanceEngine:
+        if self.governance is None:
+            catalog = self.catalog or ProxyCatalog((), ())
+            self.governance = GovernanceEngine(
+                self.config.governance,
+                [tool.exposed_name for tool in catalog.tools],
+                status_file=self.status_file,
+            )
+        return self.governance
+
+    def _rules_version(self) -> str:
+        return f"d2.1-governance({self.config.governance.mode})"
 
     async def start(self) -> None:
         stack = AsyncExitStack()
@@ -557,6 +612,8 @@ class ProxyRuntime:
             self.catalog = ProxyCatalog(
                 tools=tuple(exposed_all), filtered=tuple(filtered_all)
             )
+            self.governance = None
+            self._ensure_governance()
             self._stack = stack
         except BaseException:
             await stack.aclose()
@@ -570,9 +627,13 @@ class ProxyRuntime:
 
     def startup_payload(self) -> Dict[str, Any]:
         catalog = self.catalog or ProxyCatalog((), ())
-        return {
-            "proxy": "mcp-gateway-d1.1",
+        governance = self._ensure_governance()
+        payload = {
+            "proxy": "mcp-gateway-d2.1",
             "mode": self.config.mode,
+            "governance_mode": self.config.governance.mode,
+            "governance": self.config.governance.to_dict(),
+            "governance_status_file": str(self.status_file),
             "upstreams": [
                 {
                     "name": spec.name,
@@ -599,8 +660,11 @@ class ProxyRuntime:
             "trace_file": str(self.trace.path),
             "trace_dir": str(self.trace.path.parent),
             "run_id": self.trace.run_id,
-            "rules": "observe-only: no intercept, no stop rules",
+            "rules": f"governance mode={self.config.governance.mode}: R1/R2/R3 generic rules; R4/R5/R6 not enabled",
         }
+        # Keep the governance engine status snapshot fresh on startup.
+        governance.refresh_status()
+        return payload
 
     async def handle_list_tools(self, ctx: Any, params: Any) -> types.ListToolsResult:
         catalog = self.catalog or ProxyCatalog((), ())
@@ -616,10 +680,13 @@ class ProxyRuntime:
             offered = [tool.exposed_name for tool in catalog.tools]
             by_exposed = catalog.by_exposed()
             entry = by_exposed.get(exposed_name)
+            governance = self._ensure_governance()
+            args_hash = call_args_hash(exposed_name, arguments)
             start = time.monotonic()
             if self._trace_broken:
                 return _proxy_error_result(
-                    "[gateway] observe-only trace is broken; refusing call (fail-closed)"
+                    "[gateway] trace is broken; refusing call (fail-closed); "
+                    "请停下并告知用户网关轨迹写入失败，不要重试同一调用"
                 )
             if entry is None:
                 filtered_reasons = {
@@ -629,7 +696,8 @@ class ProxyRuntime:
                 reason = filtered_reasons.get(exposed_name, "not_in_read_only_catalog")
                 result = _proxy_error_result(
                     f"[gateway] tool {exposed_name!r} is not exposed "
-                    f"({reason}); this proxy only serves read-only tools"
+                    f"({reason}); this proxy only serves read-only tools. "
+                    f"请停下，不要重试同一调用或尝试写工具。"
                 )
                 await self._record_or_fail(
                     offered=offered,
@@ -642,13 +710,46 @@ class ProxyRuntime:
                     upstream=exposed_name.split(".", 1)[0] if "." in exposed_name else "",
                     upstream_tool=exposed_name.split(".", 1)[1] if "." in exposed_name else exposed_name,
                     blocked=True,
+                    action="block",
+                    rule=None,
+                    window_summary=governance.window_summary(),
+                    attempted=[],
+                    args_hash=args_hash,
+                    rules_version=self._rules_version(),
+                )
+                return result
+
+            plan = governance.pre_call(exposed_name, args_hash)
+            if plan.action in {"cache", "block"} and plan.result is not None:
+                result = plan.result
+                await self._record_or_fail(
+                    offered=offered,
+                    chosen=exposed_name,
+                    arguments=arguments,
+                    result=result,
+                    latency_ms=int(round((time.monotonic() - start) * 1000)),
+                    decision=plan.decision,
+                    outcome=plan.outcome,
+                    upstream=entry.upstream,
+                    upstream_tool=entry.upstream_name,
+                    blocked=plan.blocked,
+                    action=plan.action,
+                    rule=plan.rule,
+                    window_summary=plan.window_summary,
+                    enforced=plan.enforced,
+                    would_action=plan.would_action,
+                    attempted=plan.attempted,
+                    args_hash=args_hash,
+                    rules_version=self._rules_version(),
+                    trace_payload=plan.trace_payload,
                 )
                 return result
 
             upstream = self._by_name.get(entry.upstream)
             if upstream is None:
                 result = _proxy_error_result(
-                    f"[gateway] upstream {entry.upstream!r} is not running"
+                    f"[gateway] upstream {entry.upstream!r} is not running; "
+                    f"请停止调用并向用户汇报网关上游未启动。"
                 )
                 await self._record_or_fail(
                     offered=offered,
@@ -660,18 +761,32 @@ class ProxyRuntime:
                     outcome="error",
                     upstream=entry.upstream,
                     upstream_tool=entry.upstream_name,
+                    action="forward",
+                    rule=plan.rule,
+                    window_summary=governance.window_summary(),
+                    enforced=plan.enforced,
+                    would_action=plan.would_action,
+                    attempted=plan.attempted,
+                    args_hash=args_hash,
+                    rules_version=self._rules_version(),
                 )
                 return result
 
             try:
                 result = await upstream.call_tool(entry.upstream_name, arguments)
-                outcome = "error" if result.is_error else "success"
             except UpstreamFailure as exc:
                 result = _proxy_error_result(
                     f"[gateway] upstream {entry.upstream}.{entry.upstream_name} failed: "
                     f"{tail_of_exception(exc)}"
                 )
-                outcome = "error"
+            result_payload = _tool_result_payload(result)
+            plan = governance.finish_forward(
+                plan,
+                tool=exposed_name,
+                args_hash=args_hash,
+                result_payload=result_payload,
+                result=result,
+            )
             latency_ms = int(round((time.monotonic() - start) * 1000))
             await self._record_or_fail(
                 offered=offered,
@@ -679,10 +794,19 @@ class ProxyRuntime:
                 arguments=arguments,
                 result=result,
                 latency_ms=latency_ms,
-                decision="forward",
-                outcome=outcome,
+                decision=plan.decision,
+                outcome=plan.outcome,
                 upstream=entry.upstream,
                 upstream_tool=entry.upstream_name,
+                blocked=False,
+                action=plan.action,
+                rule=plan.rule,
+                window_summary=plan.window_summary,
+                enforced=plan.enforced,
+                would_action=plan.would_action,
+                attempted=plan.attempted,
+                args_hash=args_hash,
+                rules_version=self._rules_version(),
             )
             return result
 
@@ -699,19 +823,40 @@ class ProxyRuntime:
         upstream: str,
         upstream_tool: str,
         blocked: bool = False,
+        action: str = "forward",
+        rule: Optional[str] = None,
+        window_summary: Optional[Mapping[str, Any]] = None,
+        enforced: bool = True,
+        would_action: Optional[str] = None,
+        attempted: Optional[Sequence[str]] = None,
+        args_hash: Optional[str] = None,
+        rules_version: Optional[str] = None,
+        trace_payload: Optional[Mapping[str, Any]] = None,
     ) -> None:
         try:
             self.trace.record(
                 offered=offered,
                 chosen=chosen,
                 arguments=arguments,
-                result_payload=_tool_result_payload(result),
+                result_payload=(
+                    trace_payload
+                    if trace_payload is not None
+                    else _tool_result_payload(result)
+                ),
                 latency_ms=latency_ms,
                 decision=decision,
                 outcome=outcome,
                 upstream=upstream,
                 upstream_tool=upstream_tool,
                 blocked=blocked,
+                action=action,
+                rule=rule,
+                window_summary=window_summary,
+                enforced=enforced,
+                would_action=would_action,
+                attempted=attempted,
+                args_hash=args_hash,
+                rules_version=rules_version or self._rules_version(),
             )
         except Exception as exc:  # noqa: BLE001 - fail closed on any trace failure
             self._trace_broken = True
@@ -775,8 +920,9 @@ def create_app(
         config.name,
         version=GATEWAY_VERSION,
         instructions=(
-            "D1.1 observe-only read-only proxy: namespaced read-only tools from "
-            "configured upstreams, hash-chained trace, no interception."
+            "D2.1 read-only filesystem proxy with generic governance: namespaced "
+            "read-only tools, hash-chained trace, R1 duplicate cache replay, "
+            "R2 no-progress plateau block, R3 per-minute/per-hour budget block."
         ),
         lifespan=_lifespan,
         on_list_tools=runtime.handle_list_tools,

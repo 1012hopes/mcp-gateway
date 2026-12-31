@@ -1,0 +1,90 @@
+{
+  "schema": "d2-governance-status-v1",
+  "generated_at": "2026-12-31T17:54:25+08:00",
+  "mode": "enforce",
+  "rules": {
+    "R1": {
+      "enabled": true,
+      "window_size": 2,
+      "ttl_s": 300
+    },
+    "R2": {
+      "enabled": true,
+      "window": 4
+    },
+    "R3": {
+      "enabled": true,
+      "max_calls_per_minute": 120,
+      "max_calls_per_hour": 1800
+    }
+  },
+  "rule_hits": {
+    "R1": 1,
+    "R2": 0,
+    "R3": 0
+  },
+  "action_counts": {
+    "forward": 4,
+    "cache": 1,
+    "block": 0
+  },
+  "current_window": {
+    "size": 2,
+    "max_size": 2,
+    "ttl_s": 300,
+    "entries": [
+      {
+        "seq": 4,
+        "first_seq": 4,
+        "tool": "fs.read_text_file",
+        "args_hash": "24195d9cb3f13bffcabb3909b07256004e1832b92f5880cd128b345d70755823",
+        "result_digest": "218b29c1d67defb9950bf96515d6d32f6e20c563faf09184b3fedbcd656fcf2a",
+        "first_called_at": "2026-12-31T17:54:25+08:00",
+        "last_called_at": "2026-12-31T17:54:25+08:00",
+        "age_s": 0.034,
+        "expires_in_s": 299.966
+      },
+      {
+        "seq": 5,
+        "first_seq": 5,
+        "tool": "fs.read_text_file",
+        "args_hash": "5aff422311aaf6f4983b3d9ae0b75826621e553375d62a2f03fa5578e5e64be1",
+        "result_digest": "06954b753f0a0ee7cfaadcff50042cf0c85141f723d2ade51c9beccd4bb0e2a3",
+        "first_called_at": "2026-12-31T17:54:25+08:00",
+        "last_called_at": "2026-12-31T17:54:25+08:00",
+        "age_s": 0.0,
+        "expires_in_s": 300.0
+      }
+    ],
+    "r2": {
+      "window": 4,
+      "consecutive_unchanged": 2,
+      "tripped": false,
+      "state_hash": "d7ca97e691d82917d30aecb9e0098b1f92310d2373f7bf3bab5533da65fc5052",
+      "explored_tools": [
+        "fs.read_text_file"
+      ],
+      "seen_result_count": 3
+    },
+    "r3": {
+      "max_calls_per_minute": 120,
+      "max_calls_per_hour": 1800,
+      "minute_calls": 5,
+      "hour_calls": 5,
+      "minute_wait_s": 0,
+      "hour_wait_s": 0
+    }
+  },
+  "recent_interceptions": [
+    {
+      "time": "2026-12-31T17:54:25+08:00",
+      "action": "cache",
+      "rule": "R1",
+      "tool": "fs.read_text_file",
+      "args_hash": "5aff422311aaf6f4983b3d9ae0b75826621e553375d62a2f03fa5578e5e64be1",
+      "decision": "halt_duplicate",
+      "reason": "R1 重复回填：窗口内命中相同工具 fs.read_text_file 与参数哈希；文件可能已变化（首次调用时间 2026-12-31T17:54:25+08:00），本次来自网关缓存。"
+    }
+  ],
+  "recent_blocks": []
+}

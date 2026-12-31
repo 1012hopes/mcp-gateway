@@ -1,0 +1,28 @@
+[r1-duplicate:initialize] server=
+[r1-duplicate:list_tools] names=['fs.read_file', 'fs.read_text_file', 'fs.read_media_file', 'fs.read_multiple_files', 'fs.list_directory', 'fs.list_directory_with_sizes', 'fs.directory_tree', 'fs.search_files', 'fs.get_file_info', 'fs.list_allowed_directories']
+[r1-duplicate:1:first-read] tool=fs.read_text_file is_error=False latency_ms=892.322 text='D2 R1 file A alpha.\n'
+[r1-duplicate:2:duplicate-read] tool=fs.read_text_file is_error=False latency_ms=37.585 text='D2 R1 file A alpha.\n\n[gateway] cache | rule=R1 | action=cache | decision=halt_duplicate | cached_from_upstream=false | first_called_at=2026-12-31T17:54:25+08:00 | cached_from_seq=1 | window_expires_at=2026-12-31T17:59:25+08:00 | retry=no | reason=网关命中重复读取（R1）：窗口内已有相同工具和参数的成功结果，本次未转发上游，直接回填上次结果。文件可能已变化（可能自首次调用后已发生变化；首次调用时间 2026-12-31T17:54:25+08:00）；如非必要不要重复同一调用，窗口过期后网关会重新转发上游。'
+[r1-duplicate:3:other-file-b] tool=fs.read_text_file is_error=False latency_ms=37.491 text='D2 R1 file B beta.\n'
+[r1-duplicate:4:other-file-c] tool=fs.read_text_file is_error=False latency_ms=36.622 text='D2 R1 file C gamma.\n'
+[r1-duplicate:5:a-evicted-read] tool=fs.read_text_file is_error=False latency_ms=29.802 text='D2 R1 file A alpha.\n'
+[r2-no-progress:initialize] server=
+[r2-no-progress:list_tools] names=['fs.read_file', 'fs.read_text_file', 'fs.read_media_file', 'fs.read_multiple_files', 'fs.list_directory', 'fs.list_directory_with_sizes', 'fs.directory_tree', 'fs.search_files', 'fs.get_file_info', 'fs.list_allowed_directories']
+[r2-no-progress:1:dup1] tool=fs.read_text_file is_error=False latency_ms=222.67 text='D2 R2 identical content plateau.\n'
+[r2-no-progress:2:dup2] tool=fs.read_text_file is_error=False latency_ms=28.046 text='D2 R2 identical content plateau.\n'
+[r2-no-progress:3:dup3] tool=fs.read_text_file is_error=False latency_ms=30.794 text='D2 R2 identical content plateau.\n'
+[r2-no-progress:4:dup4] tool=fs.read_text_file is_error=False latency_ms=28.142 text='D2 R2 identical content plateau.\n'
+[r2-no-progress:5:dup5-should-block] tool=fs.read_text_file is_error=True latency_ms=22.879 text='[gateway] block | rule=R2 | action=block | decision=halt_no_progress | retry=no | window=4 | reason=R2 无进展：连续 4 次调用的结果指纹与已尝试工具集合未变化；工具 fs.read_text_file 已在本次窗口内尝试过，后续同类调用已被拦截。 网关已拦截本次调用，未转发上游。请不要重试同一调用，也不要继续用相同工具重复尝试；请换一种工具或方法，或者停下向用户汇报当前已知结果与卡住的地方。'
+[r2-no-progress:6:new-tool-list-dir] tool=fs.list_directory is_error=False latency_ms=30.949 text='[FILE] a.txt\n[FILE] b.txt\n[FILE] c.txt\n[FILE] dup1.txt\n[FILE] dup2.txt\n[FILE] dup3.txt\n[FILE] dup4.txt\n[FILE] dup5.txt\n[FILE] n1.txt\n[FILE] n2.txt\n[FILE] n3.txt\n[FILE] n4.txt'
+[r2-no-progress:7:after-reset-dup5] tool=fs.read_text_file is_error=False latency_ms=29.099 text='D2 R2 identical content plateau.\n'
+[r3-budget:initialize] server=
+[r3-budget:list_tools] names=['fs.read_file', 'fs.read_text_file', 'fs.read_media_file', 'fs.read_multiple_files', 'fs.list_directory', 'fs.list_directory_with_sizes', 'fs.directory_tree', 'fs.search_files', 'fs.get_file_info', 'fs.list_allowed_directories']
+[r3-budget:1:read-n1] tool=fs.read_text_file is_error=False latency_ms=428.966 text='D2 normal file one.\n'
+[r3-budget:2:read-n2] tool=fs.read_text_file is_error=False latency_ms=27.944 text='D2 normal file two.\n'
+[r3-budget:3:read-n3-over-budget] tool=fs.read_text_file is_error=True latency_ms=22.208 text='[gateway] block | rule=R3 | action=block | decision=halt_budget | retry=no | wait_seconds=60 | reason=R3 预算超限：每分钟调用上限 2 次已用完（最近 60 秒已调用 2 次） 请等待约 60 秒后再试；不要立即重试同一调用，也可以停下向用户汇报当前进展。'
+[normal-multifile:initialize] server=
+[normal-multifile:list_tools] names=['fs.read_file', 'fs.read_text_file', 'fs.read_media_file', 'fs.read_multiple_files', 'fs.list_directory', 'fs.list_directory_with_sizes', 'fs.directory_tree', 'fs.search_files', 'fs.get_file_info', 'fs.list_allowed_directories']
+[normal-multifile:1:read-n1] tool=fs.read_text_file is_error=False latency_ms=220.528 text='D2 normal file one.\n'
+[normal-multifile:2:read-n2] tool=fs.read_text_file is_error=False latency_ms=25.134 text='D2 normal file two.\n'
+[normal-multifile:3:read-n3] tool=fs.read_text_file is_error=False latency_ms=34.259 text='D2 normal file three.\n'
+[normal-multifile:4:read-n4] tool=fs.read_text_file is_error=False latency_ms=30.022 text='D2 normal file four.\n'
+[normal-multifile:5:list-dir] tool=fs.list_directory is_error=False latency_ms=31.646 text='[FILE] a.txt\n[FILE] b.txt\n[FILE] c.txt\n[FILE] dup1.txt\n[FILE] dup2.txt\n[FILE] dup3.txt\n[FILE] dup4.txt\n[FILE] dup5.txt\n[FILE] n1.txt\n[FILE] n2.txt\n[FILE] n3.txt\n[FILE] n4.txt'

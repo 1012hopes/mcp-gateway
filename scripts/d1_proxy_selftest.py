@@ -400,6 +400,9 @@ def main() -> int:
                 "call_timeout_s": 30,
             }
         ],
+        # Keep this historical D1.1 latency/duplicate-read selftest on the
+        # pure proxy path; D2.1 governance is covered by d2_governance_selftest.
+        "governance": {"mode": "off"},
     }
     _write_json(config_path, config_data)
 
@@ -448,7 +451,7 @@ def main() -> int:
                 server_log_file.flush()
                 lines = server_log_path.read_text(encoding="utf-8", errors="replace").splitlines()
                 for line in lines:
-                    if line.startswith("{") and '"proxy": "mcp-gateway-d1.1"' in line:
+                    if line.startswith("{") and '"proxy": "mcp-gateway-d' in line:
                         try:
                             startup_payload = json.loads(line)
                         except json.JSONDecodeError:

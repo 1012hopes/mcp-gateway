@@ -1,0 +1,9 @@
+D2.1 治理状态  mode=enforce  generated_at=2026-12-31T17:54:25+08:00
+规则命中计数: R1=1 R2=0 R3=0 | 动作计数: forward=4 cache=1 block=0
+当前窗口: 2/2 条，TTL=300s
+  #4 tool=fs.read_text_file args_hash=24195d9cb3f1 result_digest=218b29c1d67d first=2026-12-31T17:54:25+08:00 expires_in=299.966s
+  #5 tool=fs.read_text_file args_hash=5aff422311aa result_digest=06954b753f0a first=2026-12-31T17:54:25+08:00 expires_in=300.0s
+  R2: 连续无变化=2 阈值=4 tripped=False state_hash=d7ca97e691d8
+  R3: 最近60秒=5/120次 最近3600秒=5/1800次 等待(分/时)=0s/0s
+最近拦截/回填 (1 条):
+  [2026-12-31T17:54:25+08:00] action=cache rule=R1 tool=fs.read_text_file args_hash=5aff422311aa decision=halt_duplicate reason=R1 重复回填：窗口内命中相同工具 fs.read_text_file 与参数哈希；文件可能已变化（首次调用时间 2026-12-31T17:54:25+08:00），本次来自网关缓存。

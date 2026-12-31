@@ -1,0 +1,145 @@
+{
+  "schema": "d2-governance-status-v1",
+  "generated_at": "2026-12-31T17:54:31+08:00",
+  "mode": "enforce",
+  "rules": {
+    "R1": {
+      "enabled": true,
+      "window_size": 16,
+      "ttl_s": 300
+    },
+    "R2": {
+      "enabled": true,
+      "window": 4
+    },
+    "R3": {
+      "enabled": true,
+      "max_calls_per_minute": 120,
+      "max_calls_per_hour": 1800
+    }
+  },
+  "rule_hits": {
+    "R1": 0,
+    "R2": 1,
+    "R3": 0
+  },
+  "action_counts": {
+    "forward": 6,
+    "cache": 0,
+    "block": 1
+  },
+  "current_window": {
+    "size": 6,
+    "max_size": 16,
+    "ttl_s": 300,
+    "entries": [
+      {
+        "seq": 1,
+        "first_seq": 1,
+        "tool": "fs.read_text_file",
+        "args_hash": "453e9c4f9264649bbe7c3dab301f8d7a85df561bc8f8940de092c4215b96bb2e",
+        "result_digest": "8c826dd0aa646f7874d2625a4a2de8ae200a22539055ec32e3b294e541f9a72d",
+        "first_called_at": "2026-12-31T17:54:31+08:00",
+        "last_called_at": "2026-12-31T17:54:31+08:00",
+        "age_s": 0.164,
+        "expires_in_s": 299.836
+      },
+      {
+        "seq": 2,
+        "first_seq": 2,
+        "tool": "fs.read_text_file",
+        "args_hash": "ab677d47356d933766e217ac1b0fa9d67540ff8e8b429855925b7ab0fbac6114",
+        "result_digest": "8c826dd0aa646f7874d2625a4a2de8ae200a22539055ec32e3b294e541f9a72d",
+        "first_called_at": "2026-12-31T17:54:31+08:00",
+        "last_called_at": "2026-12-31T17:54:31+08:00",
+        "age_s": 0.141,
+        "expires_in_s": 299.859
+      },
+      {
+        "seq": 3,
+        "first_seq": 3,
+        "tool": "fs.read_text_file",
+        "args_hash": "f11af05a82d69f18f9e092e0d4d4780076126a26f8764d20215f17efd1351778",
+        "result_digest": "8c826dd0aa646f7874d2625a4a2de8ae200a22539055ec32e3b294e541f9a72d",
+        "first_called_at": "2026-12-31T17:54:31+08:00",
+        "last_called_at": "2026-12-31T17:54:31+08:00",
+        "age_s": 0.112,
+        "expires_in_s": 299.888
+      },
+      {
+        "seq": 4,
+        "first_seq": 4,
+        "tool": "fs.read_text_file",
+        "args_hash": "d5046bd7e6cefa1cc604ca6bcd867e2bca1250d584db4b139f37b8afcc919ee6",
+        "result_digest": "8c826dd0aa646f7874d2625a4a2de8ae200a22539055ec32e3b294e541f9a72d",
+        "first_called_at": "2026-12-31T17:54:31+08:00",
+        "last_called_at": "2026-12-31T17:54:31+08:00",
+        "age_s": 0.083,
+        "expires_in_s": 299.917
+      },
+      {
+        "seq": 5,
+        "first_seq": 5,
+        "tool": "fs.list_directory",
+        "args_hash": "4ae486c3a48f8dc732af672b138b438a1d96960304cc334d46bbc2687d169cbb",
+        "result_digest": "dbaeea8990b5236656ab743a51560c7782ac1c8ca9d44fe537093134867b607a",
+        "first_called_at": "2026-12-31T17:54:31+08:00",
+        "last_called_at": "2026-12-31T17:54:31+08:00",
+        "age_s": 0.028,
+        "expires_in_s": 299.972
+      },
+      {
+        "seq": 6,
+        "first_seq": 6,
+        "tool": "fs.read_text_file",
+        "args_hash": "03eef38a4c5741dda2bf567baceeccb3b5b04ff54ac74431aec4aae21f84c9b1",
+        "result_digest": "8c826dd0aa646f7874d2625a4a2de8ae200a22539055ec32e3b294e541f9a72d",
+        "first_called_at": "2026-12-31T17:54:31+08:00",
+        "last_called_at": "2026-12-31T17:54:31+08:00",
+        "age_s": 0.0,
+        "expires_in_s": 300.0
+      }
+    ],
+    "r2": {
+      "window": 4,
+      "consecutive_unchanged": 2,
+      "tripped": false,
+      "state_hash": "b395708dd473ecd33eed613c6eda8d336e70ac51ef12d0b300883ff8dd746d1d",
+      "explored_tools": [
+        "fs.list_directory",
+        "fs.read_text_file"
+      ],
+      "seen_result_count": 2
+    },
+    "r3": {
+      "max_calls_per_minute": 120,
+      "max_calls_per_hour": 1800,
+      "minute_calls": 6,
+      "hour_calls": 6,
+      "minute_wait_s": 0,
+      "hour_wait_s": 0
+    }
+  },
+  "recent_interceptions": [
+    {
+      "time": "2026-12-31T17:54:31+08:00",
+      "action": "block",
+      "rule": "R2",
+      "tool": "fs.read_text_file",
+      "args_hash": "03eef38a4c5741dda2bf567baceeccb3b5b04ff54ac74431aec4aae21f84c9b1",
+      "decision": "halt_no_progress",
+      "reason": "R2 无进展：连续 4 次调用的结果指纹与已尝试工具集合未变化；工具 fs.read_text_file 已在本次窗口内尝试过，后续同类调用已被拦截。"
+    }
+  ],
+  "recent_blocks": [
+    {
+      "time": "2026-12-31T17:54:31+08:00",
+      "action": "block",
+      "rule": "R2",
+      "tool": "fs.read_text_file",
+      "args_hash": "03eef38a4c5741dda2bf567baceeccb3b5b04ff54ac74431aec4aae21f84c9b1",
+      "decision": "halt_no_progress",
+      "reason": "R2 无进展：连续 4 次调用的结果指纹与已尝试工具集合未变化；工具 fs.read_text_file 已在本次窗口内尝试过，后续同类调用已被拦截。"
+    }
+  ]
+}

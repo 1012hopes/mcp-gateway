@@ -1,0 +1,12 @@
+D2.1 治理状态  mode=enforce  generated_at=2026-12-31T17:54:43+08:00
+规则命中计数: R1=0 R2=0 R3=0 | 动作计数: forward=5 cache=0 block=0
+当前窗口: 5/16 条，TTL=300s
+  #1 tool=fs.read_text_file args_hash=e8431db604e4 result_digest=3d6c1cf0f553 first=2026-12-31T17:54:43+08:00 expires_in=299.887s
+  #2 tool=fs.read_text_file args_hash=24d993c65704 result_digest=96d5323b1c2f first=2026-12-31T17:54:43+08:00 expires_in=299.908s
+  #3 tool=fs.read_text_file args_hash=2ffa50ea16e9 result_digest=a8ac733eb97d first=2026-12-31T17:54:43+08:00 expires_in=299.935s
+  #4 tool=fs.read_text_file args_hash=89938226fa2b result_digest=a67f24bcc397 first=2026-12-31T17:54:43+08:00 expires_in=299.969s
+  #5 tool=fs.list_directory args_hash=4ae486c3a48f result_digest=dbaeea8990b5 first=2026-12-31T17:54:43+08:00 expires_in=300.0s
+  R2: 连续无变化=1 阈值=4 tripped=False state_hash=727da049c0fd
+  R3: 最近60秒=5/120次 最近3600秒=5/1800次 等待(分/时)=0s/0s
+最近拦截/回填 (0 条):
+  (无)

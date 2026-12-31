@@ -19,5 +19,24 @@
       "cwd": "{root}",
       "call_timeout_s": 30
     }
-  ]
+  ],
+  "governance": {
+    "mode": "enforce",
+    "rules": {
+      "R1": {
+        "enabled": true,
+        "window_size": 16,
+        "ttl_s": 300
+      },
+      "R2": {
+        "enabled": true,
+        "window": 4
+      },
+      "R3": {
+        "enabled": true,
+        "max_calls_per_minute": 120,
+        "max_calls_per_hour": 1800
+      }
+    }
+  }
 }

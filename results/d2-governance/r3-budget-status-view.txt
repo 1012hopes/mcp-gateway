@@ -1,0 +1,9 @@
+D2.1 治理状态  mode=enforce  generated_at=2026-12-31T17:54:38+08:00
+规则命中计数: R1=0 R2=0 R3=1 | 动作计数: forward=2 cache=0 block=1
+当前窗口: 2/16 条，TTL=300s
+  #1 tool=fs.read_text_file args_hash=e8431db604e4 result_digest=3d6c1cf0f553 first=2026-12-31T17:54:37+08:00 expires_in=299.75s
+  #2 tool=fs.read_text_file args_hash=24d993c65704 result_digest=96d5323b1c2f first=2026-12-31T17:54:38+08:00 expires_in=299.978s
+  R2: 连续无变化=1 阈值=4 tripped=False state_hash=d92207f3068d
+  R3: 最近60秒=2/2次 最近3600秒=2/100次 等待(分/时)=60s/0s
+最近拦截/回填 (1 条):
+  [2026-12-31T17:54:38+08:00] action=block rule=R3 tool=fs.read_text_file args_hash=2ffa50ea16e9 decision=halt_budget reason=R3 预算超限：每分钟调用上限 2 次已用完（最近 60 秒已调用 2 次）

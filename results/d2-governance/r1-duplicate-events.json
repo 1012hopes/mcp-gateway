@@ -1,0 +1,629 @@
+{
+  "scenario": "r1-duplicate",
+  "governance": {
+    "mode": "enforce",
+    "rules": {
+      "R1": {
+        "enabled": true,
+        "window_size": 2,
+        "ttl_s": 300
+      },
+      "R2": {
+        "enabled": true,
+        "window": 4
+      },
+      "R3": {
+        "enabled": true,
+        "max_calls_per_minute": 120,
+        "max_calls_per_hour": 1800
+      }
+    }
+  },
+  "calls": [
+    {
+      "index": 1,
+      "label": "first-read",
+      "tool": "fs.read_text_file",
+      "arguments": {
+        "path": "a.txt"
+      },
+      "is_error": false,
+      "text": "D2 R1 file A alpha.\n",
+      "latency_ms": 892.322,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "D2 R1 file A alpha.\n"
+          }
+        ],
+        "structuredContent": {
+          "content": "D2 R1 file A alpha.\n"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "index": 2,
+      "label": "duplicate-read",
+      "tool": "fs.read_text_file",
+      "arguments": {
+        "path": "a.txt"
+      },
+      "is_error": false,
+      "text": "D2 R1 file A alpha.\n\n[gateway] cache | rule=R1 | action=cache | decision=halt_duplicate | cached_from_upstream=false | first_called_at=2026-12-31T17:54:25+08:00 | cached_from_seq=1 | window_expires_at=2026-12-31T17:59:25+08:00 | retry=no | reason=网关命中重复读取（R1）：窗口内已有相同工具和参数的成功结果，本次未转发上游，直接回填上次结果。文件可能已变化（可能自首次调用后已发生变化；首次调用时间 2026-12-31T17:54:25+08:00）；如非必要不要重复同一调用，窗口过期后网关会重新转发上游。",
+      "latency_ms": 37.585,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "D2 R1 file A alpha.\n"
+          },
+          {
+            "type": "text",
+            "text": "[gateway] cache | rule=R1 | action=cache | decision=halt_duplicate | cached_from_upstream=false | first_called_at=2026-12-31T17:54:25+08:00 | cached_from_seq=1 | window_expires_at=2026-12-31T17:59:25+08:00 | retry=no | reason=网关命中重复读取（R1）：窗口内已有相同工具和参数的成功结果，本次未转发上游，直接回填上次结果。文件可能已变化（可能自首次调用后已发生变化；首次调用时间 2026-12-31T17:54:25+08:00）；如非必要不要重复同一调用，窗口过期后网关会重新转发上游。"
+          }
+        ],
+        "structuredContent": {
+          "content": "D2 R1 file A alpha.\n"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "index": 3,
+      "label": "other-file-b",
+      "tool": "fs.read_text_file",
+      "arguments": {
+        "path": "b.txt"
+      },
+      "is_error": false,
+      "text": "D2 R1 file B beta.\n",
+      "latency_ms": 37.491,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "D2 R1 file B beta.\n"
+          }
+        ],
+        "structuredContent": {
+          "content": "D2 R1 file B beta.\n"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "index": 4,
+      "label": "other-file-c",
+      "tool": "fs.read_text_file",
+      "arguments": {
+        "path": "c.txt"
+      },
+      "is_error": false,
+      "text": "D2 R1 file C gamma.\n",
+      "latency_ms": 36.622,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "D2 R1 file C gamma.\n"
+          }
+        ],
+        "structuredContent": {
+          "content": "D2 R1 file C gamma.\n"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "index": 5,
+      "label": "a-evicted-read",
+      "tool": "fs.read_text_file",
+      "arguments": {
+        "path": "a.txt"
+      },
+      "is_error": false,
+      "text": "D2 R1 file A alpha.\n",
+      "latency_ms": 29.802,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "D2 R1 file A alpha.\n"
+          }
+        ],
+        "structuredContent": {
+          "content": "D2 R1 file A alpha.\n"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ],
+  "trace_file": "results/d2-governance/r1-duplicate-trace.jsonl",
+  "trace_records": [
+    {
+      "action": "forward",
+      "args_hash": "5aff422311aaf6f4983b3d9ae0b75826621e553375d62a2f03fa5578e5e64be1",
+      "chosen": "fs.read_text_file",
+      "decision": "forward",
+      "enforced": true,
+      "evidence_added": [],
+      "gateway_version": "0.11.0",
+      "hash": "777761824923b3aee77c2e45761a635fecb65445063edd088e7fb97b9cb82c6f",
+      "latency_ms": 625,
+      "model_id": "doubao-work-proxy",
+      "offered": [
+        "fs.read_file",
+        "fs.read_text_file",
+        "fs.read_media_file",
+        "fs.read_multiple_files",
+        "fs.list_directory",
+        "fs.list_directory_with_sizes",
+        "fs.directory_tree",
+        "fs.search_files",
+        "fs.get_file_info",
+        "fs.list_allowed_directories"
+      ],
+      "outcome": "success",
+      "parent_run_id": null,
+      "prev_hash": "fb699ee077fc0a5b147809ea6d16f9bebe51ad68d4c575bb90e9fda687714144",
+      "result_digest": "06954b753f0a0ee7cfaadcff50042cf0c85141f723d2ade51c9beccd4bb0e2a3",
+      "rule": null,
+      "rules_version": "d2.1-governance(enforce)",
+      "run_id": "proxy-20261231T095420Z-2e8950b7",
+      "schema_version": 3,
+      "seq": 1,
+      "session_id": "sess-6f321225",
+      "state": "RUNNING",
+      "stop_check": {
+        "attempted": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "evidence": [],
+        "hit": false,
+        "missing": [],
+        "rule": null,
+        "state_hash": "cd9ebc416cbf37a2ecada380eca6a6a2361849220ed4597520e619bdc0b6abe4"
+      },
+      "truncated": false,
+      "turn": 1,
+      "upstream": "fs",
+      "upstream_tool": "read_text_file",
+      "window_summary": {
+        "action_counts": {
+          "block": 0,
+          "cache": 0,
+          "forward": 0
+        },
+        "mode": "enforce",
+        "r2_consecutive": 1,
+        "r2_explored_tools": 1,
+        "r2_seen_results": 1,
+        "r2_state_hash": "cd9ebc416cbf37a2ecada380eca6a6a2361849220ed4597520e619bdc0b6abe4",
+        "r2_tripped": false,
+        "r2_window": 4,
+        "r3_hour_calls": 1,
+        "r3_minute_calls": 1,
+        "rule_hits": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0
+        },
+        "ttl_s": 300,
+        "window_max": 2,
+        "window_size": 1
+      }
+    },
+    {
+      "action": "cache",
+      "args_hash": "5aff422311aaf6f4983b3d9ae0b75826621e553375d62a2f03fa5578e5e64be1",
+      "chosen": "fs.read_text_file",
+      "decision": "halt_duplicate",
+      "enforced": true,
+      "evidence_added": [],
+      "gateway_version": "0.11.0",
+      "hash": "718217702386620cf014e677bfc2abf72c5cc949006f6b6d56d1c9ae45a6d56e",
+      "latency_ms": 16,
+      "model_id": "doubao-work-proxy",
+      "offered": [
+        "fs.read_file",
+        "fs.read_text_file",
+        "fs.read_media_file",
+        "fs.read_multiple_files",
+        "fs.list_directory",
+        "fs.list_directory_with_sizes",
+        "fs.directory_tree",
+        "fs.search_files",
+        "fs.get_file_info",
+        "fs.list_allowed_directories"
+      ],
+      "outcome": "success",
+      "parent_run_id": null,
+      "prev_hash": "777761824923b3aee77c2e45761a635fecb65445063edd088e7fb97b9cb82c6f",
+      "result_digest": "06954b753f0a0ee7cfaadcff50042cf0c85141f723d2ade51c9beccd4bb0e2a3",
+      "rule": "R1",
+      "rules_version": "d2.1-governance(enforce)",
+      "run_id": "proxy-20261231T095420Z-2e8950b7",
+      "schema_version": 3,
+      "seq": 2,
+      "session_id": "sess-6f321225",
+      "state": "RUNNING",
+      "stop_check": {
+        "attempted": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "evidence": [],
+        "hit": true,
+        "missing": [],
+        "rule": "R1",
+        "state_hash": "cd9ebc416cbf37a2ecada380eca6a6a2361849220ed4597520e619bdc0b6abe4"
+      },
+      "truncated": false,
+      "turn": 2,
+      "upstream": "fs",
+      "upstream_tool": "read_text_file",
+      "window_summary": {
+        "action_counts": {
+          "block": 0,
+          "cache": 1,
+          "forward": 1
+        },
+        "mode": "enforce",
+        "r2_consecutive": 2,
+        "r2_explored_tools": 1,
+        "r2_seen_results": 1,
+        "r2_state_hash": "cd9ebc416cbf37a2ecada380eca6a6a2361849220ed4597520e619bdc0b6abe4",
+        "r2_tripped": false,
+        "r2_window": 4,
+        "r3_hour_calls": 2,
+        "r3_minute_calls": 2,
+        "rule_hits": {
+          "R1": 1,
+          "R2": 0,
+          "R3": 0
+        },
+        "ttl_s": 300,
+        "window_max": 2,
+        "window_size": 2
+      }
+    },
+    {
+      "action": "forward",
+      "args_hash": "8b67cf4c0c2d23159569a8ccd9ba0a54fc93cbd855334cddd4b4d1a1121bf992",
+      "chosen": "fs.read_text_file",
+      "decision": "forward",
+      "enforced": true,
+      "evidence_added": [],
+      "gateway_version": "0.11.0",
+      "hash": "7a7c9edd4b5fff167d3fe473f977b3905cf3bfae7fb96b7c6ca195626a708d29",
+      "latency_ms": 16,
+      "model_id": "doubao-work-proxy",
+      "offered": [
+        "fs.read_file",
+        "fs.read_text_file",
+        "fs.read_media_file",
+        "fs.read_multiple_files",
+        "fs.list_directory",
+        "fs.list_directory_with_sizes",
+        "fs.directory_tree",
+        "fs.search_files",
+        "fs.get_file_info",
+        "fs.list_allowed_directories"
+      ],
+      "outcome": "success",
+      "parent_run_id": null,
+      "prev_hash": "718217702386620cf014e677bfc2abf72c5cc949006f6b6d56d1c9ae45a6d56e",
+      "result_digest": "9077831f7b93b3d8c8eed8b66265d1416705ad4e06b48f1af2cffad89abf8429",
+      "rule": null,
+      "rules_version": "d2.1-governance(enforce)",
+      "run_id": "proxy-20261231T095420Z-2e8950b7",
+      "schema_version": 3,
+      "seq": 3,
+      "session_id": "sess-6f321225",
+      "state": "RUNNING",
+      "stop_check": {
+        "attempted": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "evidence": [],
+        "hit": false,
+        "missing": [],
+        "rule": null,
+        "state_hash": "fa6e2d769b1e940d13c02a1ac2748a70cb7a042414d465e9bb5f08887d692760"
+      },
+      "truncated": false,
+      "turn": 3,
+      "upstream": "fs",
+      "upstream_tool": "read_text_file",
+      "window_summary": {
+        "action_counts": {
+          "block": 0,
+          "cache": 1,
+          "forward": 1
+        },
+        "mode": "enforce",
+        "r2_consecutive": 1,
+        "r2_explored_tools": 1,
+        "r2_seen_results": 2,
+        "r2_state_hash": "fa6e2d769b1e940d13c02a1ac2748a70cb7a042414d465e9bb5f08887d692760",
+        "r2_tripped": false,
+        "r2_window": 4,
+        "r3_hour_calls": 3,
+        "r3_minute_calls": 3,
+        "rule_hits": {
+          "R1": 1,
+          "R2": 0,
+          "R3": 0
+        },
+        "ttl_s": 300,
+        "window_max": 2,
+        "window_size": 2
+      }
+    },
+    {
+      "action": "forward",
+      "args_hash": "24195d9cb3f13bffcabb3909b07256004e1832b92f5880cd128b345d70755823",
+      "chosen": "fs.read_text_file",
+      "decision": "forward",
+      "enforced": true,
+      "evidence_added": [],
+      "gateway_version": "0.11.0",
+      "hash": "485c367f65781090814ec975e93f0cddaf5a97a236195e944985aea187db39e7",
+      "latency_ms": 16,
+      "model_id": "doubao-work-proxy",
+      "offered": [
+        "fs.read_file",
+        "fs.read_text_file",
+        "fs.read_media_file",
+        "fs.read_multiple_files",
+        "fs.list_directory",
+        "fs.list_directory_with_sizes",
+        "fs.directory_tree",
+        "fs.search_files",
+        "fs.get_file_info",
+        "fs.list_allowed_directories"
+      ],
+      "outcome": "success",
+      "parent_run_id": null,
+      "prev_hash": "7a7c9edd4b5fff167d3fe473f977b3905cf3bfae7fb96b7c6ca195626a708d29",
+      "result_digest": "218b29c1d67defb9950bf96515d6d32f6e20c563faf09184b3fedbcd656fcf2a",
+      "rule": null,
+      "rules_version": "d2.1-governance(enforce)",
+      "run_id": "proxy-20261231T095420Z-2e8950b7",
+      "schema_version": 3,
+      "seq": 4,
+      "session_id": "sess-6f321225",
+      "state": "RUNNING",
+      "stop_check": {
+        "attempted": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "evidence": [],
+        "hit": false,
+        "missing": [],
+        "rule": null,
+        "state_hash": "d7ca97e691d82917d30aecb9e0098b1f92310d2373f7bf3bab5533da65fc5052"
+      },
+      "truncated": false,
+      "turn": 4,
+      "upstream": "fs",
+      "upstream_tool": "read_text_file",
+      "window_summary": {
+        "action_counts": {
+          "block": 0,
+          "cache": 1,
+          "forward": 2
+        },
+        "mode": "enforce",
+        "r2_consecutive": 1,
+        "r2_explored_tools": 1,
+        "r2_seen_results": 3,
+        "r2_state_hash": "d7ca97e691d82917d30aecb9e0098b1f92310d2373f7bf3bab5533da65fc5052",
+        "r2_tripped": false,
+        "r2_window": 4,
+        "r3_hour_calls": 4,
+        "r3_minute_calls": 4,
+        "rule_hits": {
+          "R1": 1,
+          "R2": 0,
+          "R3": 0
+        },
+        "ttl_s": 300,
+        "window_max": 2,
+        "window_size": 2
+      }
+    },
+    {
+      "action": "forward",
+      "args_hash": "5aff422311aaf6f4983b3d9ae0b75826621e553375d62a2f03fa5578e5e64be1",
+      "chosen": "fs.read_text_file",
+      "decision": "forward",
+      "enforced": true,
+      "evidence_added": [],
+      "gateway_version": "0.11.0",
+      "hash": "9dff95343bc21963399c6c5bd899915b8d3f7dda33d3e6b54b313d5377c251f3",
+      "latency_ms": 0,
+      "model_id": "doubao-work-proxy",
+      "offered": [
+        "fs.read_file",
+        "fs.read_text_file",
+        "fs.read_media_file",
+        "fs.read_multiple_files",
+        "fs.list_directory",
+        "fs.list_directory_with_sizes",
+        "fs.directory_tree",
+        "fs.search_files",
+        "fs.get_file_info",
+        "fs.list_allowed_directories"
+      ],
+      "outcome": "success",
+      "parent_run_id": null,
+      "prev_hash": "485c367f65781090814ec975e93f0cddaf5a97a236195e944985aea187db39e7",
+      "result_digest": "06954b753f0a0ee7cfaadcff50042cf0c85141f723d2ade51c9beccd4bb0e2a3",
+      "rule": null,
+      "rules_version": "d2.1-governance(enforce)",
+      "run_id": "proxy-20261231T095420Z-2e8950b7",
+      "schema_version": 3,
+      "seq": 5,
+      "session_id": "sess-6f321225",
+      "state": "RUNNING",
+      "stop_check": {
+        "attempted": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "evidence": [],
+        "hit": false,
+        "missing": [],
+        "rule": null,
+        "state_hash": "d7ca97e691d82917d30aecb9e0098b1f92310d2373f7bf3bab5533da65fc5052"
+      },
+      "truncated": false,
+      "turn": 5,
+      "upstream": "fs",
+      "upstream_tool": "read_text_file",
+      "window_summary": {
+        "action_counts": {
+          "block": 0,
+          "cache": 1,
+          "forward": 3
+        },
+        "mode": "enforce",
+        "r2_consecutive": 2,
+        "r2_explored_tools": 1,
+        "r2_seen_results": 3,
+        "r2_state_hash": "d7ca97e691d82917d30aecb9e0098b1f92310d2373f7bf3bab5533da65fc5052",
+        "r2_tripped": false,
+        "r2_window": 4,
+        "r3_hour_calls": 5,
+        "r3_minute_calls": 5,
+        "rule_hits": {
+          "R1": 1,
+          "R2": 0,
+          "R3": 0
+        },
+        "ttl_s": 300,
+        "window_max": 2,
+        "window_size": 2
+      }
+    }
+  ],
+  "status_file": "results/d2-governance/r1-duplicate-status.json",
+  "status": {
+    "schema": "d2-governance-status-v1",
+    "generated_at": "2026-12-31T17:54:25+08:00",
+    "mode": "enforce",
+    "rules": {
+      "R1": {
+        "enabled": true,
+        "window_size": 2,
+        "ttl_s": 300
+      },
+      "R2": {
+        "enabled": true,
+        "window": 4
+      },
+      "R3": {
+        "enabled": true,
+        "max_calls_per_minute": 120,
+        "max_calls_per_hour": 1800
+      }
+    },
+    "rule_hits": {
+      "R1": 1,
+      "R2": 0,
+      "R3": 0
+    },
+    "action_counts": {
+      "forward": 4,
+      "cache": 1,
+      "block": 0
+    },
+    "current_window": {
+      "size": 2,
+      "max_size": 2,
+      "ttl_s": 300,
+      "entries": [
+        {
+          "seq": 4,
+          "first_seq": 4,
+          "tool": "fs.read_text_file",
+          "args_hash": "24195d9cb3f13bffcabb3909b07256004e1832b92f5880cd128b345d70755823",
+          "result_digest": "218b29c1d67defb9950bf96515d6d32f6e20c563faf09184b3fedbcd656fcf2a",
+          "first_called_at": "2026-12-31T17:54:25+08:00",
+          "last_called_at": "2026-12-31T17:54:25+08:00",
+          "age_s": 0.034,
+          "expires_in_s": 299.966
+        },
+        {
+          "seq": 5,
+          "first_seq": 5,
+          "tool": "fs.read_text_file",
+          "args_hash": "5aff422311aaf6f4983b3d9ae0b75826621e553375d62a2f03fa5578e5e64be1",
+          "result_digest": "06954b753f0a0ee7cfaadcff50042cf0c85141f723d2ade51c9beccd4bb0e2a3",
+          "first_called_at": "2026-12-31T17:54:25+08:00",
+          "last_called_at": "2026-12-31T17:54:25+08:00",
+          "age_s": 0.0,
+          "expires_in_s": 300.0
+        }
+      ],
+      "r2": {
+        "window": 4,
+        "consecutive_unchanged": 2,
+        "tripped": false,
+        "state_hash": "d7ca97e691d82917d30aecb9e0098b1f92310d2373f7bf3bab5533da65fc5052",
+        "explored_tools": [
+          "fs.read_text_file"
+        ],
+        "seen_result_count": 3
+      },
+      "r3": {
+        "max_calls_per_minute": 120,
+        "max_calls_per_hour": 1800,
+        "minute_calls": 5,
+        "hour_calls": 5,
+        "minute_wait_s": 0,
+        "hour_wait_s": 0
+      }
+    },
+    "recent_interceptions": [
+      {
+        "time": "2026-12-31T17:54:25+08:00",
+        "action": "cache",
+        "rule": "R1",
+        "tool": "fs.read_text_file",
+        "args_hash": "5aff422311aaf6f4983b3d9ae0b75826621e553375d62a2f03fa5578e5e64be1",
+        "decision": "halt_duplicate",
+        "reason": "R1 重复回填：窗口内命中相同工具 fs.read_text_file 与参数哈希；文件可能已变化（首次调用时间 2026-12-31T17:54:25+08:00），本次来自网关缓存。"
+      }
+    ],
+    "recent_blocks": []
+  },
+  "trace_verify": {
+    "ok": true,
+    "records": 5,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ]
+  },
+  "error": null
+}

@@ -74,4 +74,4 @@
 - 冻结哈希清单：`results/m0/FREEZE.sha256`
 - 四处漂移 grep 自查：`results/m0/drift-grep.txt`
 - CI 工作流：`.github/workflows/ci.yml`（unittest 全量 + `scripts/experiment.py --only t01,t02` 冒烟；非零退出即红）
-- CI 实跑链接：待首次运行后填入（由 GitHub Actions 触发）
+- CI 实跑（绿）：**https://github.com/1012hopes/mcp-gateway/actions/runs/52883472916**（run 52883472916，head `1df8f90ddcb262bc3cbcb62884bc3adb81977ae1`，ubuntu-latest / Python 3.12.16 / mcp 2.3.0；全量 `Ran 634 tests in 88.717s — OK`（Linux 上 skipped=0，Windows 跳过的符号链接用例在此真跑通过）；冒烟 `2/2 right, 0/2 misstop, calls 20 -> 7 (65.0% saved), PASS`；job `test` 2m2s）。证据落盘：`results/m0/ci-run.txt`、`results/m0/ci-run-52883472916.json`、`results/m0/ci-artifact/unittest-ci.log`、`results/m0/ci-artifact/experiment-smoke-ci.log`、`results/m0/ci-job-163717625663.log`。

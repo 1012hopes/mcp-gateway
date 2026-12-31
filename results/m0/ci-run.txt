@@ -1,0 +1,36 @@
+M0 CI evidence (GitHub Actions)
+===============================
+
+Workflow: .github/workflows/ci.yml
+Run ID: 52883472916
+URL: https://github.com/1012hopes/mcp-gateway/actions/runs/52883472916
+Event: push to main
+Head commit: 1df8f90ddcb262bc3cbcb62884bc3adb81977ae1 (chore(m0): freeze baseline, fix doc drift, add CI)
+Status: completed  |  Conclusion: success (green)
+Runner: ubuntu-latest  |  Python 3.12.16  |  mcp 2.3.0 (pinned mcp==2.3.0)
+Job: test (ID 163717625663), duration 2m2s
+
+Steps (all success):
+  1. Set up job
+  2. Run actions/checkout@v4
+  3. Set up Python 3.12
+  4. Install dependencies (pinned to the M0-verified SDK version)
+  5. Report versions                      -> Python 3.12.16 / mcp 2.3.0
+  6. Full unittest suite (non-zero exit = red)
+        Ran 634 tests in 88.717s
+        OK  (skipped=0 on Linux; the Windows-skipped symlink test ran and passed)
+  7. Experiment smoke subset (non-zero exit = red)
+        python scripts/experiment.py --only t01,t02 --out results/table-smoke.md
+        misstop 0/2 (0.0%) | right 2/2 | late 0/2 | calls 20 -> 7 (65.0% saved)
+        PASS: 2/2 stopped correctly, 0 misstops, 65.0% of the calls saved
+  8. Upload CI logs (artifact m0-ci-logs: unittest-ci.log, experiment-smoke-ci.log)
+
+Local copies of CI evidence:
+  results/m0/ci-run-52883472916.json      gh run view --json metadata (steps/conclusions/url)
+  results/m0/ci-artifact/unittest-ci.log  CI full unittest verbose log (634 test lines)
+  results/m0/ci-artifact/experiment-smoke-ci.log  CI experiment smoke log
+  results/m0/ci-job-163717625663.log      gh run view --job log (full job log with timestamps)
+
+Note: GitHub showed a non-blocking annotation that Node.js 20 is deprecated for
+actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4 (runner
+forces Node 24); all steps still succeeded.

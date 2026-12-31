@@ -14,12 +14,12 @@
 
 **demo（可复算）**
 
-```bash
-uv run python scripts/experiment.py                # 20 任务 × 双臂 → results/table.md
-uv run python -m gateway.trace serve --dir traces  # 只绑 127.0.0.1；打开 /play 亲手跑一条任务
+```powershell
+.venv\Scripts\python.exe scripts\experiment.py                # 20 任务 × 双臂 → results/table.md
+.venv\Scripts\python.exe -m gateway.trace serve --dir traces  # 只绑 127.0.0.1；打开 /play 亲手跑一条任务
 ```
 
-（不带 `uv` 时用虚拟环境解释器：`.venv\Scripts\python.exe scripts\experiment.py`。）
+（装了 `uv` 可用 `uv run python ...`；Linux/macOS 虚拟环境解释器为 `.venv/bin/python`。）
 
 **已知局限入口**：下方「[已知局限](#已知局限)」；基线快照与 M0 证据见 [`results/m0/BASELINE.md`](results/m0/BASELINE.md)。
 

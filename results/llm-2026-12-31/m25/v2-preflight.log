@@ -1,0 +1,1 @@
+M2.5 preflight {'head': 'ec968284eceb7c14f7fb567f45b2ca4dcb965ff8', 'ledger_schema': 'mcp-gateway-llm-budget-ledger-v2', 'actual_spent_cny': 4.7196348, 'cap_cny': 50.0, 'schedule_seed': 20261231, 'schedule_size': 200, 'schedule_matches_seed': True, 'formal_guard_required': True, 'api_key_available': True, 'model_default': None, 'budget_gate_available': True}

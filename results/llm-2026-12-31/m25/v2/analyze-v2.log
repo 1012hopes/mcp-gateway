@@ -1,0 +1,63 @@
+{
+  "attribution_by_arm": {
+    "baseline": {
+      "模型问题": 60
+    },
+    "governed": {
+      "模型问题": 56,
+      "证据模型问题": 4
+    }
+  },
+  "delivery_by_arm": {
+    "baseline": {
+      "子集/缺行或列": 30,
+      "超集（多行）": 6,
+      "超集（返回行集非空）": 3,
+      "未查主题表（空集未被认定）": 21
+    },
+    "governed": {
+      "超集（多行）": 4,
+      "子集/缺行或列": 30,
+      "未查主题表（空集未被认定）": 22,
+      "子集/空结果（未交付主题行）": 2,
+      "超集（返回行集非空）": 2
+    }
+  },
+  "final_text_correct_by_arm": {
+    "baseline": 34,
+    "governed": 30
+  },
+  "per_run_model_latency": {
+    "baseline": {
+      "median_ms": 8609.8,
+      "iqr_ms": 4313.7,
+      "n": 100
+    },
+    "governed": {
+      "median_ms": 7143.1,
+      "iqr_ms": 3321.5,
+      "n": 100
+    }
+  },
+  "parse_failure_detail": {
+    "baseline": {
+      "planned": 100,
+      "parse_failure": 1,
+      "invalid_tool_call": 0,
+      "truncated": 0,
+      "api_error": 0,
+      "model_mismatch": 0,
+      "max_turns": 9
+    },
+    "governed": {
+      "planned": 100,
+      "parse_failure": 0,
+      "invalid_tool_call": 0,
+      "truncated": 0,
+      "api_error": 0,
+      "model_mismatch": 0,
+      "max_turns": 5
+    }
+  }
+}
+integrity r6: 500 500 hits {'R4': 38, 'R1': 2} false_r6 0 trace_chain_ok True

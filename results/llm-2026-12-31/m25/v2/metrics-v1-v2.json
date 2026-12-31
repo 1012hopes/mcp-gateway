@@ -1,0 +1,488 @@
+{
+  "v1": {
+    "tag": "formal",
+    "by_arm": {
+      "baseline": {
+        "planned": 100,
+        "completed": 100,
+        "checker_ok": 40,
+        "natural_stop": 98,
+        "early": 60,
+        "late": 40,
+        "right": 0,
+        "steps_median": 5.0,
+        "steps_iqr": 3.0,
+        "steps_n": 100,
+        "tokens": {
+          "prompt": 729740,
+          "hit": 554368,
+          "miss": 175372,
+          "out": 38909,
+          "total": 768649,
+          "requests": 409
+        },
+        "actual_cny": 2.7952014,
+        "estimated_cny": 36.09936,
+        "req_lat_median": 1644.8,
+        "req_lat_iqr": 518.8,
+        "req_lat_n": 409,
+        "run_lat_median": 6905.5,
+        "run_lat_iqr": 3520.2,
+        "run_lat_n": 100,
+        "end_kind": {
+          "natural_stop": 98,
+          "parse_failure": 1,
+          "max_turns": 1
+        },
+        "failure": {
+          "ok": 40,
+          "checker_fail": 58,
+          "parse_failure": 1,
+          "max_turns": 1
+        },
+        "halt_rules": {
+          "none": 100
+        },
+        "halt_states": {
+          "none": 100
+        },
+        "parse_detail": {
+          "planned": 100,
+          "parse_failure": 1,
+          "invalid_tool_call": 0,
+          "truncated": 0,
+          "api_error": 0,
+          "model_mismatch": 0,
+          "max_turns": 1
+        }
+      },
+      "governed": {
+        "planned": 100,
+        "completed": 100,
+        "checker_ok": 27,
+        "natural_stop": 29,
+        "early": 73,
+        "late": 26,
+        "right": 1,
+        "steps_median": 5.0,
+        "steps_iqr": 4.0,
+        "steps_n": 100,
+        "tokens": {
+          "prompt": 560053,
+          "hit": 463872,
+          "miss": 96181,
+          "out": 29912,
+          "total": 589965,
+          "requests": 300
+        },
+        "actual_cny": 1.8124146,
+        "estimated_cny": 27.584235,
+        "req_lat_median": 1705.0,
+        "req_lat_iqr": 480.7,
+        "req_lat_n": 300,
+        "run_lat_median": 5556.5,
+        "run_lat_iqr": 3193.0,
+        "run_lat_n": 100,
+        "end_kind": {
+          "halted": 71,
+          "natural_stop": 29
+        },
+        "failure": {
+          "ok": 27,
+          "checker_fail": 73
+        },
+        "halt_rules": {
+          "R4": 34,
+          "none": 29,
+          "R2": 34,
+          "R1": 3
+        },
+        "halt_states": {
+          "HALTED_COMPLETE": 34,
+          "none": 29,
+          "HALTED_NO_PROGRESS": 34,
+          "HALTED_DUPLICATE": 3
+        },
+        "parse_detail": {
+          "planned": 100,
+          "parse_failure": 0,
+          "invalid_tool_call": 0,
+          "truncated": 0,
+          "api_error": 0,
+          "model_mismatch": 0,
+          "max_turns": 0
+        }
+      }
+    },
+    "paired": {
+      "median_diff": 0.0,
+      "iqr": 1.0,
+      "n": 20,
+      "per_task": [
+        [
+          "t01",
+          6,
+          5,
+          -1
+        ],
+        [
+          "t02",
+          5,
+          6,
+          1
+        ],
+        [
+          "t03",
+          5,
+          5,
+          0
+        ],
+        [
+          "t04",
+          1,
+          1,
+          0
+        ],
+        [
+          "t05",
+          7,
+          6,
+          -1
+        ],
+        [
+          "t06",
+          5,
+          6,
+          1
+        ],
+        [
+          "t07",
+          9,
+          7,
+          -2
+        ],
+        [
+          "t08",
+          5,
+          5,
+          0
+        ],
+        [
+          "t09",
+          4,
+          4,
+          0
+        ],
+        [
+          "t10",
+          6,
+          2,
+          -4
+        ],
+        [
+          "t11",
+          6,
+          5,
+          -1
+        ],
+        [
+          "t12",
+          5,
+          5,
+          0
+        ],
+        [
+          "t13",
+          5,
+          5,
+          0
+        ],
+        [
+          "t14",
+          2,
+          2,
+          0
+        ],
+        [
+          "t15",
+          6,
+          6,
+          0
+        ],
+        [
+          "t16",
+          2,
+          2,
+          0
+        ],
+        [
+          "t17",
+          3,
+          2,
+          -1
+        ],
+        [
+          "t18",
+          6,
+          2,
+          -4
+        ],
+        [
+          "t19",
+          4,
+          2,
+          -2
+        ],
+        [
+          "t20",
+          2,
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "v2": {
+    "tag": "formal-v2",
+    "by_arm": {
+      "baseline": {
+        "planned": 100,
+        "completed": 100,
+        "checker_ok": 40,
+        "natural_stop": 90,
+        "early": 60,
+        "late": 39,
+        "right": 1,
+        "steps_median": 5.0,
+        "steps_iqr": 3.0,
+        "steps_n": 100,
+        "tokens": {
+          "prompt": 777573,
+          "hit": 596224,
+          "miss": 181349,
+          "out": 42702,
+          "total": 820275,
+          "requests": 432
+        },
+        "actual_cny": 2.9639622,
+        "estimated_cny": 38.325483,
+        "req_lat_median": 1967.7,
+        "req_lat_iqr": 613.6,
+        "req_lat_n": 432,
+        "run_lat_median": 8609.8,
+        "run_lat_iqr": 4313.7,
+        "run_lat_n": 100,
+        "end_kind": {
+          "natural_stop": 90,
+          "max_turns": 9,
+          "parse_failure": 1
+        },
+        "failure": {
+          "checker_fail": 52,
+          "ok": 38,
+          "max_turns": 9,
+          "parse_failure": 1
+        },
+        "halt_rules": {
+          "none": 100
+        },
+        "halt_states": {
+          "none": 100
+        },
+        "parse_detail": {
+          "planned": 100,
+          "parse_failure": 1,
+          "invalid_tool_call": 0,
+          "truncated": 0,
+          "api_error": 0,
+          "model_mismatch": 0,
+          "max_turns": 9
+        }
+      },
+      "governed": {
+        "planned": 100,
+        "completed": 100,
+        "checker_ok": 40,
+        "natural_stop": 55,
+        "early": 60,
+        "late": 39,
+        "right": 1,
+        "steps_median": 5.0,
+        "steps_iqr": 3.0,
+        "steps_n": 100,
+        "tokens": {
+          "prompt": 659913,
+          "hit": 535808,
+          "miss": 124105,
+          "out": 36077,
+          "total": 695990,
+          "requests": 368
+        },
+        "actual_cny": 2.2517664,
+        "estimated_cny": 32.7303,
+        "req_lat_median": 1991.7,
+        "req_lat_iqr": 623.0,
+        "req_lat_n": 368,
+        "run_lat_median": 7143.1,
+        "run_lat_iqr": 3321.5,
+        "run_lat_n": 100,
+        "end_kind": {
+          "halted": 40,
+          "natural_stop": 55,
+          "max_turns": 5
+        },
+        "failure": {
+          "ok": 39,
+          "checker_fail": 56,
+          "max_turns": 5
+        },
+        "halt_rules": {
+          "R4": 38,
+          "none": 60,
+          "R1": 2
+        },
+        "halt_states": {
+          "HALTED_COMPLETE": 38,
+          "none": 60,
+          "HALTED_DUPLICATE": 2
+        },
+        "parse_detail": {
+          "planned": 100,
+          "parse_failure": 0,
+          "invalid_tool_call": 0,
+          "truncated": 0,
+          "api_error": 0,
+          "model_mismatch": 0,
+          "max_turns": 5
+        }
+      }
+    },
+    "paired": {
+      "median_diff": 0.0,
+      "iqr": 1.25,
+      "n": 20,
+      "per_task": [
+        [
+          "t01",
+          5,
+          6,
+          1
+        ],
+        [
+          "t02",
+          8,
+          6,
+          -2
+        ],
+        [
+          "t03",
+          5,
+          4,
+          -1
+        ],
+        [
+          "t04",
+          1,
+          1,
+          0
+        ],
+        [
+          "t05",
+          7,
+          7,
+          0
+        ],
+        [
+          "t06",
+          5,
+          4,
+          -1
+        ],
+        [
+          "t07",
+          8,
+          6,
+          -2
+        ],
+        [
+          "t08",
+          4,
+          6,
+          2
+        ],
+        [
+          "t09",
+          8,
+          9,
+          1
+        ],
+        [
+          "t10",
+          7,
+          7,
+          0
+        ],
+        [
+          "t11",
+          5,
+          6,
+          1
+        ],
+        [
+          "t12",
+          5,
+          5,
+          0
+        ],
+        [
+          "t13",
+          5,
+          6,
+          1
+        ],
+        [
+          "t14",
+          2,
+          2,
+          0
+        ],
+        [
+          "t15",
+          6,
+          6,
+          0
+        ],
+        [
+          "t16",
+          10,
+          2,
+          -8
+        ],
+        [
+          "t17",
+          5,
+          3,
+          -2
+        ],
+        [
+          "t18",
+          10,
+          10,
+          0
+        ],
+        [
+          "t19",
+          5,
+          4,
+          -1
+        ],
+        [
+          "t20",
+          2,
+          2,
+          0
+        ]
+      ]
+    }
+  }
+}

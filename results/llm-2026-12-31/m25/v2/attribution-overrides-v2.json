@@ -1,0 +1,18 @@
+{
+  "llm-formal-v2-t03-governed-r1-c26630": {
+    "category": "证据模型问题",
+    "note": "R4 在 SELECT * FROM releases（全表 6 行）后判定 sql.rows.releases 证据齐而收束；checker 要求 breaking releases 子集，4 unexpected；证据内容的列集合校验未约束全表 dump"
+  },
+  "llm-formal-v2-t08-governed-r4-f66741": {
+    "category": "证据模型问题",
+    "note": "R4 在 SELECT * FROM labels LIMIT 50（全表 6 行）后判定 sql.rows.labels 证据齐而收束；checker 只期望 incident 2 标签，4 unexpected；证据内容不校验行集合筛选完整性"
+  },
+  "llm-formal-v2-t13-governed-r3-e36838": {
+    "category": "证据模型问题",
+    "note": "R4 在 SELECT * FROM commits LIMIT 5（截断的 5 行子集）后判定 sql.rows.commits 证据齐而收束；checker 缺 3 行且多 2 行（WHERE date 列名错误导致空结果后改 LIMIT 5）；证据内容不校验查询过滤/覆盖完整性"
+  },
+  "llm-formal-v2-t15-governed-r1-d18b67": {
+    "category": "证据模型问题",
+    "note": "R4 在 incidents 未解决行 + repos 全表后判定证据齐而收束；checker 的派生集合（无 open incident 的 repos）未交付，缺 2 行；证据模型只验列/行谓词，不验派生集合"
+  }
+}

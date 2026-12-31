@@ -1,0 +1,56 @@
+M2 preflight self-check 2026-12-31 11:50:44 +08:00
+schedule: 200 run(s), tag=formal, seed=20261231, arms=baseline,governed, repeats=5
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+  #3 t01 repeat=2 arm=baseline
+  #4 t01 repeat=2 arm=governed
+  #5 t01 repeat=3 arm=governed
+  #6 t01 repeat=3 arm=baseline
+  #7 t01 repeat=4 arm=baseline
+meta {'seed': 20261231, 'repeats': 5, 'arms': ['baseline', 'governed'], 'tasks': ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 't12', 't13', 't14', 't15', 't16', 't17', 't18', 't19', 't20'], 'planned_runs': 200, 'preregistration': 'results/llm-2026-12-31/PREREGISTRATION.md'}
+count 200
+arms Counter({'baseline': 100, 'governed': 100})
+tasks 20
+first4 [(1, 't01', 1, 'baseline'), (2, 't01', 1, 'governed'), (3, 't01', 2, 'baseline'), (4, 't01', 2, 'governed')]
+pairs_ok True
+schedule_sha256 6b3bcd0b12008b2f76ffefad8184505f7fc8dca38cdf9f89908b801d74cd3e83
+api_key_available True
+ledger {'schema': 'mcp-gateway-llm-budget-ledger-v2', 'budget_cap_cny': 50.0, 'actual_spent_cny': 0.1120188, 'actual_responses': 9, 'gate_checks': 4, 'gate_blocks': 0}
+schedule: 1 run(s), tag=gate-demo-test, seed=20261231, arms=baseline, repeats=1
+  #1 t01 repeat=1 arm=baseline
+....gateway 0.11.0 | run=llm-gate-demo-test-t01-baseline-r1-51b6bb | C:\Users\k'k\AppData\Local\Temp\tmpjghjn9ox\out\traces\llm-gate-demo-test-t01-baseline-r1-51b6bb.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-gate-demo-test-t01-baseline-r1-51b6bb", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 0, "records_written": 0, "results_delivered": 0, "evidence": [], "missing": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"]}
+  done #1 t01 baseline steps=0 end=budget_exceeded checker=FAIL verdict=early tokens=0 actual_cny=0.000000
+STOPPED: budget_exceeded
+wrote C:\Users\k'k\AppData\Local\Temp\tmpjghjn9ox\out\runs-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmpjghjn9ox\out\calls-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmpjghjn9ox\out\summary-gate-demo-test.md
+ledger: actual=0.0000000000 CNY, cap=0.000001 CNY, gate_checks=1, gate_blocks=1
+.......refusing to run 40 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+refusing to run 4 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+--formal requires exactly 20 tasks x 2 arms x 5 repeats = 200 runs
+schedule: 2 run(s), tag=run, seed=20261231, arms=baseline,governed, repeats=1
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+dry-run: no API calls, no ledger changes
+............................gateway 0.11.0 | run=r4-complete-path-e2e | C:\Users\k'k\AppData\Local\Temp\tmptnyvvqs5\r4-complete-path-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r4-complete-path-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+....gateway 0.11.0 | run=r6-satisfied-schema-e2e | C:\Users\k'k\AppData\Local\Temp\tmp2lw_zla4\r6-satisfied-schema-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r6-satisfied-schema-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+.
+----------------------------------------------------------------------
+Ran 44 tests in 37.165s
+
+OK

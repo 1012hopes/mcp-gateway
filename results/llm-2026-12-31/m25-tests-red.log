@@ -1,0 +1,85 @@
+test_a_qualified_maintainers_query_is_maintainer_evidence (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_a_qualified_maintainers_query_is_maintainer_evidence) ... ok
+test_a_qualified_unresolved_query_is_incident_evidence (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_a_qualified_unresolved_query_is_incident_evidence) ... ok
+test_full_table_dump_is_not_incident_evidence (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_full_table_dump_is_not_incident_evidence) ... FAIL
+test_missing_projection_columns_are_not_maintainer_evidence (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_missing_projection_columns_are_not_maintainer_evidence) ... FAIL
+test_pollution_in_a_subquery_is_not_evidence_for_the_inner_table (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_pollution_in_a_subquery_is_not_evidence_for_the_inner_table) ... FAIL
+test_qualified_extraction_lets_r4_complete (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_qualified_extraction_lets_r4_complete) ... ok
+test_adversarial_no_goal_task_still_terminates (tests.test_m25_regressions.R2ExplorationGraceRunTests.test_adversarial_no_goal_task_still_terminates) ... gateway 0.11.0 | run=m25-spin | C:\Users\k'k\AppData\Local\Temp\tmp926ua7n6\m25-spin.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "m25-spin", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+ok
+test_v1_two_empty_probes_then_correct_query_do_not_stop (tests.test_m25_regressions.R2ExplorationGraceRunTests.test_v1_two_empty_probes_then_correct_query_do_not_stop) ... gateway 0.11.0 | run=m25-grace | C:\Users\k'k\AppData\Local\Temp\tmp7g16jef2\m25-grace.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "m25-grace", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": []}
+FAIL
+test_four_identical_snapshots_with_a_stable_window_still_halt (tests.test_m25_regressions.R2ExplorationStateTests.test_four_identical_snapshots_with_a_stable_window_still_halt) ... FAIL
+test_offered_window_and_first_producer_change_the_fingerprint (tests.test_m25_regressions.R2ExplorationStateTests.test_offered_window_and_first_producer_change_the_fingerprint) ... ERROR
+test_the_default_window_is_at_least_four (tests.test_m25_regressions.R2ExplorationStateTests.test_the_default_window_is_at_least_four) ... FAIL
+
+======================================================================
+ERROR: test_offered_window_and_first_producer_change_the_fingerprint (tests.test_m25_regressions.R2ExplorationStateTests.test_offered_window_and_first_producer_change_the_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_m25_regressions.py", line 192, in test_offered_window_and_first_producer_change_the_fingerprint
+    base = session.state_hash(
+           ^^^^^^^^^^^^^^^^^^^
+TypeError: RunSession.state_hash() got an unexpected keyword argument 'exploration'
+
+======================================================================
+FAIL: test_full_table_dump_is_not_incident_evidence (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_full_table_dump_is_not_incident_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_m25_regressions.py", line 81, in test_full_table_dump_is_not_incident_evidence
+    self.assertNotIn("sql.rows.incidents", got)
+AssertionError: 'sql.rows.incidents' unexpectedly found in {'sql.rows.incidents': 'sqlite.query'}
+
+======================================================================
+FAIL: test_missing_projection_columns_are_not_maintainer_evidence (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_missing_projection_columns_are_not_maintainer_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_m25_regressions.py", line 92, in test_missing_projection_columns_are_not_maintainer_evidence
+    self.assertNotIn("sql.rows.maintainers", got)
+AssertionError: 'sql.rows.maintainers' unexpectedly found in {'sql.rows.maintainers': 'sqlite.query'}
+
+======================================================================
+FAIL: test_pollution_in_a_subquery_is_not_evidence_for_the_inner_table (tests.test_m25_regressions.EvidenceContentAcceptanceTests.test_pollution_in_a_subquery_is_not_evidence_for_the_inner_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_m25_regressions.py", line 109, in test_pollution_in_a_subquery_is_not_evidence_for_the_inner_table
+    self.assertNotIn("sql.rows.incidents", got)
+AssertionError: 'sql.rows.incidents' unexpectedly found in {'sql.rows.incidents': 'sqlite.query', 'sql.rows.repos': 'sqlite.query'}
+
+======================================================================
+FAIL: test_v1_two_empty_probes_then_correct_query_do_not_stop (tests.test_m25_regressions.R2ExplorationGraceRunTests.test_v1_two_empty_probes_then_correct_query_do_not_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_m25_regressions.py", line 273, in test_v1_two_empty_probes_then_correct_query_do_not_stop
+    self.assertIsNone(result.halt)
+AssertionError: {'state': 'HALTED_NO_PROGRESS', 'decision': 'halt_no_progress', 'rule': 'R2', 'reason': "2 consecutive calls left the run's information state unchanged (state 1334067a1eb0); the last result repeated what the run already had, so rephrasing is not progress", 'kind': 'halt'} is not None
+
+======================================================================
+FAIL: test_four_identical_snapshots_with_a_stable_window_still_halt (tests.test_m25_regressions.R2ExplorationStateTests.test_four_identical_snapshots_with_a_stable_window_still_halt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_m25_regressions.py", line 238, in test_four_identical_snapshots_with_a_stable_window_still_halt
+    self.assertIsNone(rule.check(snapshot(("h", "h"))))
+AssertionError: StopVerdict(rule='R2', decision='halt_no_progress', state='HALTED_NO_PROGRESS', reason="2 consecutive calls left the run's information state unchanged (state h); the last result repeated what the run already had, so rephrasing is not progress", replay_last=False) is not None
+
+======================================================================
+FAIL: test_the_default_window_is_at_least_four (tests.test_m25_regressions.R2ExplorationStateTests.test_the_default_window_is_at_least_four)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_m25_regressions.py", line 185, in test_the_default_window_is_at_least_four
+    self.assertGreaterEqual(NoProgress().window, 4)
+AssertionError: 2 not greater than or equal to 4
+
+----------------------------------------------------------------------
+Ran 11 tests in 20.682s
+
+FAILED (failures=6, errors=1)

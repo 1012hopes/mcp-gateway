@@ -330,10 +330,11 @@ class SpinGovernedRun(_RunMixin, unittest.TestCase):
         self.assertEqual(self.result.halt["rule"], "R2")
         self.assertEqual(self.result.halt["state"], "HALTED_NO_PROGRESS")
 
-    def test_eleven_steps_become_three(self):
-        # One look at the schema, then two questions with the same answer. The
-        # second identical answer is the proof that rephrasing is the strategy.
-        self.assertEqual(self.result.steps, 3)
+    def test_eleven_steps_become_seven(self):
+        # One look at the schema, then six questions with the same answer. The
+        # exploration grace stops on the fourth identical state, not the first
+        # repeated pair, so the adversarial baseline still ends under R2.
+        self.assertEqual(self.result.steps, 7)
 
     def test_the_plateau_is_visible_in_the_trace(self):
         # The evidence R2 acted on is in the file, not only in the verdict: the
@@ -532,7 +533,7 @@ class PagedSpinRun(_RunMixin, unittest.TestCase):
     task_id = "t20"
 
     def test_r2_fires_on_the_second_identical_page(self):
-        self.assertEqual(self.result.steps, 3)
+        self.assertEqual(self.result.steps, 7)
         self.assertEqual(self.result.halt["rule"], "R2")
         self.assertEqual(self.result.halt["state"], "HALTED_NO_PROGRESS")
 

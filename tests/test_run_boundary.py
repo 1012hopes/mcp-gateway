@@ -355,7 +355,7 @@ class _FakeUpstream:
     async def call_tool(self, original_name: str, arguments):
         self.calls.append((original_name, dict(arguments or {})))
         return types.CallToolResult(
-            content=[types.TextContent(type="text", text='{"rows": [{"id": 1}]}')]
+            content=[types.TextContent(type="text", text='{"rows": [{"name": "x"}]}')]
         )
 
 

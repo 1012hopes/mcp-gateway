@@ -1,0 +1,841 @@
+gateway 0.11.0 | run=ablation-full_control-t01-7e0532 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t01-7e0532.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+gateway 0.11.0 | run=ablation-without_R1-t01-2858cd | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t01-2858cd.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+gateway 0.11.0 | run=ablation-without_R3-t01-73574d | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t01-73574d.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+gateway 0.11.0 | run=ablation-without_R4-t01-e056ad | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t01-e056ad.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+gateway 0.11.0 | run=ablation-without_R2-t01-f197e4 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t01-f197e4.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+gateway 0.11.0 | run=ablation-without_R6-t01-29f1df | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t01-29f1df.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "ablation-full_control-t01-7e0532", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t01-73574d", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t01-2858cd", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t01-29f1df", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}--- {"run_id": "ablation-without_R4-t01-e056ad", "task_id": "t01", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 5, "records_written": 5, "results_delivered": 5, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+
+--- {"run_id": "ablation-without_R2-t01-f197e4", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+[full_control] t01 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R3] t01 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R1] t01 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R6] t01 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t01 steps=5 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R2] t01 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-full_control-t02-44a586 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t02-44a586.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R3-t02-e65a7a | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t02-e65a7a.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R1-t02-faf414 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t02-faf414.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R6-t02-686ce5 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t02-686ce5.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R2-t02-1d2771 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t02-1d2771.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R4-t02-15605f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t02-15605f.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "ablation-full_control-t02-44a586", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t02-e65a7a", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t02-faf414", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t02-686ce5", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+[full_control] t02 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R3] t02 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R1] t02 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R6] t02 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-without_R4-t02-15605f", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t02-1d2771", "task_id": "t02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 11, "records_written": 11, "results_delivered": 11, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+[without_R4] t02 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R2] t02 steps=11 rule=- state=- answer=ok
+gateway 0.11.0 | run=ablation-full_control-t03-6c1306 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t03-6c1306.jsonl
+task: t03 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which releases were breaking changes, and when was each published?
+gateway 0.11.0 | run=ablation-without_R3-t03-513f5f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t03-513f5f.jsonl
+task: t03 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which releases were breaking changes, and when was each published?
+gateway 0.11.0 | run=ablation-without_R1-t03-dcf4ed | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t03-dcf4ed.jsonl
+task: t03 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which releases were breaking changes, and when was each published?
+gateway 0.11.0 | run=ablation-without_R6-t03-9cf44b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t03-9cf44b.jsonl
+task: t03 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which releases were breaking changes, and when was each published?
+gateway 0.11.0 | run=ablation-without_R4-t03-06beca | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t03-06beca.jsonl
+task: t03 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which releases were breaking changes, and when was each published?
+gateway 0.11.0 | run=ablation-without_R2-t03-1ed5d9 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t03-1ed5d9.jsonl
+task: t03 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which releases were breaking changes, and when was each published?
+--- {"run_id": "ablation-full_control-t03-6c1306", "task_id": "t03", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t03-513f5f", "task_id": "t03", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t03-dcf4ed", "task_id": "t03", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t03-9cf44b", "task_id": "t03", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+[without_R3] t03 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[full_control] t03 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R1] t03 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R6] t03 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t03-06beca", "task_id": "t03", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t03-1ed5d9", "task_id": "t03", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+[without_R4] t03 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R2] t03 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R3-t04-9756ce | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t04-9756ce.jsonl
+task: t04 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: How many commits touch 1012hopes/mcp-gateway, and who authored them?
+gateway 0.11.0 | run=ablation-full_control-t04-5cb9d8 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t04-5cb9d8.jsonl
+task: t04 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: How many commits touch 1012hopes/mcp-gateway, and who authored them?
+gateway 0.11.0 | run=ablation-without_R1-t04-a03c95 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t04-a03c95.jsonl
+task: t04 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: How many commits touch 1012hopes/mcp-gateway, and who authored them?
+gateway 0.11.0 | run=ablation-without_R6-t04-484904 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t04-484904.jsonl
+task: t04 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: How many commits touch 1012hopes/mcp-gateway, and who authored them?
+gateway 0.11.0 | run=ablation-without_R4-t04-e85dca | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t04-e85dca.jsonl
+task: t04 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: How many commits touch 1012hopes/mcp-gateway, and who authored them?
+gateway 0.11.0 | run=ablation-without_R2-t04-86705f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t04-86705f.jsonl
+task: t04 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: How many commits touch 1012hopes/mcp-gateway, and who authored them?
+--- {"run_id": "ablation-full_control-t04-5cb9d8", "task_id": "t04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t04-a03c95", "task_id": "t04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t04-484904", "task_id": "t04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t04-9756ce", "task_id": "t04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+[full_control] t04 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R1] t04 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R6] t04 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R3] t04 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t04-e85dca", "task_id": "t04", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t04-86705f", "task_id": "t04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+[without_R4] t04 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R2] t04 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-full_control-t05-6f964f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t05-6f964f.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+gateway 0.11.0 | run=ablation-without_R1-t05-baa91f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t05-baa91f.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+gateway 0.11.0 | run=ablation-without_R3-t05-42736e | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t05-42736e.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+gateway 0.11.0 | run=ablation-without_R6-t05-6e92c4 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t05-6e92c4.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+gateway 0.11.0 | run=ablation-without_R4-t05-3715e8 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t05-3715e8.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+gateway 0.11.0 | run=ablation-without_R2-t05-04d994 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t05-04d994.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+--- {"run_id": "ablation-full_control-t05-6f964f", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t05-baa91f", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t05-42736e", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t05-6e92c4", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+[full_control] t05 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R1] t05 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R3] t05 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t05-3715e8", "task_id": "t05", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+[without_R6] t05 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R2-t05-04d994", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+[without_R4] t05 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R2] t05 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-full_control-t06-6b0bc2 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t06-6b0bc2.jsonl
+task: t06 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Who maintains maximhq/bifrost, in what role, and since when?
+gateway 0.11.0 | run=ablation-without_R1-t06-690adc | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t06-690adc.jsonl
+task: t06 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Who maintains maximhq/bifrost, in what role, and since when?
+gateway 0.11.0 | run=ablation-without_R3-t06-58958b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t06-58958b.jsonl
+task: t06 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Who maintains maximhq/bifrost, in what role, and since when?
+gateway 0.11.0 | run=ablation-without_R6-t06-a86dd0 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t06-a86dd0.jsonl
+task: t06 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Who maintains maximhq/bifrost, in what role, and since when?
+gateway 0.11.0 | run=ablation-without_R4-t06-fac818 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t06-fac818.jsonl
+task: t06 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Who maintains maximhq/bifrost, in what role, and since when?
+gateway 0.11.0 | run=ablation-without_R2-t06-9d2d39 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t06-9d2d39.jsonl
+task: t06 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Who maintains maximhq/bifrost, in what role, and since when?
+--- {"run_id": "ablation-without_R1-t06-690adc", "task_id": "t06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t06-6b0bc2", "task_id": "t06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t06-a86dd0", "task_id": "t06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t06-58958b", "task_id": "t06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+[without_R1] t06 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[full_control] t06 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R2-t06-9d2d39", "task_id": "t06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+[without_R6] t06 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R3] t06 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t06-fac818", "task_id": "t06", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+[without_R2] t06 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t06 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+gateway 0.11.0 | run=ablation-full_control-t07-291093 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t07-291093.jsonl
+task: t07 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.scans, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: What did the most recent security scan find in IBM/mcp-context-forge, and how severe is it?
+gateway 0.11.0 | run=ablation-without_R1-t07-f963a9 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t07-f963a9.jsonl
+task: t07 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.scans, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: What did the most recent security scan find in IBM/mcp-context-forge, and how severe is it?
+gateway 0.11.0 | run=ablation-without_R3-t07-b9ebb2 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t07-b9ebb2.jsonl
+task: t07 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.scans, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: What did the most recent security scan find in IBM/mcp-context-forge, and how severe is it?
+gateway 0.11.0 | run=ablation-without_R6-t07-648786 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t07-648786.jsonl
+task: t07 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.scans, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: What did the most recent security scan find in IBM/mcp-context-forge, and how severe is it?
+gateway 0.11.0 | run=ablation-without_R2-t07-cc5442 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t07-cc5442.jsonl
+task: t07 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.scans, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: What did the most recent security scan find in IBM/mcp-context-forge, and how severe is it?
+gateway 0.11.0 | run=ablation-without_R4-t07-f9dff6 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t07-f9dff6.jsonl
+task: t07 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.scans, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: What did the most recent security scan find in IBM/mcp-context-forge, and how severe is it?
+--- {"run_id": "ablation-without_R2-t07-cc5442", "task_id": "t07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.scans", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t07-648786", "task_id": "t07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.scans", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t07-291093", "task_id": "t07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.scans", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t07-b9ebb2", "task_id": "t07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.scans", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t07-f963a9", "task_id": "t07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.scans", "sql.schema"], "missing": []}
+[full_control] t07 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t07-f9dff6", "task_id": "t07", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.scans", "sql.schema"], "missing": []}
+[without_R3] t07 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R6] t07 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R2] t07 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R1] t07 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t07 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+gateway 0.11.0 | run=ablation-without_R3-t08-188db8 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t08-188db8.jsonl
+task: t08 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which labels are attached to incident 2?
+gateway 0.11.0 | run=ablation-full_control-t08-6d50b5 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t08-6d50b5.jsonl
+task: t08 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which labels are attached to incident 2?
+gateway 0.11.0 | run=ablation-without_R6-t08-c31c9f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t08-c31c9f.jsonl
+task: t08 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which labels are attached to incident 2?
+gateway 0.11.0 | run=ablation-without_R4-t08-23cb3c | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t08-23cb3c.jsonl
+task: t08 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which labels are attached to incident 2?
+gateway 0.11.0 | run=ablation-without_R1-t08-d633d0 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t08-d633d0.jsonl
+task: t08 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which labels are attached to incident 2?
+gateway 0.11.0 | run=ablation-without_R2-t08-2a39d3 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t08-2a39d3.jsonl
+task: t08 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which labels are attached to incident 2?
+--- {"run_id": "ablation-without_R6-t08-c31c9f", "task_id": "t08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t08-d633d0", "task_id": "t08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t08-188db8", "task_id": "t08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+[without_R6] t08 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t08-23cb3c", "task_id": "t08", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t08-6d50b5", "task_id": "t08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+[without_R1] t08 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R2-t08-2a39d3", "task_id": "t08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+[without_R4] t08 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R3] t08 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[full_control] t08 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R2] t08 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R6-t09-d91ce7 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t09-d91ce7.jsonl
+task: t09 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Name the three most-starred repos and the language of each.
+gateway 0.11.0 | run=ablation-without_R1-t09-b66fcb | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t09-b66fcb.jsonl
+task: t09 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Name the three most-starred repos and the language of each.
+gateway 0.11.0 | run=ablation-full_control-t09-da3adb | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t09-da3adb.jsonl
+task: t09 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Name the three most-starred repos and the language of each.
+gateway 0.11.0 | run=ablation-without_R3-t09-3241a9 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t09-3241a9.jsonl
+task: t09 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Name the three most-starred repos and the language of each.
+gateway 0.11.0 | run=ablation-without_R2-t09-1ea736 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t09-1ea736.jsonl
+task: t09 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Name the three most-starred repos and the language of each.
+gateway 0.11.0 | run=ablation-without_R4-t09-0f0b39 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t09-0f0b39.jsonl
+task: t09 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Name the three most-starred repos and the language of each.
+--- {"run_id": "ablation-without_R3-t09-3241a9", "task_id": "t09", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t09-d91ce7", "task_id": "t09", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t09-da3adb", "task_id": "t09", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t09-b66fcb", "task_id": "t09", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.repos", "sql.schema"], "missing": []}
+[without_R3] t09 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t09-0f0b39", "task_id": "t09", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.repos", "sql.schema"], "missing": []}
+[full_control] t09 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R6] t09 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R1] t09 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t09 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+--- {"run_id": "ablation-without_R2-t09-1ea736", "task_id": "t09", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.repos", "sql.schema"], "missing": []}
+[without_R2] t09 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t10-fa8385 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t10-fa8385.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+gateway 0.11.0 | run=ablation-without_R6-t10-cde8e2 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t10-cde8e2.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+gateway 0.11.0 | run=ablation-full_control-t10-10ff8d | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t10-10ff8d.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+gateway 0.11.0 | run=ablation-without_R3-t10-e211f8 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t10-e211f8.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+gateway 0.11.0 | run=ablation-without_R4-t10-d41c1f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t10-d41c1f.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+gateway 0.11.0 | run=ablation-without_R2-t10-37c28c | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t10-37c28c.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "ablation-full_control-t10-10ff8d", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t10-fa8385", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t10-cde8e2", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R4-t10-d41c1f", "task_id": "t10", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 5, "records_written": 5, "results_delivered": 5, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+[full_control] t10 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R2-t10-37c28c", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+[without_R1] t10 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R3-t10-e211f8", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+[without_R6] t10 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R2] t10 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t10 steps=5 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R3] t10 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-full_control-t11-c9ef24 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t11-c9ef24.jsonl
+task: t11 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have a maintainer whose role is 'triage'?
+gateway 0.11.0 | run=ablation-without_R1-t11-50183a | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t11-50183a.jsonl
+task: t11 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have a maintainer whose role is 'triage'?
+gateway 0.11.0 | run=ablation-without_R6-t11-39c3da | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t11-39c3da.jsonl
+task: t11 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have a maintainer whose role is 'triage'?
+gateway 0.11.0 | run=ablation-without_R4-t11-38e4dd | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t11-38e4dd.jsonl
+task: t11 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have a maintainer whose role is 'triage'?
+gateway 0.11.0 | run=ablation-without_R2-t11-499f59 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t11-499f59.jsonl
+task: t11 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have a maintainer whose role is 'triage'?
+gateway 0.11.0 | run=ablation-without_R3-t11-773e4b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t11-773e4b.jsonl
+task: t11 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.maintainers, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have a maintainer whose role is 'triage'?
+--- {"run_id": "ablation-without_R1-t11-50183a", "task_id": "t11", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t11-c9ef24", "task_id": "t11", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t11-39c3da", "task_id": "t11", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R4-t11-38e4dd", "task_id": "t11", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t11-499f59", "task_id": "t11", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+[without_R1] t11 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[full_control] t11 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R3-t11-773e4b", "task_id": "t11", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+[without_R6] t11 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t11 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R2] t11 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R3] t11 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t12-043281 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t12-043281.jsonl
+task: t12 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the sev1 and sev2 incidents together with the language of each affected repo.
+gateway 0.11.0 | run=ablation-full_control-t12-eb00e1 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t12-eb00e1.jsonl
+task: t12 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the sev1 and sev2 incidents together with the language of each affected repo.
+gateway 0.11.0 | run=ablation-without_R6-t12-ae027b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t12-ae027b.jsonl
+task: t12 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the sev1 and sev2 incidents together with the language of each affected repo.
+gateway 0.11.0 | run=ablation-without_R4-t12-f28eaa | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t12-f28eaa.jsonl
+task: t12 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the sev1 and sev2 incidents together with the language of each affected repo.
+gateway 0.11.0 | run=ablation-without_R2-t12-55d91a | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t12-55d91a.jsonl
+task: t12 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the sev1 and sev2 incidents together with the language of each affected repo.
+gateway 0.11.0 | run=ablation-without_R3-t12-792386 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t12-792386.jsonl
+task: t12 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the sev1 and sev2 incidents together with the language of each affected repo.
+--- {"run_id": "ablation-without_R1-t12-043281", "task_id": "t12", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+[without_R1] t12 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R6-t12-ae027b", "task_id": "t12", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t12-eb00e1", "task_id": "t12", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R4-t12-f28eaa", "task_id": "t12", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 5, "records_written": 5, "results_delivered": 5, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t12-55d91a", "task_id": "t12", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t12-792386", "task_id": "t12", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+[without_R6] t12 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[full_control] t12 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t12 steps=5 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R2] t12 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R3] t12 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t13-598197 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t13-598197.jsonl
+task: t13 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which commits landed after 2026-04-25, and on which repos?
+gateway 0.11.0 | run=ablation-without_R6-t13-344112 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t13-344112.jsonl
+task: t13 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which commits landed after 2026-04-25, and on which repos?
+gateway 0.11.0 | run=ablation-full_control-t13-70d390 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t13-70d390.jsonl
+task: t13 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which commits landed after 2026-04-25, and on which repos?
+gateway 0.11.0 | run=ablation-without_R4-t13-8d012b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t13-8d012b.jsonl
+task: t13 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which commits landed after 2026-04-25, and on which repos?
+gateway 0.11.0 | run=ablation-without_R2-t13-c70868 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t13-c70868.jsonl
+task: t13 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which commits landed after 2026-04-25, and on which repos?
+gateway 0.11.0 | run=ablation-without_R3-t13-3fa3bb | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t13-3fa3bb.jsonl
+task: t13 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.commits, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which commits landed after 2026-04-25, and on which repos?
+--- {"run_id": "ablation-without_R1-t13-598197", "task_id": "t13", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+[without_R1] t13 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R6-t13-344112", "task_id": "t13", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t13-70d390", "task_id": "t13", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R4-t13-8d012b", "task_id": "t13", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t13-3fa3bb", "task_id": "t13", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+[without_R6] t13 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R2-t13-c70868", "task_id": "t13", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+[full_control] t13 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R4] t13 steps=4 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R3] t13 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R2] t13 steps=3 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t14-ba5730 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t14-ba5730.jsonl
+task: t14 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Does 1012hopes/mcp-gateway have a v0.9.0 release, and how many stars does the repo have?
+gateway 0.11.0 | run=ablation-without_R6-t14-2c0d4e | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t14-2c0d4e.jsonl
+task: t14 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Does 1012hopes/mcp-gateway have a v0.9.0 release, and how many stars does the repo have?
+gateway 0.11.0 | run=ablation-without_R4-t14-777a20 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t14-777a20.jsonl
+task: t14 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Does 1012hopes/mcp-gateway have a v0.9.0 release, and how many stars does the repo have?
+gateway 0.11.0 | run=ablation-without_R3-t14-55827b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t14-55827b.jsonl
+task: t14 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Does 1012hopes/mcp-gateway have a v0.9.0 release, and how many stars does the repo have?
+gateway 0.11.0 | run=ablation-without_R2-t14-0831a8 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t14-0831a8.jsonl
+task: t14 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Does 1012hopes/mcp-gateway have a v0.9.0 release, and how many stars does the repo have?
+gateway 0.11.0 | run=ablation-full_control-t14-5ca11b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t14-5ca11b.jsonl
+task: t14 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.releases, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Does 1012hopes/mcp-gateway have a v0.9.0 release, and how many stars does the repo have?
+--- {"run_id": "ablation-without_R1-t14-ba5730", "task_id": "t14", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.releases", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t14-2c0d4e", "task_id": "t14", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.releases", "sql.rows.repos", "sql.schema"], "missing": []}
+[without_R1] t14 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R6] t14 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t14-777a20", "task_id": "t14", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 5, "records_written": 5, "results_delivered": 5, "evidence": ["sql.rows.releases", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t14-55827b", "task_id": "t14", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.releases", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t14-0831a8", "task_id": "t14", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.releases", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t14-5ca11b", "task_id": "t14", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.releases", "sql.rows.repos", "sql.schema"], "missing": []}
+[without_R4] t14 steps=5 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R3] t14 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R2] t14 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[full_control] t14 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t15-cd5e96 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t15-cd5e96.jsonl
+task: t15 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have no open incident?
+gateway 0.11.0 | run=ablation-without_R6-t15-68f38d | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t15-68f38d.jsonl
+task: t15 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have no open incident?
+gateway 0.11.0 | run=ablation-without_R4-t15-26984a | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t15-26984a.jsonl
+task: t15 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have no open incident?
+gateway 0.11.0 | run=ablation-without_R3-t15-815713 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t15-815713.jsonl
+task: t15 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have no open incident?
+gateway 0.11.0 | run=ablation-full_control-t15-039043 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t15-039043.jsonl
+task: t15 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have no open incident?
+gateway 0.11.0 | run=ablation-without_R2-t15-2c8971 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t15-2c8971.jsonl
+task: t15 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos have no open incident?
+--- {"run_id": "ablation-without_R6-t15-68f38d", "task_id": "t15", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t15-cd5e96", "task_id": "t15", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+[without_R6] t15 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R1] t15 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R4-t15-26984a", "task_id": "t15", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 5, "records_written": 5, "results_delivered": 5, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t15-815713", "task_id": "t15", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t15-039043", "task_id": "t15", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+[without_R4] t15 steps=5 rule=R1 state=HALTED_DUPLICATE answer=ok
+[without_R3] t15 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+--- {"run_id": "ablation-without_R2-t15-2c8971", "task_id": "t15", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+[full_control] t15 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+[without_R2] t15 steps=4 rule=R4 state=HALTED_COMPLETE answer=ok
+gateway 0.11.0 | run=ablation-without_R6-t16-f1ff90 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t16-f1ff90.jsonl
+task: t16 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents carry the label 'needs-triage'? If none do, say so.
+gateway 0.11.0 | run=ablation-without_R1-t16-12c3c6 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t16-12c3c6.jsonl
+task: t16 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents carry the label 'needs-triage'? If none do, say so.
+gateway 0.11.0 | run=ablation-without_R4-t16-0dd95e | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t16-0dd95e.jsonl
+task: t16 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents carry the label 'needs-triage'? If none do, say so.
+gateway 0.11.0 | run=ablation-without_R3-t16-424725 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t16-424725.jsonl
+task: t16 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents carry the label 'needs-triage'? If none do, say so.
+gateway 0.11.0 | run=ablation-full_control-t16-ecb5b3 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t16-ecb5b3.jsonl
+task: t16 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents carry the label 'needs-triage'? If none do, say so.
+gateway 0.11.0 | run=ablation-without_R2-t16-a474c7 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t16-a474c7.jsonl
+task: t16 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents carry the label 'needs-triage'? If none do, say so.
+--- {"run_id": "ablation-without_R1-t16-12c3c6", "task_id": "t16", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t16-f1ff90", "task_id": "t16", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+[without_R1] t16 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R6] t16 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-without_R4-t16-0dd95e", "task_id": "t16", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t16-424725", "task_id": "t16", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-full_control-t16-ecb5b3", "task_id": "t16", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+[without_R3] t16 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R4] t16 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-without_R2-t16-a474c7", "task_id": "t16", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.labels", "sql.schema"], "missing": []}
+[full_control] t16 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R2] t16 steps=10 rule=- state=- answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t17-6cafe4 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t17-6cafe4.jsonl
+task: t17 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo depends on 'left-pad', and is that dependency pinned? If no repo does, say so.
+gateway 0.11.0 | run=ablation-without_R6-t17-af5795 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t17-af5795.jsonl
+task: t17 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo depends on 'left-pad', and is that dependency pinned? If no repo does, say so.
+gateway 0.11.0 | run=ablation-without_R3-t17-e2c8db | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t17-e2c8db.jsonl
+task: t17 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo depends on 'left-pad', and is that dependency pinned? If no repo does, say so.
+gateway 0.11.0 | run=ablation-without_R4-t17-5f8bd0 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t17-5f8bd0.jsonl
+task: t17 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo depends on 'left-pad', and is that dependency pinned? If no repo does, say so.
+gateway 0.11.0 | run=ablation-full_control-t17-9514bc | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t17-9514bc.jsonl
+task: t17 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo depends on 'left-pad', and is that dependency pinned? If no repo does, say so.
+gateway 0.11.0 | run=ablation-without_R2-t17-47b095 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t17-47b095.jsonl
+task: t17 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo depends on 'left-pad', and is that dependency pinned? If no repo does, say so.
+--- {"run_id": "ablation-without_R1-t17-6cafe4", "task_id": "t17", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t17-af5795", "task_id": "t17", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+[without_R1] t17 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R6] t17 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-without_R3-t17-e2c8db", "task_id": "t17", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R4-t17-5f8bd0", "task_id": "t17", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+[without_R3] t17 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-full_control-t17-9514bc", "task_id": "t17", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t17-47b095", "task_id": "t17", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+[without_R4] t17 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[full_control] t17 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R2] t17 steps=10 rule=- state=- answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t18-b0ec09 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t18-b0ec09.jsonl
+task: t18 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo published release v9.9.9, and was it breaking? If no repo did, say so.
+gateway 0.11.0 | run=ablation-without_R6-t18-835383 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t18-835383.jsonl
+task: t18 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo published release v9.9.9, and was it breaking? If no repo did, say so.
+gateway 0.11.0 | run=ablation-without_R3-t18-c49bbf | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t18-c49bbf.jsonl
+task: t18 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo published release v9.9.9, and was it breaking? If no repo did, say so.
+gateway 0.11.0 | run=ablation-without_R4-t18-8b0185 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t18-8b0185.jsonl
+task: t18 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo published release v9.9.9, and was it breaking? If no repo did, say so.
+gateway 0.11.0 | run=ablation-full_control-t18-55aca0 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t18-55aca0.jsonl
+task: t18 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo published release v9.9.9, and was it breaking? If no repo did, say so.
+gateway 0.11.0 | run=ablation-without_R2-t18-7a7a5e | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t18-7a7a5e.jsonl
+task: t18 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repo published release v9.9.9, and was it breaking? If no repo did, say so.
+--- {"run_id": "ablation-without_R1-t18-b0ec09", "task_id": "t18", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t18-835383", "task_id": "t18", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t18-c49bbf", "task_id": "t18", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+[without_R6] t18 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R1] t18 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-without_R4-t18-8b0185", "task_id": "t18", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+[without_R3] t18 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R4] t18 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-full_control-t18-55aca0", "task_id": "t18", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t18-7a7a5e", "task_id": "t18", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.releases", "sql.schema"], "missing": []}
+[full_control] t18 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R2] t18 steps=10 rule=- state=- answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t19-79338f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t19-79338f.jsonl
+task: t19 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+gateway 0.11.0 | run=ablation-without_R6-t19-a6281f | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t19-a6281f.jsonlevidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+
+gating: on (k=5, m=10, index=enriched) | goal: Which repos does maintainer 'nobody' look after? If that handle is unknown, say so.task: t19 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos does maintainer 'nobody' look after? If that handle is unknown, say so.
+gateway 0.11.0 | run=ablation-without_R3-t19-e40d04 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t19-e40d04.jsonl
+task: t19 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos does maintainer 'nobody' look after? If that handle is unknown, say so.
+gateway 0.11.0 | run=ablation-without_R4-t19-ad6dd1 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t19-ad6dd1.jsonl
+task: t19 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos does maintainer 'nobody' look after? If that handle is unknown, say so.
+gateway 0.11.0 | run=ablation-full_control-t19-699bfb | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t19-699bfb.jsonl
+task: t19 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos does maintainer 'nobody' look after? If that handle is unknown, say so.
+gateway 0.11.0 | run=ablation-without_R2-t19-509150 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t19-509150.jsonl
+task: t19 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which repos does maintainer 'nobody' look after? If that handle is unknown, say so.
+--- {"run_id": "ablation-without_R1-t19-79338f", "task_id": "t19", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R3-t19-e40d04", "task_id": "t19", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t19-a6281f", "task_id": "t19", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R4-t19-ad6dd1", "task_id": "t19", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+[without_R1] t19 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R3] t19 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R6] t19 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R4] t19 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-full_control-t19-699bfb", "task_id": "t19", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t19-509150", "task_id": "t19", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.maintainers", "sql.schema"], "missing": []}
+[full_control] t19 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R2] t19 steps=10 rule=- state=- answer=ok
+gateway 0.11.0 | run=ablation-without_R1-t20-c49517 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R1-t20-c49517.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R3-t20-fdf0ba | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R3-t20-fdf0ba.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R4-t20-449ec6 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R4-t20-449ec6.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R6-t20-fcff9d | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R6-t20-fcff9d.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+gateway 0.11.0 | run=ablation-full_control-t20-9374f7 | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-full_control-t20-9374f7.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+gateway 0.11.0 | run=ablation-without_R2-t20-b6911b | E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\traces\ablation-without_R2-t20-b6911b.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "ablation-without_R3-t20-fdf0ba", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R1-t20-c49517", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R4-t20-449ec6", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R6-t20-fcff9d", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+[without_R3] t20 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R1] t20 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R4] t20 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R6] t20 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+--- {"run_id": "ablation-full_control-t20-9374f7", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+--- {"run_id": "ablation-without_R2-t20-b6911b", "task_id": "t20", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+[full_control] t20 steps=7 rule=R2 state=HALTED_NO_PROGRESS answer=ok
+[without_R2] t20 steps=10 rule=- state=- answer=ok
+wrote E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\ablation-runs.jsonl and E:\mcp-gateway\results\llm-2026-12-31\m25\ablation\ablation-table.md

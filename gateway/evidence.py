@@ -62,6 +62,7 @@ __all__ = [
     "EVIDENCE_VERSION",
     "EvidenceModel",
     "EvidenceType",
+    "RowPredicate",
     "load_evidence_model",
 ]
 
@@ -73,6 +74,45 @@ EVIDENCE_VERSION = "evidence-v1"
 #: evidence model as hard to trust as the answer it is judging.
 _OPS = ("contains", "equals")
 
+#: The predicates the config may use on delivered rows. They are evaluated per
+#: row on the result body, never against the task checker or an expected answer:
+#: "the rows that came back satisfy the declared content contract" is still a
+#: shape-and-content claim, not a correctness claim.
+_ROW_OPS = ("is_null", "not_null", "equals", "not_equals", "contains")
+
+
+@dataclass(frozen=True)
+class RowPredicate:
+    """One declarative check applied to each delivered row."""
+
+    column: str
+    op: str
+    value: Any = None
+    #: For predicates such as ``is_null`` on a column a query chose not to
+    #: project: when true, an absent column is treated as "not contradicted"
+    #: rather than a failed row. This keeps valid filtered queries (WHERE
+    #: resolved_at IS NULL without selecting it) usable while still rejecting a
+    #: full ``SELECT *`` dump that *does* project a non-null value.
+    allow_missing: bool = False
+
+    def matches(self, row: Mapping[str, Any]) -> bool:
+        if self.column not in row:
+            return self.allow_missing
+        actual = row.get(self.column)
+        if self.op == "is_null":
+            return actual is None
+        if self.op == "not_null":
+            return actual is not None
+        if self.op == "equals":
+            return actual == self.value
+        if self.op == "not_equals":
+            return actual != self.value
+        if self.op == "contains":
+            return str(self.value).casefold() in str(actual).casefold()
+        # Validated at load time; an unknown op reaching here is a model bug,
+        # not input data, so fail closed.
+        return False
+
 
 @dataclass(frozen=True)
 class EvidenceType:
@@ -83,10 +123,39 @@ class EvidenceType:
     shapes: Tuple[Tuple[str, ...], ...]
     producers: Tuple[str, ...]
     args: Tuple[Tuple[str, str, str], ...] = ()
+    required_columns: Tuple[str, ...] = ()
+    row_predicates: Tuple[RowPredicate, ...] = ()
 
     def matches_shape(self, body: Mapping[str, Any]) -> bool:
         """Any declared shape, all of its keys present. Values are not inspected."""
         return any(all(key in body for key in shape) for shape in self.shapes)
+
+    def matches_content(self, body: Mapping[str, Any]) -> bool:
+        """Delivered rows satisfy this type's declared columns and predicates.
+
+        An empty row set is accepted without inspecting columns: asking and
+        finding nothing is knowledge (the adversarial tasks depend on it), and
+        an empty list has no row values to contradict a predicate. For non-empty
+        results every row must carry the required projection columns and satisfy
+        every row predicate.
+        """
+        if not self.required_columns and not self.row_predicates:
+            return True
+        rows = body.get("rows")
+        if not isinstance(rows, Sequence) or isinstance(rows, (str, bytes)):
+            return False
+        if not rows:
+            return True
+        for row in rows:
+            if not isinstance(row, Mapping):
+                return False
+            for column in self.required_columns:
+                if column not in row:
+                    return False
+            for predicate in self.row_predicates:
+                if not predicate.matches(row):
+                    return False
+        return True
 
     def matches_args(self, args: Mapping[str, Any]) -> bool:
         for key, op, value in self.args:
@@ -206,6 +275,8 @@ class EvidenceModel:
                 continue
             if not spec.matches_shape(body):
                 continue
+            if not spec.matches_content(body):
+                continue
             out[name] = tool
         return out
 
@@ -285,12 +356,18 @@ def load_evidence_model(path: Path | str) -> EvidenceModel:
         shapes = _shapes(name, raw.get("shapes"))
         producers = _strings(name, "producers", raw.get("producers"), required=True)
         predicates = _predicates(name, raw.get("args") or [])
+        required_columns = _strings(
+            name, "required_columns", raw.get("required_columns"), required=False
+        )
+        row_predicates = _row_predicates(name, raw.get("row_predicates") or [])
         types[str(name)] = EvidenceType(
             name=str(name),
             why=str(raw.get("why", "")),
             shapes=shapes,
             producers=producers,
             args=predicates,
+            required_columns=required_columns,
+            row_predicates=row_predicates,
         )
     return EvidenceModel(types, version=version)
 
@@ -343,4 +420,40 @@ def _predicates(name: str, value: Any) -> Tuple[Tuple[str, str, str], ...]:
                 f"evidence type {name!r}: unknown arg op {op!r} (known: {', '.join(_OPS)})"
             )
         out.append((key, op, str(raw.get("value", ""))))
+    return tuple(out)
+
+
+def _row_predicates(name: str, value: Any) -> Tuple[RowPredicate, ...]:
+    if not isinstance(value, Sequence) or isinstance(value, (str, bytes)):
+        raise ValueError(f"evidence type {name!r}: 'row_predicates' must be a list")
+    out = []
+    for raw in value:
+        if not isinstance(raw, Mapping):
+            raise ValueError(f"evidence type {name!r}: each row predicate is an object")
+        column = str(raw.get("column", ""))
+        op = str(raw.get("op", ""))
+        if not column:
+            raise ValueError(f"evidence type {name!r}: row predicate needs 'column'")
+        if op not in _ROW_OPS:
+            raise ValueError(
+                f"evidence type {name!r}: unknown row op {op!r} "
+                f"(known: {', '.join(_ROW_OPS)})"
+            )
+        if op in ("equals", "not_equals", "contains") and "value" not in raw:
+            raise ValueError(
+                f"evidence type {name!r}: row op {op!r} needs 'value'"
+            )
+        allow_missing = raw.get("allow_missing", False)
+        if not isinstance(allow_missing, bool):
+            raise ValueError(
+                f"evidence type {name!r}: 'allow_missing' must be a boolean"
+            )
+        out.append(
+            RowPredicate(
+                column=column,
+                op=op,
+                value=raw.get("value"),
+                allow_missing=allow_missing,
+            )
+        )
     return tuple(out)

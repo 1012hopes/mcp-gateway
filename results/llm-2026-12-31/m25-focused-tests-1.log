@@ -1,0 +1,376 @@
+test_declares_the_post_stage (tests.test_rules.BudgetExhaustedTests.test_declares_the_post_stage) ... ok
+test_last_call_of_the_budget_halts (tests.test_rules.BudgetExhaustedTests.test_last_call_of_the_budget_halts) ... ok
+test_room_left_is_not_a_verdict (tests.test_rules.BudgetExhaustedTests.test_room_left_is_not_a_verdict) ... ok
+test_the_call_being_judged_counts (tests.test_rules.BudgetExhaustedTests.test_the_call_being_judged_counts) ... ok
+test_wall_clock_is_a_separate_reason (tests.test_rules.BudgetExhaustedTests.test_wall_clock_is_a_separate_reason) ... ok
+test_zero_disables_the_wall_clock (tests.test_rules.BudgetExhaustedTests.test_zero_disables_the_wall_clock) ... ok
+test_attempted_lists_only_what_ran (tests.test_rules.ControllerOrderTests.test_attempted_lists_only_what_ran) ... ok
+test_r1_wins_when_both_would_fire (tests.test_rules.ControllerOrderTests.test_r1_wins_when_both_would_fire) ... ok
+test_r2_wins_over_r3_when_both_would_fire (tests.test_rules.ControllerOrderTests.test_r2_wins_over_r3_when_both_would_fire) ... FAIL
+test_the_installed_set_is_ordered_by_priority (tests.test_rules.ControllerOrderTests.test_the_installed_set_is_ordered_by_priority) ... ok
+test_version_names_the_installed_set (tests.test_rules.ControllerOrderTests.test_version_names_the_installed_set) ... ok
+test_declares_the_pre_stage (tests.test_rules.DuplicateCallTests.test_declares_the_pre_stage) ... ok
+test_exact_repeat_halts (tests.test_rules.DuplicateCallTests.test_exact_repeat_halts) ... ok
+test_first_call_is_not_a_duplicate (tests.test_rules.DuplicateCallTests.test_first_call_is_not_a_duplicate) ... ok
+test_same_arguments_different_tool_is_not_a_duplicate (tests.test_rules.DuplicateCallTests.test_same_arguments_different_tool_is_not_a_duplicate) ... ok
+test_same_tool_different_arguments_is_not_a_duplicate (tests.test_rules.DuplicateCallTests.test_same_tool_different_arguments_is_not_a_duplicate) ... ok
+test_the_reason_names_the_first_occurrence (tests.test_rules.DuplicateCallTests.test_the_reason_names_the_first_occurrence) ... ok
+test_an_empty_requirement_never_completes (tests.test_rules.EvidenceCompleteTests.test_an_empty_requirement_never_completes) ... ok
+test_complete_evidence_halts_as_complete (tests.test_rules.EvidenceCompleteTests.test_complete_evidence_halts_as_complete) ... ok
+test_completeness_outranks_progress_and_budget (tests.test_rules.EvidenceCompleteTests.test_completeness_outranks_progress_and_budget) ... ok
+test_declares_the_post_stage (tests.test_rules.EvidenceCompleteTests.test_declares_the_post_stage) ... ok
+test_extra_evidence_is_not_a_problem (tests.test_rules.EvidenceCompleteTests.test_extra_evidence_is_not_a_problem) ... ok
+test_partial_evidence_is_not_a_verdict (tests.test_rules.EvidenceCompleteTests.test_partial_evidence_is_not_a_verdict) ... ok
+test_a_reachable_fact_is_not_a_verdict (tests.test_rules.EvidenceUnreachableTests.test_a_reachable_fact_is_not_a_verdict) ... ok
+test_a_task_that_requires_nothing_is_not_degraded (tests.test_rules.EvidenceUnreachableTests.test_a_task_that_requires_nothing_is_not_degraded) ... ok
+test_an_unreachable_fact_degrades_the_run (tests.test_rules.EvidenceUnreachableTests.test_an_unreachable_fact_degrades_the_run) ... ok
+test_declares_the_pre_stage (tests.test_rules.EvidenceUnreachableTests.test_declares_the_pre_stage) ... ok
+test_degraded_outranks_progress (tests.test_rules.EvidenceUnreachableTests.test_degraded_outranks_progress) ... ok
+test_the_reason_names_every_missing_fact (tests.test_rules.EvidenceUnreachableTests.test_the_reason_names_every_missing_fact) ... ok
+test_a_new_piece_of_knowledge_resets_the_clock (tests.test_rules.NoProgressTests.test_a_new_piece_of_knowledge_resets_the_clock) ... ok
+test_a_wider_window_waits_for_that_many (tests.test_rules.NoProgressTests.test_a_wider_window_waits_for_that_many) ... ok
+test_an_unchanged_state_halts (tests.test_rules.NoProgressTests.test_an_unchanged_state_halts) ... FAIL
+test_declares_the_post_stage (tests.test_rules.NoProgressTests.test_declares_the_post_stage) ... ok
+test_first_call_cannot_be_stagnation (tests.test_rules.NoProgressTests.test_first_call_cannot_be_stagnation) ... ok
+test_no_measurement_means_no_verdict (tests.test_rules.NoProgressTests.test_no_measurement_means_no_verdict) ... ok
+test_only_the_tail_of_the_trail_is_compared (tests.test_rules.NoProgressTests.test_only_the_tail_of_the_trail_is_compared) ... ok
+test_window_one_is_refused (tests.test_rules.NoProgressTests.test_window_one_is_refused) ... ok
+test_a_bare_body_is_accepted (tests.test_evidence.ExtractionTests.test_a_bare_body_is_accepted) ... ok
+test_a_row_count_is_not_the_rows (tests.test_evidence.ExtractionTests.test_a_row_count_is_not_the_rows) ... ok
+test_a_truncated_result_is_not_evidence (tests.test_evidence.ExtractionTests.test_a_truncated_result_is_not_evidence) ... ok
+test_an_empty_row_set_is_evidence (tests.test_evidence.ExtractionTests.test_an_empty_row_set_is_evidence) ... ok
+test_an_error_result_is_not_evidence (tests.test_evidence.ExtractionTests.test_an_error_result_is_not_evidence) ... ok
+test_an_image_block_is_not_evidence (tests.test_evidence.ExtractionTests.test_an_image_block_is_not_evidence) ... ok
+test_another_upstreams_rows_are_not_this_fact (tests.test_evidence.ExtractionTests.test_another_upstreams_rows_are_not_this_fact) ... ok
+test_argument_matching_is_case_insensitive (tests.test_evidence.ExtractionTests.test_argument_matching_is_case_insensitive) ... ok
+test_column_list_is_also_schema_evidence (tests.test_evidence.ExtractionTests.test_column_list_is_also_schema_evidence) ... ok
+test_non_json_text_is_not_evidence (tests.test_evidence.ExtractionTests.test_non_json_text_is_not_evidence) ... ok
+test_structured_content_is_read_when_present (tests.test_evidence.ExtractionTests.test_structured_content_is_read_when_present) ... ok
+test_table_list_is_schema_evidence (tests.test_evidence.ExtractionTests.test_table_list_is_schema_evidence) ... ok
+test_the_first_parsable_block_wins (tests.test_evidence.ExtractionTests.test_the_first_parsable_block_wins) ... ok
+test_the_right_question_to_the_wrong_tool_is_not_evidence (tests.test_evidence.ExtractionTests.test_the_right_question_to_the_wrong_tool_is_not_evidence) ... ok
+test_the_right_tool_with_the_wrong_question_is_not_evidence (tests.test_evidence.ExtractionTests.test_the_right_tool_with_the_wrong_question_is_not_evidence) ... ok
+test_the_two_row_facts_are_distinguished_by_the_question (tests.test_evidence.ExtractionTests.test_the_two_row_facts_are_distinguished_by_the_question) ... FAIL
+test_a_minimal_model_loads (tests.test_evidence.LoadingTests.test_a_minimal_model_loads) ... ok
+test_a_model_without_types_is_refused (tests.test_evidence.LoadingTests.test_a_model_without_types_is_refused) ... ok
+test_an_empty_shape_is_refused (tests.test_evidence.LoadingTests.test_an_empty_shape_is_refused) ... ok
+test_an_unknown_argument_operator_is_refused (tests.test_evidence.LoadingTests.test_an_unknown_argument_operator_is_refused) ... ok
+test_an_unsupported_version_is_refused (tests.test_evidence.LoadingTests.test_an_unsupported_version_is_refused) ... ok
+test_missing_producers_are_refused (tests.test_evidence.LoadingTests.test_missing_producers_are_refused) ... ok
+test_a_type_whose_producers_are_all_absent_is_unreachable (tests.test_evidence.ReachabilityTests.test_a_type_whose_producers_are_all_absent_is_unreachable) ... ok
+test_a_type_with_one_available_producer_is_reachable (tests.test_evidence.ReachabilityTests.test_a_type_with_one_available_producer_is_reachable) ... ok
+test_an_undeclared_type_is_unreachable (tests.test_evidence.ReachabilityTests.test_an_undeclared_type_is_unreachable) ... ok
+test_the_empty_model_can_produce_nothing (tests.test_evidence.ReachabilityTests.test_the_empty_model_can_produce_nothing) ... ok
+test_the_explanation_names_the_producer (tests.test_evidence.ReachabilityTests.test_the_explanation_names_the_producer) ... ok
+test_the_explanation_survives_an_undeclared_type (tests.test_evidence.ReachabilityTests.test_the_explanation_survives_an_undeclared_type) ... ok
+test_every_declared_type_has_a_producer_and_a_shape (tests.test_evidence.ShippedModelTests.test_every_declared_type_has_a_producer_and_a_shape) ... ok
+test_every_task_requirement_is_declared (tests.test_evidence.ShippedModelTests.test_every_task_requirement_is_declared) ... ok
+test_producers_are_namespaced (tests.test_evidence.ShippedModelTests.test_producers_are_namespaced) ... ok
+test_version_is_the_supported_one (tests.test_evidence.ShippedModelTests.test_version_is_the_supported_one) ... ok
+gateway 0.11.0 | run=r4-complete-path-e2e | C:\Users\k'k\AppData\Local\Temp\tmpgiubvaql\r4-complete-path-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r4-complete-path-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_r4_completes_with_good_answer (tests.test_r6_missing_scope.R4CompletePathStillWorksE2E.test_r4_completes_with_good_answer) ... ok
+test_a_satisfied_schema_not_unreachable_when_only_repos_missing (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_a_satisfied_schema_not_unreachable_when_only_repos_missing) ... ok
+test_b_really_unreachable_names_only_missing_evidence (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_b_really_unreachable_names_only_missing_evidence) ... ok
+test_c_complete_evidence_still_r4 (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_c_complete_evidence_still_r4) ... ok
+gateway 0.11.0 | run=r6-satisfied-schema-e2e | C:\Users\k'k\AppData\Local\Temp\tmp32edvcv3\r6-satisfied-schema-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r6-satisfied-schema-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_fourth_call_forwarded_not_false_r6 (tests.test_r6_missing_scope.R6SatisfiedSchemaActionForwardedE2E.test_fourth_call_forwarded_not_false_r6) ... ok
+test_env_precedence_and_dotenv_fallbacks (tests.test_llm_policy.ApiKeyTests.test_env_precedence_and_dotenv_fallbacks) ... ok
+test_actual_close_to_cap_blocks_next_estimated_request_without_sending (tests.test_llm_policy.BudgetLedgerTests.test_actual_close_to_cap_blocks_next_estimated_request_without_sending) ... ok
+test_after_response_accumulates_and_can_trigger (tests.test_llm_policy.BudgetLedgerTests.test_after_response_accumulates_and_can_trigger) ... ok
+test_before_request_audits_but_never_accumulates_estimate (tests.test_llm_policy.BudgetLedgerTests.test_before_request_audits_but_never_accumulates_estimate) ... ok
+schedule: 1 run(s), tag=gate-demo-test, seed=20261231, arms=baseline, repeats=1
+  #1 t01 repeat=1 arm=baseline
+test_cli_fake_llm_budget_gate_exits_3_without_requests (tests.test_llm_policy.BudgetLedgerTests.test_cli_fake_llm_budget_gate_exits_3_without_requests) ... gateway 0.11.0 | run=llm-gate-demo-test-t01-baseline-r1-2a4dcf | C:\Users\k'k\AppData\Local\Temp\tmpz4n7rze3\out\traces\llm-gate-demo-test-t01-baseline-r1-2a4dcf.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-gate-demo-test-t01-baseline-r1-2a4dcf", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 0, "records_written": 0, "results_delivered": 0, "evidence": [], "missing": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"]}
+  done #1 t01 baseline steps=0 end=budget_exceeded checker=FAIL verdict=early tokens=0 actual_cny=0.000000
+wrote C:\Users\k'k\AppData\Local\Temp\tmpz4n7rze3\out\runs-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmpz4n7rze3\out\calls-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmpz4n7rze3\out\summary-gate-demo-test.md
+ledger: actual=0.0000000000 CNY, cap=0.000001 CNY, gate_checks=1, gate_blocks=1
+STOPPED: budget_exceeded
+ok
+test_estimates_far_above_actual_do_not_false_trigger_over_many_calls (tests.test_llm_policy.BudgetLedgerTests.test_estimates_far_above_actual_do_not_false_trigger_over_many_calls) ... ok
+test_failed_request_without_usage_adds_zero_no_pre_deduction (tests.test_llm_policy.BudgetLedgerTests.test_failed_request_without_usage_adds_zero_no_pre_deduction) ... ok
+test_policy_stops_after_response_when_actual_exceeds_cap (tests.test_llm_policy.BudgetLedgerTests.test_policy_stops_after_response_when_actual_exceeds_cap) ... ok
+test_policy_stops_before_sending_when_estimate_exceeds_cap (tests.test_llm_policy.BudgetLedgerTests.test_policy_stops_before_sending_when_estimate_exceeds_cap) ... ok
+test_v1_ledger_migration_voids_pre_deductions_and_records_history (tests.test_llm_policy.BudgetLedgerTests.test_v1_ledger_migration_voids_pre_deductions_and_records_history) ... ok
+test_classify_verdict_and_failure_category (tests.test_llm_policy.ExperimentHelpersTests.test_classify_verdict_and_failure_category) ... ok
+test_cli_guards_and_dry_run (tests.test_llm_policy.ExperimentHelpersTests.test_cli_guards_and_dry_run) ... refusing to run 40 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+refusing to run 4 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+--formal requires exactly 20 tasks x 2 arms x 5 repeats = 200 runs
+schedule: 2 run(s), tag=run, seed=20261231, arms=baseline,governed, repeats=1
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+dry-run: no API calls, no ledger changes
+ok
+test_fake_llm_response_sequence (tests.test_llm_policy.ExperimentHelpersTests.test_fake_llm_response_sequence) ... ok
+test_median_iqr_linear_interpolation (tests.test_llm_policy.ExperimentHelpersTests.test_median_iqr_linear_interpolation) ... ok
+test_schedule_is_deterministic_and_paired (tests.test_llm_policy.ExperimentHelpersTests.test_schedule_is_deterministic_and_paired) ... ok
+test_task_band_matches_metrics_definition (tests.test_llm_policy.ExperimentHelpersTests.test_task_band_matches_metrics_definition) ... ok
+test_arguments_not_json_object (tests.test_llm_policy.ParseFailureTests.test_arguments_not_json_object) ... ok
+test_duplicate_ids (tests.test_llm_policy.ParseFailureTests.test_duplicate_ids) ... ok
+test_finish_reason_length_is_truncated_and_not_executed (tests.test_llm_policy.ParseFailureTests.test_finish_reason_length_is_truncated_and_not_executed) ... ok
+test_invalid_json_arguments (tests.test_llm_policy.ParseFailureTests.test_invalid_json_arguments) ... ok
+test_missing_choices_message (tests.test_llm_policy.ParseFailureTests.test_missing_choices_message) ... ok
+test_missing_type_and_name (tests.test_llm_policy.ParseFailureTests.test_missing_type_and_name) ... ok
+test_model_mismatch (tests.test_llm_policy.ParseFailureTests.test_model_mismatch) ... ok
+test_raw_dotted_name_not_in_encoded_offered_set_is_parse_failure (tests.test_llm_policy.ParseFailureTests.test_raw_dotted_name_not_in_encoded_offered_set_is_parse_failure) ... ok
+test_tool_not_in_offered_tools (tests.test_llm_policy.ParseFailureTests.test_tool_not_in_offered_tools) ... ok
+test_multiple_tool_calls_are_queued_in_order_without_new_requests (tests.test_llm_policy.PayloadAndMessageTests.test_multiple_tool_calls_are_queued_in_order_without_new_requests) ... ok
+test_request_payload_matches_preregistration (tests.test_llm_policy.PayloadAndMessageTests.test_request_payload_matches_preregistration) ... ok
+test_reusing_policy_for_another_task_raises (tests.test_llm_policy.PayloadAndMessageTests.test_reusing_policy_for_another_task_raises) ... ok
+test_single_tool_call_then_observation_then_natural_stop (tests.test_llm_policy.PayloadAndMessageTests.test_single_tool_call_then_observation_then_natural_stop) ... ok
+test_non_retryable_400_fails_immediately (tests.test_llm_policy.RetryAndErrorTests.test_non_retryable_400_fails_immediately) ... ok
+test_retry_exhausted_becomes_api_error (tests.test_llm_policy.RetryAndErrorTests.test_retry_exhausted_becomes_api_error) ... ok
+test_retry_on_500_and_429_then_success_with_backoff (tests.test_llm_policy.RetryAndErrorTests.test_retry_on_500_and_429_then_success_with_backoff) ... ok
+test_transport_timeout_is_retryable (tests.test_llm_policy.RetryAndErrorTests.test_transport_timeout_is_retryable) ... ok
+test_encode_tool_name_is_provider_safe (tests.test_llm_policy.ToolDefinitionTests.test_encode_tool_name_is_provider_safe) ... ok
+test_missing_schema_raises (tests.test_llm_policy.ToolDefinitionTests.test_missing_schema_raises) ... ok
+test_only_offered_tools_in_order_with_schema (tests.test_llm_policy.ToolDefinitionTests.test_only_offered_tools_in_order_with_schema) ... ok
+test_estimate_request_cost_formula (tests.test_llm_policy.UsageAndCostTests.test_estimate_request_cost_formula) ... ok
+test_extract_usage_and_missing_fields (tests.test_llm_policy.UsageAndCostTests.test_extract_usage_and_missing_fields) ... ok
+test_usage_cost_uses_peak_prices (tests.test_llm_policy.UsageAndCostTests.test_usage_cost_uses_peak_prices) ... ok
+gateway 0.11.0 | run=baselinerun | C:\Users\k'k\AppData\Local\Temp\tmpk8fpbct3\baselinerun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "baselinerun", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 9, "records_written": 9, "results_delivered": 9, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.BaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.BaselineRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.BaselineRun.test_no_result_payload_is_stored) ... ok
+test_no_rule_is_installed_so_attempted_is_empty (tests.test_agent_e2e.BaselineRun.test_no_rule_is_installed_so_attempted_is_empty) ... ok
+test_the_baseline_contains_the_duplicate_r1_targets (tests.test_agent_e2e.BaselineRun.test_the_baseline_contains_the_duplicate_r1_targets) ... ok
+test_the_baseline_is_the_nine_step_overshoot (tests.test_agent_e2e.BaselineRun.test_the_baseline_is_the_nine_step_overshoot) ... ok
+test_the_baseline_still_tracks_evidence (tests.test_agent_e2e.BaselineRun.test_the_baseline_still_tracks_evidence) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.BaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.BaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=budgetrun | C:\Users\k'k\AppData\Local\Temp\tmpcg4r9q4g\budgetrun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "budgetrun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_BUDGET", "abort_reason": null, "halt_rule": "R3", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": ["sql.rows.repos"]}
+test_early_calls_are_unaffected (tests.test_agent_e2e.BudgetRun.test_early_calls_are_unaffected) ... ok
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.BudgetRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.BudgetRun.test_every_step_produced_a_record) ... ok
+test_evidence_was_still_partial (tests.test_agent_e2e.BudgetRun.test_evidence_was_still_partial) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.BudgetRun.test_no_result_payload_is_stored) ... ok
+test_r3_fires_on_the_call_that_spends_the_budget (tests.test_agent_e2e.BudgetRun.test_r3_fires_on_the_call_that_spends_the_budget) ... ok
+test_the_final_result_is_still_delivered (tests.test_agent_e2e.BudgetRun.test_the_final_result_is_still_delivered) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.BudgetRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.BudgetRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=completerun | C:\Users\k'k\AppData\Local\Temp\tmp148t86pu\completerun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "completerun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_earlier_records_show_what_was_still_missing (tests.test_agent_e2e.CompleteRun.test_earlier_records_show_what_was_still_missing) ... ok
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.CompleteRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.CompleteRun.test_every_step_produced_a_record) ... ok
+test_nine_steps_become_four (tests.test_agent_e2e.CompleteRun.test_nine_steps_become_four) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.CompleteRun.test_no_result_payload_is_stored) ... ok
+test_r4_fires_and_ends_the_run (tests.test_agent_e2e.CompleteRun.test_r4_fires_and_ends_the_run) ... ok
+test_the_checker_passes_on_the_delivered_result (tests.test_agent_e2e.CompleteRun.test_the_checker_passes_on_the_delivered_result) ... ok
+test_the_rules_version_names_the_installed_set (tests.test_agent_e2e.CompleteRun.test_the_rules_version_names_the_installed_set) ... ok
+test_the_run_stops_on_the_call_that_completes_the_evidence (tests.test_agent_e2e.CompleteRun.test_the_run_stops_on_the_call_that_completes_the_evidence) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.CompleteRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.CompleteRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=degraded | C:\Users\k'k\AppData\Local\Temp\tmpmozgiqg8\degraded.jsonl
+task: t01 | upstreams: dirty | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos
+schema baseline: frozen, drift will freeze tools
+gating: off (offered = the whole catalogue)
+registry: removed-tool:gh.get_file
+registry: removed-tool:gh.get_issue
+registry: removed-tool:gh.get_repo
+registry: removed-tool:gh.list_branches
+registry: removed-tool:gh.list_collaborators
+registry: removed-tool:gh.list_commits
+registry: removed-tool:gh.list_issues
+registry: removed-tool:gh.list_pulls
+registry: removed-tool:gh.list_releases
+registry: removed-tool:gh.search
+registry: removed-tool:sqlite.count_rows
+registry: removed-tool:sqlite.describe_table
+registry: removed-tool:sqlite.list_tables
+registry: removed-tool:sqlite.query
+registry: removed-tool:wiki.backlinks
+registry: removed-tool:wiki.get_page
+registry: removed-tool:wiki.list_pages
+registry: removed-tool:wiki.list_spaces
+registry: removed-tool:wiki.page_history
+registry: removed-tool:wiki.page_stats
+registry: removed-tool:wiki.recent_changes
+registry: removed-tool:wiki.search
+registry: removed-tool:wiki.search_by_tag
+registry: removed-tool:wiki.tags
+--- {"run_id": "degraded", "task_id": "t01", "parent_run_id": null, "state": "DEGRADED", "abort_reason": null, "halt_rule": "R6", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": [], "missing": ["sql.rows.repos"]}
+test_it_ends_degraded_and_not_on_the_budget (tests.test_agent_e2e.DegradedRun.test_it_ends_degraded_and_not_on_the_budget) ... ok
+test_the_missing_fact_is_recorded (tests.test_agent_e2e.DegradedRun.test_the_missing_fact_is_recorded) ... ok
+test_the_offered_surface_explains_the_verdict (tests.test_agent_e2e.DegradedRun.test_the_offered_surface_explains_the_verdict) ... ok
+test_the_reason_names_the_missing_producer (tests.test_agent_e2e.DegradedRun.test_the_reason_names_the_missing_producer) ... ok
+test_the_run_stops_on_the_first_call (tests.test_agent_e2e.DegradedRun.test_the_run_stops_on_the_first_call) ... ok
+gateway 0.11.0 | run=duplicaterun | C:\Users\k'k\AppData\Local\Temp\tmp3ln0d893\duplicaterun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "duplicaterun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["sql.schema"], "missing": ["sql.rows.incidents", "sql.rows.repos"]}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.DuplicateRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.DuplicateRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.DuplicateRun.test_no_result_payload_is_stored) ... ok
+test_r1_fires_before_the_upstream_is_touched (tests.test_agent_e2e.DuplicateRun.test_r1_fires_before_the_upstream_is_touched) ... ok
+test_the_replayed_result_is_provably_the_earlier_one (tests.test_agent_e2e.DuplicateRun.test_the_replayed_result_is_provably_the_earlier_one) ... ok
+test_the_second_call_was_blocked_not_forwarded (tests.test_agent_e2e.DuplicateRun.test_the_second_call_was_blocked_not_forwarded) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.DuplicateRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.DuplicateRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=multifactbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmp1e4ok0da\multifactbaselinerun.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "multifactbaselinerun", "task_id": "t10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.MultiFactBaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.MultiFactBaselineRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.MultiFactBaselineRun.test_no_result_payload_is_stored) ... ok
+test_the_baseline_is_the_ten_step_overshoot (tests.test_agent_e2e.MultiFactBaselineRun.test_the_baseline_is_the_ten_step_overshoot) ... ok
+test_the_last_six_calls_are_the_overshoot (tests.test_agent_e2e.MultiFactBaselineRun.test_the_last_six_calls_are_the_overshoot) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.MultiFactBaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.MultiFactBaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=multifactrun | C:\Users\k'k\AppData\Local\Temp\tmpi2k63ztz\multifactrun.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "multifactrun", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.MultiFactRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.MultiFactRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.MultiFactRun.test_no_result_payload_is_stored) ... ok
+test_ten_steps_become_four (tests.test_agent_e2e.MultiFactRun.test_ten_steps_become_four) ... ok
+test_the_delivered_rows_answer_the_question (tests.test_agent_e2e.MultiFactRun.test_the_delivered_rows_answer_the_question) ... ok
+test_the_missing_list_shrinks_one_fact_at_a_time (tests.test_agent_e2e.MultiFactRun.test_the_missing_list_shrinks_one_fact_at_a_time) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.MultiFactRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.MultiFactRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=pagedspinbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmpuyb29nrl\pagedspinbaselinerun.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "pagedspinbaselinerun", "task_id": "t20", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+test_every_page_returns_the_same_empty_answer (tests.test_agent_e2e.PagedSpinBaselineRun.test_every_page_returns_the_same_empty_answer) ... ok
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.PagedSpinBaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.PagedSpinBaselineRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.PagedSpinBaselineRun.test_no_result_payload_is_stored) ... ok
+test_paging_is_not_a_literal_repeat (tests.test_agent_e2e.PagedSpinBaselineRun.test_paging_is_not_a_literal_repeat) ... ok
+test_the_baseline_burns_the_whole_turn_budget (tests.test_agent_e2e.PagedSpinBaselineRun.test_the_baseline_burns_the_whole_turn_budget) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.PagedSpinBaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.PagedSpinBaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=pagedspinrun | C:\Users\k'k\AppData\Local\Temp\tmp_en0d38i\pagedspinrun.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "pagedspinrun", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.PagedSpinRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.PagedSpinRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.PagedSpinRun.test_no_result_payload_is_stored) ... ok
+test_r2_fires_on_the_second_identical_page (tests.test_agent_e2e.PagedSpinRun.test_r2_fires_on_the_second_identical_page) ... FAIL
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.PagedSpinRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.PagedSpinRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=spinbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmpzq2rhbgk\spinbaselinerun.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "spinbaselinerun", "task_id": "t02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 11, "records_written": 11, "results_delivered": 11, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.SpinBaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.SpinBaselineRun.test_every_step_produced_a_record) ... ok
+test_no_call_is_a_literal_repeat (tests.test_agent_e2e.SpinBaselineRun.test_no_call_is_a_literal_repeat) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.SpinBaselineRun.test_no_result_payload_is_stored) ... ok
+test_the_answers_really_are_identical (tests.test_agent_e2e.SpinBaselineRun.test_the_answers_really_are_identical) ... ok
+test_the_baseline_burns_the_whole_turn_budget (tests.test_agent_e2e.SpinBaselineRun.test_the_baseline_burns_the_whole_turn_budget) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.SpinBaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.SpinBaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=spingovernedrun | C:\Users\k'k\AppData\Local\Temp\tmpow5bcwyi\spingovernedrun.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "spingovernedrun", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+test_eleven_steps_become_three (tests.test_agent_e2e.SpinGovernedRun.test_eleven_steps_become_three) ... FAIL
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.SpinGovernedRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.SpinGovernedRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.SpinGovernedRun.test_no_result_payload_is_stored) ... ok
+test_r2_fires_and_ends_the_run (tests.test_agent_e2e.SpinGovernedRun.test_r2_fires_and_ends_the_run) ... ok
+test_r4_cannot_fire_on_a_task_that_requires_nothing (tests.test_agent_e2e.SpinGovernedRun.test_r4_cannot_fire_on_a_task_that_requires_nothing) ... ok
+test_the_final_result_is_still_delivered (tests.test_agent_e2e.SpinGovernedRun.test_the_final_result_is_still_delivered) ... ok
+test_the_plateau_is_visible_in_the_trace (tests.test_agent_e2e.SpinGovernedRun.test_the_plateau_is_visible_in_the_trace) ... ok
+test_the_two_identical_answers_are_provably_identical (tests.test_agent_e2e.SpinGovernedRun.test_the_two_identical_answers_are_provably_identical) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.SpinGovernedRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.SpinGovernedRun.test_trace_verifies) ... ok
+
+======================================================================
+FAIL: test_r2_wins_over_r3_when_both_would_fire (tests.test_rules.ControllerOrderTests.test_r2_wins_over_r3_when_both_would_fire)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_rules.py", line 346, in test_r2_wins_over_r3_when_both_would_fire
+    self.assertEqual(post.verdict.rule, "R2")
+AssertionError: 'R3' != 'R2'
+- R3
++ R2
+
+
+======================================================================
+FAIL: test_an_unchanged_state_halts (tests.test_rules.NoProgressTests.test_an_unchanged_state_halts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_rules.py", line 173, in test_an_unchanged_state_halts
+    self.assertIsNotNone(verdict)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_the_two_row_facts_are_distinguished_by_the_question (tests.test_evidence.ExtractionTests.test_the_two_row_facts_are_distinguished_by_the_question)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_evidence.py", line 127, in test_the_two_row_facts_are_distinguished_by_the_question
+    self.assertEqual(
+AssertionError: {} != {'sql.rows.incidents': 'sqlite.query'}
+- {}
++ {'sql.rows.incidents': 'sqlite.query'}
+
+======================================================================
+FAIL: test_r2_fires_on_the_second_identical_page (tests.test_agent_e2e.PagedSpinRun.test_r2_fires_on_the_second_identical_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_agent_e2e.py", line 535, in test_r2_fires_on_the_second_identical_page
+    self.assertEqual(self.result.steps, 3)
+AssertionError: 7 != 3
+
+======================================================================
+FAIL: test_eleven_steps_become_three (tests.test_agent_e2e.SpinGovernedRun.test_eleven_steps_become_three)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_agent_e2e.py", line 336, in test_eleven_steps_become_three
+    self.assertEqual(self.result.steps, 3)
+AssertionError: 7 != 3
+
+----------------------------------------------------------------------
+Ran 203 tests in 143.744s
+
+FAILED (failures=5)

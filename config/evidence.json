@@ -7,52 +7,61 @@
       "producers": ["sqlite.list_tables", "sqlite.describe_table"]
     },
     "sql.rows.incidents": {
-      "why": "The incident rows were read. An empty row set still counts: asking and finding nothing is knowledge, and requiring non-empty rows would let an unanswerable task burn its whole budget on a question whose answer is 'not there'.",
+      "why": "The incident rows were read. An empty row set still counts: asking and finding nothing is knowledge, and requiring non-empty rows would let an unanswerable task burn its whole budget on a question whose answer is 'not there'. A non-empty result must project the repo column and any delivered resolved_at must be null (a full SELECT * dump exposes resolved rows and is not an unresolved-incident fact).",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from incidents" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from incidents" }],
+      "required_columns": ["repo"],
+      "row_predicates": [{ "column": "resolved_at", "op": "is_null", "allow_missing": true }]
     },
     "sql.rows.repos": {
-      "why": "The repo rows were read -- a different fact from the incident rows even though both arrive as {\"rows\": [...]}. Shape alone cannot tell them apart, which is why the argument predicate exists.",
+      "why": "The repo rows were read -- a different fact from the incident rows even though both arrive as {\"rows\": [...]}. Shape alone cannot tell them apart, which is why the argument predicate exists. Each delivered row must project the repo name.",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from repos" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from repos" }],
+      "required_columns": ["name"]
     },
     "sql.rows.commits": {
-      "why": "Commit rows were read. Not the same fact as 'how many commits': count_rows returns {\"table\", \"count\"} and is deliberately not in this type's shapes, so a run that counted commits has not read them.",
+      "why": "Commit rows were read. Not the same fact as 'how many commits': count_rows returns {\"table\", \"count\"} and is deliberately not in this type's shapes, so a run that counted commits has not read them. Each delivered row must project the commit identity and timestamp.",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from commits" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from commits" }],
+      "required_columns": ["sha", "committed_at"]
     },
     "sql.rows.releases": {
-      "why": "Release rows were read. A tag name in the question does not make a tag row a fact -- the row has to come back.",
+      "why": "Release rows were read. A tag name in the question does not make a tag row a fact -- the row has to come back. Each delivered row must project the repo, tag and publication date.",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from releases" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from releases" }],
+      "required_columns": ["repo", "tag", "published_at"]
     },
     "sql.rows.deps": {
-      "why": "Dependency rows were read, including whether they are pinned and whether they are flagged vulnerable.",
+      "why": "Dependency rows were read, including whether they are pinned and whether they are flagged vulnerable. Each delivered row must project repo, package and version.",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from deps" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from deps" }],
+      "required_columns": ["repo", "package", "version"]
     },
     "sql.rows.maintainers": {
-      "why": "Maintainer rows were read. A handle mentioned in the goal is not evidence; the row that maps handle to repo and role is.",
+      "why": "Maintainer rows were read. A handle mentioned in the goal is not evidence; the row that maps handle to repo and role is. Each delivered row must project the maintainer identity and tenure columns (handle, since), so a repo-only DISTINCT query is not this fact.",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from maintainers" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from maintainers" }],
+      "required_columns": ["handle", "since"]
     },
     "sql.rows.scans": {
-      "why": "Scan findings were read. Severity strings also appear in incidents, so the predicate names the table: the same word in two tables is two facts.",
+      "why": "Scan findings were read. Severity strings also appear in incidents, so the predicate names the table: the same word in two tables is two facts. Each delivered row must project tool, finding, severity and timestamp.",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from scans" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from scans" }],
+      "required_columns": ["tool", "finding", "severity", "created_at"]
     },
     "sql.rows.labels": {
-      "why": "Label rows were read. The join key (incident_id) lives in the rows, not in the question, so only reading them answers 'which labels'.",
+      "why": "Label rows were read. The join key (incident_id) lives in the rows, not in the question, so only reading them answers 'which labels'. Each delivered row must project the label.",
       "shapes": [["rows"]],
       "producers": ["sqlite.query"],
-      "args": [{ "key": "sql", "op": "contains", "value": "from labels" }]
+      "args": [{ "key": "sql", "op": "contains", "value": "from labels" }],
+      "required_columns": ["label"]
     }
   }
 }

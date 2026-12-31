@@ -347,36 +347,49 @@ class RunSession:
 
     # -- R2's information state -------------------------------------------
     def state_hash(
-        self, *pending: str, evidence: Optional[Mapping[str, str]] = None
+        self,
+        *pending: str,
+        evidence: Optional[Mapping[str, str]] = None,
+        exploration: Optional[Mapping[str, Any]] = None,
     ) -> str:
-        """Fingerprint of what the run *knows*: evidence plus result digests.
+        """Fingerprint of what the run *knows* and how it has explored.
 
-        Deliberately not ``(tool, args_hash)`` (DESIGN's first draft): folding
-        the *questions* into the state makes the state change whenever the
-        question changes, so "ask the same thing a different way and learn
-        nothing" -- the exact behaviour R2 exists to catch -- can never look
-        like no-progress. It would only ever see literal cycles, which R1
-        already catches one stage earlier.
+        The knowledge half is evidence plus result digests. Both inputs are sets
+        that only ever grow, so this value changes **iff** the run learned
+        something. ``pending`` and ``evidence`` are the same idea for the two
+        halves: the post-stage guard must judge a call *before* its record
+        exists, and anything absorbed before the write would leave the session
+        claiming knowledge the trace does not have. So neither the fact nor its
+        digest is merged here -- both are passed in, and both are only kept by
+        the caller once the record has landed.
 
-        Both inputs are sets that only ever grow, so this value changes **iff**
-        the run learned something. ``pending`` and ``evidence`` are the same idea
-        for the two halves: the post-stage guard must judge a call *before* its
-        record exists, and anything absorbed before the write would leave the
-        session claiming knowledge the trace does not have. So neither the fact
-        nor its digest is merged here -- both are passed in, and both are only
-        kept by the caller once the record has landed.
+        ``exploration`` adds the exploration state (the offered window and the
+        evidence-producing tools attempted so far). It changes when the window
+        changes or when a new evidence producer is tried for the first time,
+        which resets R2's no-progress clock without adding a fact to evidence.
         """
         results = set(self.result_digests)
         results.update(pending)
         facts = set(self.evidence)
         if evidence:
             facts.update(evidence)
-        return digest_of({"evidence": sorted(facts), "results": sorted(results)})
+        payload: Dict[str, Any] = {
+            "evidence": sorted(facts),
+            "results": sorted(results),
+        }
+        if exploration is not None:
+            payload["exploration"] = dict(exploration)
+        return digest_of(payload)
 
-    def commit_result(self, digest: str) -> None:
+    def commit_result(
+        self,
+        digest: str,
+        *,
+        exploration: Optional[Mapping[str, Any]] = None,
+    ) -> None:
         """Absorb a delivered result. Called only after its record landed."""
         self.result_digests.append(digest)
-        self.state_trail.append(self.state_hash())
+        self.state_trail.append(self.state_hash(exploration=exploration))
 
     # -- the write path ----------------------------------------------------
 

@@ -1,0 +1,80 @@
+[
+  {
+    "variant": "full_control",
+    "exclude": null,
+    "right": 14,
+    "early": 0,
+    "late": 6,
+    "total": 20,
+    "calls": 89,
+    "rules": {
+      "R4": 14,
+      "R2": 6
+    }
+  },
+  {
+    "variant": "without_R1",
+    "exclude": "R1",
+    "right": 14,
+    "early": 0,
+    "late": 6,
+    "total": 20,
+    "calls": 89,
+    "rules": {
+      "R4": 14,
+      "R2": 6
+    }
+  },
+  {
+    "variant": "without_R2",
+    "exclude": "R2",
+    "right": 14,
+    "early": 0,
+    "late": 6,
+    "total": 20,
+    "calls": 108,
+    "rules": {
+      "R4": 14,
+      "-": 6
+    }
+  },
+  {
+    "variant": "without_R3",
+    "exclude": "R3",
+    "right": 14,
+    "early": 0,
+    "late": 6,
+    "total": 20,
+    "calls": 89,
+    "rules": {
+      "R4": 14,
+      "R2": 6
+    }
+  },
+  {
+    "variant": "without_R4",
+    "exclude": "R4",
+    "right": 0,
+    "early": 0,
+    "late": 20,
+    "total": 20,
+    "calls": 103,
+    "rules": {
+      "R1": 14,
+      "R2": 6
+    }
+  },
+  {
+    "variant": "without_R6",
+    "exclude": "R6",
+    "right": 14,
+    "early": 0,
+    "late": 6,
+    "total": 20,
+    "calls": 89,
+    "rules": {
+      "R4": 14,
+      "R2": 6
+    }
+  }
+]

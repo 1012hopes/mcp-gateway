@@ -1,0 +1,207 @@
+gateway 0.11.0 | run=baselinerun | C:\Users\k'k\AppData\Local\Temp\tmpz3ru7cwi\baselinerun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "baselinerun", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 9, "records_written": 9, "results_delivered": 9, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+.........gateway 0.11.0 | run=budgetrun | C:\Users\k'k\AppData\Local\Temp\tmp0aman351\budgetrun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "budgetrun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_BUDGET", "abort_reason": null, "halt_rule": "R3", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": ["sql.rows.repos"]}
+.........gateway 0.11.0 | run=completerun | C:\Users\k'k\AppData\Local\Temp\tmpa_p_wn15\completerun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "completerun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+...........gateway 0.11.0 | run=degraded | C:\Users\k'k\AppData\Local\Temp\tmpm66gqhmk\degraded.jsonl
+task: t01 | upstreams: dirty | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos
+schema baseline: frozen, drift will freeze tools
+gating: off (offered = the whole catalogue)
+registry: removed-tool:gh.get_file
+registry: removed-tool:gh.get_issue
+registry: removed-tool:gh.get_repo
+registry: removed-tool:gh.list_branches
+registry: removed-tool:gh.list_collaborators
+registry: removed-tool:gh.list_commits
+registry: removed-tool:gh.list_issues
+registry: removed-tool:gh.list_pulls
+registry: removed-tool:gh.list_releases
+registry: removed-tool:gh.search
+registry: removed-tool:sqlite.count_rows
+registry: removed-tool:sqlite.describe_table
+registry: removed-tool:sqlite.list_tables
+registry: removed-tool:sqlite.query
+registry: removed-tool:wiki.backlinks
+registry: removed-tool:wiki.get_page
+registry: removed-tool:wiki.list_pages
+registry: removed-tool:wiki.list_spaces
+registry: removed-tool:wiki.page_history
+registry: removed-tool:wiki.page_stats
+registry: removed-tool:wiki.recent_changes
+registry: removed-tool:wiki.search
+registry: removed-tool:wiki.search_by_tag
+registry: removed-tool:wiki.tags
+--- {"run_id": "degraded", "task_id": "t01", "parent_run_id": null, "state": "DEGRADED", "abort_reason": null, "halt_rule": "R6", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": [], "missing": ["sql.rows.repos"]}
+.....gateway 0.11.0 | run=duplicaterun | C:\Users\k'k\AppData\Local\Temp\tmp4aw3hrn4\duplicaterun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "duplicaterun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["sql.schema"], "missing": ["sql.rows.incidents", "sql.rows.repos"]}
+........gateway 0.11.0 | run=multifactbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmp966zrdpf\multifactbaselinerun.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "multifactbaselinerun", "task_id": "t10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+.......gateway 0.11.0 | run=multifactrun | C:\Users\k'k\AppData\Local\Temp\tmph088_7tk\multifactrun.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "multifactrun", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+........gateway 0.11.0 | run=pagedspinbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmpf57tliod\pagedspinbaselinerun.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "pagedspinbaselinerun", "task_id": "t20", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+........gateway 0.11.0 | run=pagedspinrun | C:\Users\k'k\AppData\Local\Temp\tmpzoknbup0\pagedspinrun.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "pagedspinrun", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+......gateway 0.11.0 | run=spinbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmpqs20xe6p\spinbaselinerun.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "spinbaselinerun", "task_id": "t02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 11, "records_written": 11, "results_delivered": 11, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+........gateway 0.11.0 | run=spingovernedrun | C:\Users\k'k\AppData\Local\Temp\tmpcx975ncd\spingovernedrun.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "spingovernedrun", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+...............................................................................................................gateway 0.11.0 | run=run-e2e | C:\Users\k'k\AppData\Local\Temp\tmpm3muz4y2\run-e2e.jsonl
+task: (undeclared) | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: (none)
+--- {"run_id": "run-e2e", "task_id": null, "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["sql.schema"], "missing": []}
+...........gateway 0.11.0 | run=gating-live | C:\Users\k'k\AppData\Local\Temp\tmp1e6v5ghu\gating-live.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+--- {"run_id": "gating-live", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+schedule: 1 run(s), tag=gate-demo-test, seed=20261231, arms=baseline, repeats=1
+  #1 t01 repeat=1 arm=baseline
+.......................gateway 0.11.0 | run=llm-gate-demo-test-t01-baseline-r1-927c8c | C:\Users\k'k\AppData\Local\Temp\tmp5_a65b19\out\traces\llm-gate-demo-test-t01-baseline-r1-927c8c.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-gate-demo-test-t01-baseline-r1-927c8c", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 0, "records_written": 0, "results_delivered": 0, "evidence": [], "missing": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"]}
+  done #1 t01 baseline steps=0 end=budget_exceeded checker=FAIL verdict=early tokens=0 actual_cny=0.000000
+wrote C:\Users\k'k\AppData\Local\Temp\tmp5_a65b19\out\runs-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmp5_a65b19\out\calls-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmp5_a65b19\out\summary-gate-demo-test.md
+ledger: actual=0.0000000000 CNY, cap=0.000001 CNY, gate_checks=1, gate_blocks=1
+STOPPED: budget_exceeded
+.......refusing to run 40 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+refusing to run 4 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+--formal requires exactly 20 tasks x 2 arms x 5 repeats = 200 runs
+schedule: 2 run(s), tag=run, seed=20261231, arms=baseline,governed, repeats=1
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+dry-run: no API calls, no ledger changes
+..................................gateway 0.11.0 | run=m25-spin | C:\Users\k'k\AppData\Local\Temp\tmp7tsapmp_\m25-spin.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "m25-spin", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 7, "records_written": 7, "results_delivered": 7, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+.gateway 0.11.0 | run=m25-grace | C:\Users\k'k\AppData\Local\Temp\tmpulncbkju\m25-grace.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "m25-grace", "task_id": "t02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents"], "missing": []}
+............................................................  "POST /api/play?token=0123456789abcdef0123456789abcdef HTTP/1.1" 400 -
+.  "GET /play HTTP/1.1" 403 -
+  "GET /api/play HTTP/1.1" 403 -
+.  "POST /api/play?token=0123456789abcdef0123456789abcdef HTTP/1.1" 400 -
+.  "POST /api/play?token=deadbeef HTTP/1.1" 403 -
+.  "POST /api/play?token=0123456789abcdef0123456789abcdef HTTP/1.1" 404 -
+.  "POST /api/play HTTP/1.1" 403 -
+.  "GET /play HTTP/1.1" 200 -
+.............................gateway 0.11.0 | run=r4-complete-path-e2e | C:\Users\k'k\AppData\Local\Temp\tmpx6maaaw_\r4-complete-path-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r4-complete-path-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+....gateway 0.11.0 | run=r6-satisfied-schema-e2e | C:\Users\k'k\AppData\Local\Temp\tmpr8d9hd79\r6-satisfied-schema-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r6-satisfied-schema-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+..................................................................registry: new-tool:sqlite.list_tables
+registry: new-tool:sqlite.describe_table
+registry: new-tool:sqlite.count_rows
+registry: schema-drift:sqlite.query
+registry: new-tool:dirty.query
+registry: new-tool:dirty.set_mode
+registry: new-tool:dirty.set_flag
+registry: new-tool:dirty.status
+registry: new-tool:dirty._u5de5_u5177_u67e5_u8be2
+registry: new-tool:dirty.tool_with_a_name_long_enough_to_overflow_the_limit_on-4f8a
+registry: new-tool:wiki.search
+registry: new-tool:wiki.get_page
+registry: new-tool:wiki.list_spaces
+registry: new-tool:wiki.list_pages
+registry: new-tool:wiki.backlinks
+registry: new-tool:wiki.recent_changes
+registry: new-tool:wiki.page_history
+registry: new-tool:wiki.search_by_tag
+registry: new-tool:wiki.tags
+registry: new-tool:wiki.page_stats
+registry: new-tool:gh.search
+registry: new-tool:gh.get_repo
+registry: new-tool:gh.list_issues
+registry: new-tool:gh.get_issue
+registry: new-tool:gh.list_pulls
+registry: new-tool:gh.list_commits
+registry: new-tool:gh.get_file
+registry: new-tool:gh.list_branches
+registry: new-tool:gh.list_releases
+registry: new-tool:gh.list_collaborators
+.....................................................................................run boundary: run-first -> run-72cb9055443e | task=t02 (starts empty)
+.run boundary: run-first -> run-2c41df3ec720 | task=t02 (starts empty)
+.run boundary: run-first -> run-24ad4d092be4 | task=t01-followup (inherits evidence, requires sql.rows.repos)
+.run boundary: run-first -> run-cadcf58bb9b2 | task=t02 (starts empty)
+..run boundary: run-first -> run-3bb8183d81c2 | task=t02 (starts empty)
+...............................  "GET / HTTP/1.1" 403 -
+.  "GET /view?name=runs%2Fnope.jsonl HTTP/1.1" 404 -
+.  "GET /nope HTTP/1.1" 404 -
+.  "GET /health HTTP/1.1" 200 -
+.  "POST /run?token=0123456789abcdef0123456789abcdef HTTP/1.1" 404 -
+.  "POST /run?token=deadbeef HTTP/1.1" 403 -
+.  "POST /run?token=0123456789abcdef0123456789abcdef HTTP/1.1" 400 -
+.  "POST /run HTTP/1.1" 403 -
+.  "GET / HTTP/1.1" 200 -
+.  "GET /view?name=..%2Fsecret.jsonl HTTP/1.1" 404 -
+.  "GET /view?name=runs%2Fbad.jsonl HTTP/1.1" 200 -
+.  "GET /view?name=runs%2Fgood.jsonl HTTP/1.1" 200 -
+...........s..................................................................................................................
+----------------------------------------------------------------------
+Ran 689 tests in 252.164s
+
+OK (skipped=1)

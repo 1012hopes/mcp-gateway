@@ -195,6 +195,13 @@ class Gateway:
         # not from a constant: a trace claiming rules-v0(none) while two rules
         # were running is worse than no stamp at all.
         self.session.rules_version = self.controller.version
+        # Tools declared capable of producing at least one evidence type. R2's
+        # exploration fingerprint records the first attempt at each of these.
+        self._evidence_producers = frozenset(
+            producer
+            for ev_type in self.evidence_model.types
+            for producer in self.evidence_model.producers(ev_type)
+        )
         #: What a new run requires when the declaration does not restate it. The
         #: *launch-time* set, not the previous run's: a requirement is a property
         #: of the task the process was started for, and carrying the last run's
@@ -350,6 +357,29 @@ class Gateway:
         return types.ListToolsResult(
             tools=[entry.to_mcp() for entry in registry.offered if entry.exposed_name in keep]
         )
+
+    def _exploration_state(
+        self, tool: str, available: Sequence[str]
+    ) -> Dict[str, Any]:
+        """The exploration half of R2's fingerprint.
+
+        Two events count as exploration rather than stagnation: the offered
+        window changed, or an evidence-producing tool is being tried for the
+        first time in this run. Both are represented as data in the fingerprint,
+        so changing either changes the state hash and resets the no-progress
+        count.
+        """
+        tried = {
+            signature.tool
+            for signature in self.session.history
+            if signature.tool in self._evidence_producers
+        }
+        if tool in self._evidence_producers:
+            tried.add(tool)
+        return {
+            "offered": sorted(set(available)),
+            "tried_producers": sorted(tried),
+        }
 
     def stop_context(
         self,
@@ -551,7 +581,8 @@ class Gateway:
         #: provisional *after* state once the result exists, and only absorbed by
         #: the session once the record has landed -- the session must never claim
         #: knowledge the trace cannot prove (see ``commit_result``).
-        state_hash = session.state_hash()
+        exploration = self._exploration_state(chosen, offered)
+        state_hash = session.state_hash(exploration=exploration)
         committed: Optional[str] = None
 
         # -- steps 2-3: pre-stage guards ----------------------------------
@@ -616,7 +647,9 @@ class Gateway:
             # a provisional hash that the trace then contradicts would make the
             # plateau unreadable exactly where it matters.
             committed = digest_result(payload)
-            state_hash = session.state_hash(committed, evidence=pending_evidence)
+            state_hash = session.state_hash(
+                committed, evidence=pending_evidence, exploration=exploration
+            )
             post = self.controller.evaluate(
                 POST,
                 self.stop_context(
@@ -674,7 +707,7 @@ class Gateway:
             # A blocked call never reaches here -- it taught the run nothing and
             # R1's replay hands back an earlier result whose digest is already
             # absorbed.
-            session.commit_result(committed)
+            session.commit_result(committed, exploration=exploration)
         # The window's own short-term memory, updated with the same rule as
         # ``session.history``: only calls that were recorded are context. A call
         # that fail-closed before the write must not shape the next window, or

@@ -119,13 +119,17 @@ class ExtractionTests(unittest.TestCase):
         )
 
     def test_the_two_row_facts_are_distinguished_by_the_question(self):
-        rows = {"rows": [{"name": "x", "stars": 1}], "row_count": 1}
+        repos = {"rows": [{"name": "x", "stars": 1}], "row_count": 1}
+        incidents = {
+            "rows": [{"id": 1, "repo": "x", "severity": "sev3"}],
+            "row_count": 1,
+        }
         self.assertEqual(
-            self.extract(rows, tool="sqlite.query", args={"sql": "select name, stars from repos"}),
+            self.extract(repos, tool="sqlite.query", args={"sql": "select name, stars from repos"}),
             {"sql.rows.repos": "sqlite.query"},
         )
         self.assertEqual(
-            self.extract(rows, tool="sqlite.query", args={"sql": "select * from incidents"}),
+            self.extract(incidents, tool="sqlite.query", args={"sql": "select * from incidents"}),
             {"sql.rows.incidents": "sqlite.query"},
         )
 

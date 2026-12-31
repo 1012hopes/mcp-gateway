@@ -168,7 +168,7 @@ class NoProgressTests(unittest.TestCase):
         self.assertIsNone(self.rule.check(ctx(state_hash="h", state_trail=())))
 
     def test_an_unchanged_state_halts(self):
-        verdict = self.rule.check(ctx(state_hash="hA", state_trail=("hA",)))
+        verdict = self.rule.check(ctx(state_hash="hA", state_trail=("hA", "hA", "hA")))
 
         self.assertIsNotNone(verdict)
         self.assertEqual(verdict.state, "HALTED_NO_PROGRESS")
@@ -338,7 +338,7 @@ class ControllerOrderTests(unittest.TestCase):
         controller = StopController((BudgetExhausted(), NoProgress(), DuplicateCall()))
         snapshot = ctx(
             state_hash="hA",
-            state_trail=("hA",),
+            state_trail=("hA", "hA", "hA"),
             calls_used=3,
             budget=Budget(max_calls=3, max_wall_ms=0),
         )

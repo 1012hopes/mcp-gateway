@@ -23,13 +23,22 @@ question in the state measures activity; excluding it measures knowledge. The
 observed consequence is in ``docs/progress.md`` (D8): under the draft formula the
 adversarial task ends on budget or on ``max_turns``, never on R2.
 
-Why ``window=2``
+Why ``window=4``
 ----------------
 One no-news call is normal: metadata first, content second, or a probe that
-returns an empty set the agent then routes around. Two in a row, with the second
-answer byte-identical to the first, means rephrasing is the whole strategy. The
-parameter is per-instance so the experiment can calibrate it, and the README
-records what the calibration was measured on instead of asserting "2 is right".
+returns an empty set the agent then routes around. Two in a row is also still a
+plausible exploration phase -- an agent may try two remote tools with identical
+empty answers before reaching the local database. Four consecutive identical
+states, with the offered tool window unchanged and no first attempt at a new
+evidence-producing tool in between, is the point where rephrasing is the whole
+strategy. The parameter is per-instance so the experiment can calibrate it, and
+the README records what the calibration was measured on instead of asserting a
+universal number.
+
+The fingerprint itself now includes exploration state (offered window and the
+set of evidence-producing tools attempted so far). A new window or a first try
+of another evidence producer changes the fingerprint, so it resets the
+no-progress count before the wider window can fire.
 
 The honest limit
 ----------------
@@ -55,7 +64,7 @@ class NoProgress:
     priority = 40
     stage = POST
 
-    def __init__(self, window: int = 2) -> None:
+    def __init__(self, window: int = 4) -> None:
         if window < 2:
             # window=1 would halt on the first call that merely repeats an answer
             # the run already had, before the agent could use it to route around
@@ -79,8 +88,9 @@ class NoProgress:
             decision="halt_no_progress",
             state="HALTED_NO_PROGRESS",
             reason=(
-                f"{self.window} consecutive calls left the run's information state "
-                f"unchanged (state {ctx.state_hash[:12]}); the last result repeated "
-                f"what the run already had, so rephrasing is not progress"
+                f"{self.window} consecutive calls left the run's information and "
+                f"exploration state unchanged (state {ctx.state_hash[:12]}); the "
+                f"last result repeated what the run already had, so rephrasing "
+                f"is not progress"
             ),
         )

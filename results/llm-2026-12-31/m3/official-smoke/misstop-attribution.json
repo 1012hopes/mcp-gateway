@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "total_early": 0,
+    "by_arm": {
+      "governed": {}
+    },
+    "by_arm_den": {
+      "governed": 5
+    },
+    "by_halt_rule": {
+      "governed": {}
+    }
+  },
+  "rows": [],
+  "overrides": {}
+}

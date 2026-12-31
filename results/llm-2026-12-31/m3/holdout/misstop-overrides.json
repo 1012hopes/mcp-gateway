@@ -1,0 +1,42 @@
+{
+  "llm-holdout-h05-governed-r1-6cc54d": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-baseline-r1-783082": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-governed-r2-084a3b": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-baseline-r2-93047e": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-baseline-r3-78d6d2": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-governed-r3-72cce8": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-governed-r4-d0e8dc": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-baseline-r4-3e0b0d": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-governed-r5-bba508": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  },
+  "llm-holdout-h05-baseline-r5-f423e8": {
+    "category": "模型问题",
+    "note": "自然停（无规则停机），模型未按任务把 search_files 的 path 限定在 docs/，而是对 fixture 根目录递归搜索 '**/*.md'，交付 7 个 Markdown 绝对路径（包含期望的 5 个 docs 路径，但多出根目录 CHANGELOG.md 与 README.md）；checker 按预注册期望只接受 docs 下 5 个路径，故不通过。两臂各 5/5 次均为同一调用形态，非 R1–R6 停机、非证据模型提前收束、非 checker 缺陷；按规则不改任务/checker。"
+  }
+}

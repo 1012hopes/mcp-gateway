@@ -1,0 +1,15 @@
+llm-official-smoke-s01-governed-r1-813267.jsonl exit=0 [PASS] results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s01-governed-r1-813267.jsonl
+  OK: 2 条记录，链完整
+  note: 链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。
+llm-official-smoke-s02-governed-r1-bdeb42.jsonl exit=0 [PASS] results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s02-governed-r1-bdeb42.jsonl
+  OK: 2 条记录，链完整
+  note: 链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。
+llm-official-smoke-s03-governed-r1-1836cf.jsonl exit=0 [PASS] results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s03-governed-r1-1836cf.jsonl
+  OK: 1 条记录，链完整
+  note: 链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。
+llm-official-smoke-s04-governed-r1-f74106.jsonl exit=0 [PASS] results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s04-governed-r1-f74106.jsonl
+  OK: 1 条记录，链完整
+  note: 链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。
+llm-official-smoke-s05-governed-r1-98539a.jsonl exit=0 [PASS] results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s05-governed-r1-98539a.jsonl
+  OK: 3 条记录，链完整
+  note: 链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。

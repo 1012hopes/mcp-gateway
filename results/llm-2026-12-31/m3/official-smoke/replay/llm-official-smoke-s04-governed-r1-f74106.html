@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3 official smoke - llm-official-smoke-s04-governed-r1-f74106</title>
+<style>
+:root{
+  --bg:#e9edf5;
+  --bg-top:#f8f9fc;
+  --bg-bottom:#e4e9f3;
+  --panel:rgba(255,255,255,.74);
+  --panel-solid:#fffefb;
+  --ink:#16181d;
+  --muted:#646b7a;
+  --line:rgba(22,24,29,.11);
+  --line-strong:rgba(22,24,29,.20);
+
+  --accent:#0b6b5b;
+  --accent-2:#12897a;
+  --accent-soft:rgba(11,107,91,.10);
+  --bad:#b3261e;
+  --bad-soft:rgba(179,38,30,.09);
+  --warn:#8a5a00;
+  --warn-soft:rgba(138,90,0,.10);
+  --rule:#3d4e8a;
+  --rule-soft:rgba(61,78,138,.10);
+
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+  --shadow-md:0 12px 32px -18px rgba(16,24,40,.35), 0 2px 6px -2px rgba(16,24,40,.10);
+  --shadow-lg:0 24px 60px -28px rgba(16,24,40,.40);
+  --ring:0 0 0 1px rgba(255,255,255,.60) inset;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;color:var(--ink);
+  font:15px/1.55 -apple-system,"Segoe UI","Noto Sans SC",system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 520px at 8% -12%, rgba(11,107,91,.13), transparent 62%),
+    radial-gradient(900px 500px at 96% -6%, rgba(61,78,138,.16), transparent 58%),
+    radial-gradient(700px 420px at 50% 110%, rgba(18,137,122,.08), transparent 60%),
+    linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+code,pre,.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.glass{
+  background:var(--panel);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid rgba(255,255,255,.62);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm),var(--shadow-md),var(--ring);
+}
+.solid{
+  background:var(--panel-solid);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+hr.rule{border:0;border-top:1px solid var(--line);margin:1rem 0}
+
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rise{animation:rise .36s cubic-bezier(.2,.7,.3,1) both}
+.rise-2{animation:rise .36s cubic-bezier(.2,.7,.3,1) .06s both}
+.rise-3{animation:rise .36s cubic-bezier(.2,.7,.3,1) .12s both}
+.fade{animation:fade .4s ease both}
+.bar-grow{transform-origin:left center;animation:grow .55s cubic-bezier(.2,.7,.3,1) both}
+@media (prefers-reduced-motion: reduce){
+  .rise,.rise-2,.rise-3,.fade,.bar-grow{animation:none !important}
+  *{transition:none !important}
+}
+
+body{padding:0 0 3rem}
+header.page{padding:1.4rem 1.6rem 1rem;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);box-shadow:var(--shadow-sm)}
+header.page h1{margin:0 0 .3rem;font-size:1.18rem;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:13px}
+.verdict{display:inline-block;margin-top:.6rem;padding:.15rem .6rem;border-radius:999px;
+  font-size:12.5px;font-weight:600;border:1px solid}
+.verdict.pass{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.verdict.fail{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.legend{margin-top:.7rem;font-size:12.5px;color:var(--muted);display:flex;gap:1rem;flex-wrap:wrap}
+.legend b{font-weight:600;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:0;align-items:start}
+nav.steps{position:sticky;top:0;max-height:100vh;overflow:auto;padding:.8rem;border-right:1px solid var(--line);
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+nav.steps h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:.2rem .4rem .6rem}
+.step{display:block;width:100%;text-align:left;margin:0 0 .28rem;padding:.42rem .55rem;border-radius:7px;
+  border:1px solid transparent;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.step:hover{background:var(--panel);border-color:var(--line)}
+.step.current{background:var(--panel);border-color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.step .row1{display:flex;gap:.4rem;align-items:baseline}
+.step .seq{color:var(--muted);font-size:11.5px;min-width:1.7em}
+.step .tool{font-family:inherit;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step .row2{font-size:11.5px;color:var(--muted);padding-left:2.1em;display:flex;gap:.35rem;flex-wrap:wrap}
+.step.status-bad{background:var(--bad-soft);border-color:var(--bad)}
+.step.status-after .tool{color:var(--muted);text-decoration:line-through}
+.step.is-r4{box-shadow:inset 3px 0 0 var(--accent)}
+section.cards{padding:1rem 1.2rem;min-width:0}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.62);border-radius:var(--radius);
+  padding:1rem 1.1rem;margin:0 0 1rem;box-shadow:var(--shadow-sm),var(--shadow-md);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.card h2{margin:0;font-size:1rem}
+.card h3{margin:.9rem 0 .35rem;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card-head{display:flex;justify-content:space-between;gap:.8rem;align-items:center;flex-wrap:wrap;
+  padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.card.status-bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset,var(--shadow-md)}
+.card.status-after{opacity:.72}
+.card.is-r4{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,var(--shadow-md)}
+.badges{display:flex;gap:.35rem;flex-wrap:wrap}
+.badge{font-size:11.5px;padding:.1rem .45rem;border-radius:999px;border:1px solid;white-space:nowrap}
+.badge-accent{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.badge-rule{color:var(--rule);border-color:var(--rule);background:var(--rule-soft)}
+.badge-warn{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.badge-bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.badge-muted{color:var(--muted);border-color:var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media (max-width:900px){main{grid-template-columns:1fr}nav.steps{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.cols{grid-template-columns:1fr}}
+ul.diff{margin:.2rem 0 .6rem;padding-left:1.1rem}
+ul.diff li{margin:.15rem 0}
+ul.offered{list-style:none;margin:.2rem 0;padding:0;max-height:15rem;overflow:auto;
+  border:1px solid var(--line);border-radius:8px}
+ul.offered li{padding:.2rem .5rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:.5rem}
+ul.offered li:last-child{border-bottom:0}
+ul.offered li.picked{background:var(--accent-soft);font-weight:600}
+ul.offered li.empty{color:var(--muted)}
+.tick{color:var(--accent);font-size:11.5px}
+dl.kv{display:grid;grid-template-columns:5.6rem 1fr;gap:.15rem .6rem;margin:.2rem 0;font-size:12.5px}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;overflow-wrap:anywhere}
+dl.kv.wide{grid-template-columns:6.8rem 1fr}
+p{margin:.3rem 0}
+.alert{color:var(--bad);background:var(--bad-soft);border:1px solid var(--bad);
+  border-radius:8px;padding:.5rem .6rem;font-size:13px}
+pre.raw{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem;overflow:auto}
+.muted{color:var(--muted)}
+.band{position:sticky;bottom:0;background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(16,24,40,.45);
+  padding:.7rem 1.2rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-size:12.5px}
+.band h2{margin:0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.band ul{list-style:none;display:flex;gap:.35rem;flex-wrap:wrap;margin:0;padding:0}
+.band li{padding:.08rem .45rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.band li.lit{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.band .count{color:var(--muted);margin-left:auto}
+footer.page{padding:1rem 1.6rem;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+body.js-on .card{display:none}
+body.js-on .card.active{display:block}
+a.back{display:inline-block;font-size:12.5px;color:var(--accent);text-decoration:none;margin-bottom:.5rem}
+a.back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>M3 official smoke - llm-official-smoke-s04-governed-r1-f74106</h1>
+  <div class="sub">来源 <code>llm-official-smoke-s04-governed-r1-f74106.jsonl</code> · 1 步 · HALTED_COMPLETE 1</div>
+  <div class="verdict pass">链完整 · 1 条记录</div>
+  <dl class="kv" style="margin-top:.8rem"><dt>run_id</dt><dd>llm-official-smoke-s04-governed-r1-f74106</dd><dt>task_id</dt><dd>s04</dd><dt>session_id</dt><dd>sess-81e30fb5</dd><dt>parent_run_id</dt><dd>（无）</dd><dt>gateway_version</dt><dd>0.11.0</dd><dt>rules_version</dt><dd>rules-v0(R1,R4,R6,R2,R3)</dd><dt>model_id</dt><dd>deepseek-v4-pro</dd><dt>终态</dt><dd>HALTED_COMPLETE</dd></dl>
+  <div class="legend">
+    <span><b>点左边的步</b>看这一轮的 offered / chosen 差集</span>
+    <span><b>R4 在 seq=1 收束（证据齐了）</b></span>
+    <span>红色 = 从这一条起链断了；灰色删除线 = 断链之后（无法验证，不是“没问题”）</span>
+  </div>
+  <ul class="notes"><li>链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。</li></ul>
+</header>
+<main>
+  <nav class="steps">
+    <h2>步</h2>
+    <button class="step status-ok is-r4" data-goto="1" type="button"><span class="row1"><span class="seq">1</span><span class="tool">fs.read_multiple_files</span></span><span class="row2"><span>halt_evidence_complete</span><span>R4</span></span></button>
+  </nav>
+  <section class="cards">
+    
+    <article class="card status-ok is-r4" id="card-1" data-seq="1"
+             data-line="1"
+             data-chosen="fs.read_multiple_files" data-rule="R4"
+             data-status="ok">
+      <header class="card-head">
+        <h2>seq 1 · fs.read_multiple_files</h2>
+        <div class="badges"><span class="badge badge-accent">R4 证据完备 → 收束</span></div>
+      </header>
+      
+        <div class="cols">
+          <div>
+            <h3>offered / chosen 差集</h3>
+            <ul class="diff"><li>展示了 10 个工具，调用的是其中之一：fs.read_multiple_files</li><li>展示了但没选：9 个</li></ul>
+            <ul class="offered"><li><code>fs.read_file</code></li><li><code>fs.read_text_file</code></li><li><code>fs.read_media_file</code></li><li class="picked"><code>fs.read_multiple_files</code><span class="tick">← chosen</span></li><li><code>fs.list_directory</code></li><li><code>fs.list_directory_with_sizes</code></li><li><code>fs.directory_tree</code></li><li><code>fs.search_files</code></li><li><code>fs.get_file_info</code></li><li><code>fs.list_allowed_directories</code></li></ul>
+          </div>
+          <div>
+            <h3>这一条记录</h3>
+            <dl class="kv wide"><dt>decision</dt><dd><code>halt_evidence_complete</code></dd><dt>state</dt><dd><code>HALTED_COMPLETE</code></dd><dt>turn</dt><dd><code>1</code></dd><dt>latency_ms</dt><dd><code>171</code></dd><dt>args_hash</dt><dd><code>bb8348332d690e53…d54c</code></dd><dt>result_digest</dt><dd><code>17427fc78b935b37…e935</code></dd><dt>prev_hash</dt><dd><code>f34473e6a9b7b13a…1ced</code></dd><dt>hash</dt><dd><code>c80ec9f64218f3ec…ddf0</code></dd></dl>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>证据</h3>
+            <p>本条新增：<code>fs.notes_bundle</code></p>
+            <p>到此累计（1 项）：<code>fs.notes_bundle</code></p>
+          </div>
+          <div>
+            <h3>停止判定</h3>
+            <dl class="kv"><dt>rule</dt><dd>R4</dd><dt>hit</dt><dd>True</dd><dt>attempted</dt><dd>R1, R6, R4</dd><dt>evidence</dt><dd>fs.notes_bundle</dd><dt>missing</dt><dd>（无）</dd><dt>state_hash</dt><dd>56d7764790…dd5a</dd></dl>
+          </div>
+        </div>
+        
+    </article>
+    
+  </section>
+</main>
+<section class="band"><h2>证据进度</h2><ul><li class="lit">fs.notes_bundle</li></ul><span class="count">1/1 · 齐了（取自 seq 1 的 stop_check）</span></section>
+<footer class="page">
+  由 <code>python -m gateway.trace render</code> 生成。页面里的一切都是服务端渲染的，
+  JavaScript 只负责切换显示哪一张卡片——所以关掉脚本也不会少看到内容。
+  校验口径与 <code>python -m gateway.trace verify</code> 完全相同（同一个
+  <code>verify_lines</code>），这里不会出现“回放说没问题、verify 说断了”的情况。
+</footer>
+<script>
+(function(){
+  var body=document.body, cards=[].slice.call(document.querySelectorAll('.card')),
+      steps=[].slice.call(document.querySelectorAll('.step'));
+  if(!cards.length) return;
+  body.classList.add('js-on');
+  function show(seq, push){
+    seq=String(seq);
+    cards.forEach(function(c){c.classList.toggle('active', c.dataset.seq===seq);});
+    steps.forEach(function(s){s.classList.toggle('current', s.dataset.goto===seq);});
+    if(push && history.replaceState){history.replaceState(null,'','#step-'+seq);}
+  }
+  steps.forEach(function(s){s.addEventListener('click', function(){show(s.dataset.goto,true);});});
+  document.addEventListener('keydown', function(e){
+    var at=steps.findIndex(function(s){return s.classList.contains('current');});
+    if(e.key==='ArrowDown'||e.key==='j'){if(at+1<steps.length){show(steps[at+1].dataset.goto,true);e.preventDefault();}}
+    if(e.key==='ArrowUp'||e.key==='k'){if(at>0){show(steps[at-1].dataset.goto,true);e.preventDefault();}}
+  });
+  var m=/^#step-(\d+)$/.exec(location.hash);
+  show(m?m[1]:steps[0].dataset.goto, false);
+})();
+</script>
+</body>
+</html>

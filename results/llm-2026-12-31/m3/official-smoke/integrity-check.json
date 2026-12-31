@@ -1,0 +1,53 @@
+{
+  "suite": "smoke",
+  "runs": 5,
+  "planned": 5,
+  "unique_run_ids": 5,
+  "trace_files_present": 5,
+  "calls": 9,
+  "schedule_matches_runs": true,
+  "seed": 20261231,
+  "arms": {
+    "governed": 5
+  },
+  "tasks": 5,
+  "task_ids": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05"
+  ],
+  "repeat_counts": {
+    "1": 5
+  },
+  "end_kind_by_arm": {
+    "governed": {
+      "halted": 5
+    }
+  },
+  "failure_by_arm": {
+    "governed": {
+      "ok": 5
+    }
+  },
+  "halt_rule_by_arm": {
+    "governed": {
+      "R4": 5
+    }
+  },
+  "model_or_param_bad": [],
+  "model_mismatch": [],
+  "trace_chain_ok": true,
+  "halt_rule_trace_mismatches": [],
+  "trace_stop_check_hits": {
+    "R4": 5
+  },
+  "r6_attempts": 9,
+  "r6_attempts_missing_producers_offered": 9,
+  "r6_missing_producer_not_offered": [],
+  "r6_hits": [],
+  "r6_hits_or_degraded": [],
+  "false_r6_count": 0,
+  "parse_failures": []
+}

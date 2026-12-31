@@ -1,0 +1,102 @@
+{
+  "node_version": "v22.23.2",
+  "npm_package": "@modelcontextprotocol/server-filesystem@2.6.0",
+  "package_engines_node": ">=24",
+  "license_file_summary": "MIT -> Apache-2.0 transition; new contributions Apache-2.0, historical contributions MIT unless relicensed, docs CC-BY-4.0",
+  "gateway_configs": [
+    "config/gateway-m3-smoke.json",
+    "config/gateway-m3-holdout.json"
+  ],
+  "smoke": {
+    "root": "results/llm-2026-12-31/m3/fixtures/fs-smoke",
+    "protocol_version": "2025-11-25",
+    "server_info": {
+      "name": "secure-filesystem-server",
+      "title": null,
+      "version": "2.6.0",
+      "description": null,
+      "website_url": null,
+      "icons": null
+    },
+    "tools": [
+      "read_file",
+      "read_text_file",
+      "read_media_file",
+      "read_multiple_files",
+      "list_directory",
+      "list_directory_with_sizes",
+      "directory_tree",
+      "search_files",
+      "get_file_info",
+      "list_allowed_directories"
+    ],
+    "samples": {
+      "list_directory": {
+        "is_error": false,
+        "structured_content_keys": [
+          "content"
+        ],
+        "text_prefix": "[DIR] notes\n[FILE] README.md"
+      },
+      "directory_tree": {
+        "is_error": false,
+        "structured_content_keys": [
+          "content"
+        ],
+        "text_prefix": "[\n  {\n    \"name\": \"notes\",\n    \"type\": \"directory\",\n    \"children\": [\n      {\n        \"name\": \"alpha.txt\",\n        \"type\": \"file\"\n      },\n      {\n        \"name"
+      },
+      "get_file_info": {
+        "is_error": false,
+        "structured_content_keys": [
+          "content"
+        ],
+        "text_prefix": "size: 47\ncreated: Thu Dec 31 2026 15:29:02 GMT+0800 (中国标准时间)\nmodified: Thu Dec 31 2026 15:29:02 GMT+0800 (中国标准时间)\naccessed: Thu Dec 31 2026 15:41:47 GMT+0800 (中"
+      },
+      "read_text_file": {
+        "is_error": false,
+        "structured_content_keys": [
+          "content"
+        ],
+        "text_prefix": "# Project Atlas\r\n\r\nStatus: frozen\r\nEntries: 3\r\n"
+      }
+    }
+  },
+  "holdout": {
+    "root": "results/llm-2026-12-31/m3/fixtures/holdout",
+    "protocol_version": "2025-11-25",
+    "server_info": {
+      "name": "secure-filesystem-server",
+      "title": null,
+      "version": "2.6.0",
+      "description": null,
+      "website_url": null,
+      "icons": null
+    },
+    "tools": [
+      "read_file",
+      "read_text_file",
+      "read_media_file",
+      "read_multiple_files",
+      "list_directory",
+      "list_directory_with_sizes",
+      "directory_tree",
+      "search_files",
+      "get_file_info",
+      "list_allowed_directories"
+    ],
+    "samples": {
+      "search_files": {
+        "is_error": false,
+        "structured_content_keys": [
+          "content"
+        ],
+        "text_prefix": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md\nE:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\referenc"
+      },
+      "read_text_file": {
+        "is_error": true,
+        "structured_content_keys": null,
+        "text_prefix": "ENOENT: no such file or directory, lstat 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\notes\\missing-handbook.md'"
+      }
+    }
+  }
+}

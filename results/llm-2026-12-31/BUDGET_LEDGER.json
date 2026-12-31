@@ -1,23 +1,23 @@
 {
   "schema": "mcp-gateway-llm-budget-ledger-v2",
   "budget_cap_cny": 50.0,
-  "actual_spent_cny": 9.93536340000003,
-  "actual_responses": 1518,
-  "gate_checks": 1513,
+  "actual_spent_cny": 11.351151000000023,
+  "actual_responses": 1792,
+  "gate_checks": 1787,
   "gate_blocks": 0,
-  "last_request_estimate_cny": 0.061263,
+  "last_request_estimate_cny": 0.123687,
   "last_gate_check": {
-    "at": "2026-12-31T07:06:43+00:00",
-    "actual_spent_cny": 9.9271686,
-    "request_estimate_cny": 0.061263,
-    "projected_cny": 9.9884316,
+    "at": "2026-12-31T07:54:46+00:00",
+    "actual_spent_cny": 11.347521,
+    "request_estimate_cny": 0.123687,
+    "projected_cny": 11.471208,
     "cap_cny": 50.0,
     "allowed": true
   },
-  "prompt_tokens": 2744745,
-  "completion_tokens": 148484,
-  "prompt_cache_hit_tokens": 2158208,
-  "prompt_cache_miss_tokens": 586537,
+  "prompt_tokens": 3354713,
+  "completion_tokens": 171402,
+  "prompt_cache_hit_tokens": 2697600,
+  "prompt_cache_miss_tokens": 657113,
   "migration_history": [
     {
       "migrated_at": "2026-12-31T03:15:34+00:00",
@@ -51,5 +51,5 @@
     "v2 accounting: the pre-call gate checks actual_spent_cny + the current request's conservative estimate against budget_cap_cny. Estimates are never accumulated; only usage-based actual cost is added after a response. Requests failing without usage add 0.",
     "2026-12-31T03:15:34+00:00: migrated mcp-gateway-llm-budget-ledger-v1 -> mcp-gateway-llm-budget-ledger-v2: before conservative_spent_cny=0.776205, actual_spent_cny=0.0723846000, conservative_requests=7, actual_responses=5; after actual_spent_cny=0.0723846000 (usage actual only), old conservative pre-deductions 0.776205 voided (difference 0.7038204); token counters retained."
   ],
-  "updated_at": "2026-12-31T07:06:45+00:00"
+  "updated_at": "2026-12-31T07:54:47+00:00"
 }

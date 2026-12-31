@@ -1,0 +1,1412 @@
+schedule: 100 run(s), suite=holdout, tag=holdout, seed=20261231
+ledger before: actual=10.0182774000 CNY cap=50.000000 CNY gate_checks=1522 gate_blocks=0
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+gateway 0.11.0 | run=llm-holdout-h01-baseline-r1-d3ce01 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-baseline-r1-d3ce01.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-baseline-r1-d3ce01", "task_id": "h01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #1 h01 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6441 actual_cny=0.023383
+gateway 0.11.0 | run=llm-holdout-h01-governed-r1-490ea6 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-governed-r1-490ea6.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-governed-r1-490ea6", "task_id": "h01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #2 h01 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4444 actual_cny=0.006539
+gateway 0.11.0 | run=llm-holdout-h01-baseline-r2-f81e81 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-baseline-r2-f81e81.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-baseline-r2-f81e81", "task_id": "h01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #3 h01 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6474 actual_cny=0.014251
+gateway 0.11.0 | run=llm-holdout-h01-governed-r2-262dc1 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-governed-r2-262dc1.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-governed-r2-262dc1", "task_id": "h01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #4 h01 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4470 actual_cny=0.007007
+gateway 0.11.0 | run=llm-holdout-h01-governed-r3-a3a680 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-governed-r3-a3a680.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-governed-r3-a3a680", "task_id": "h01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #5 h01 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4468 actual_cny=0.006971
+gateway 0.11.0 | run=llm-holdout-h01-baseline-r3-9b8a6e | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-baseline-r3-9b8a6e.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-baseline-r3-9b8a6e", "task_id": "h01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #6 h01 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6447 actual_cny=0.011223
+gateway 0.11.0 | run=llm-holdout-h01-baseline-r4-e83565 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-baseline-r4-e83565.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-baseline-r4-e83565", "task_id": "h01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #7 h01 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6480 actual_cny=0.012114
+gateway 0.11.0 | run=llm-holdout-h01-governed-r4-cde943 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-governed-r4-cde943.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-governed-r4-cde943", "task_id": "h01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #8 h01 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4470 actual_cny=0.007007
+gateway 0.11.0 | run=llm-holdout-h01-baseline-r5-93173d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-baseline-r5-93173d.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-baseline-r5-93173d", "task_id": "h01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #9 h01 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6433 actual_cny=0.010881
+gateway 0.11.0 | run=llm-holdout-h01-governed-r5-5012d3 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h01-governed-r5-5012d3.jsonl
+task: h01 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name (files and directories) you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h01-governed-r5-5012d3", "task_id": "h01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #10 h01 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4480 actual_cny=0.007187
+gateway 0.11.0 | run=llm-holdout-h02-governed-r1-87aa5c | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-governed-r1-87aa5c.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-governed-r1-87aa5c", "task_id": "h02", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.readme_content"], "missing": []}
+  done #11 h02 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2744 actual_cny=0.003666
+gateway 0.11.0 | run=llm-holdout-h02-baseline-r1-2a4f03 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-baseline-r1-2a4f03.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-baseline-r1-2a4f03", "task_id": "h02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.readme_content"], "missing": []}
+  done #12 h02 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4295 actual_cny=0.011285
+gateway 0.11.0 | run=llm-holdout-h02-baseline-r2-51d260 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-baseline-r2-51d260.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-baseline-r2-51d260", "task_id": "h02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #13 h02 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=8088 actual_cny=0.022510
+gateway 0.11.0 | run=llm-holdout-h02-governed-r2-0869c5 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-governed-r2-0869c5.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-governed-r2-0869c5", "task_id": "h02", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #14 h02 arm=governed steps=3 end=halted checker=ok verdict=late tokens=6179 actual_cny=0.010555
+gateway 0.11.0 | run=llm-holdout-h02-governed-r3-79cf0c | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-governed-r3-79cf0c.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-governed-r3-79cf0c", "task_id": "h02", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #15 h02 arm=governed steps=3 end=halted checker=ok verdict=late tokens=6179 actual_cny=0.010555
+gateway 0.11.0 | run=llm-holdout-h02-baseline-r3-87164d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-baseline-r3-87164d.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-baseline-r3-87164d", "task_id": "h02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #16 h02 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=8089 actual_cny=0.012514
+gateway 0.11.0 | run=llm-holdout-h02-governed-r4-6d164b | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-governed-r4-6d164b.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-governed-r4-6d164b", "task_id": "h02", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #17 h02 arm=governed steps=3 end=halted checker=ok verdict=late tokens=6179 actual_cny=0.010555
+gateway 0.11.0 | run=llm-holdout-h02-baseline-r4-8558d4 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-baseline-r4-8558d4.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-baseline-r4-8558d4", "task_id": "h02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #18 h02 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=8094 actual_cny=0.012649
+gateway 0.11.0 | run=llm-holdout-h02-governed-r5-585c58 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-governed-r5-585c58.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-governed-r5-585c58", "task_id": "h02", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #19 h02 arm=governed steps=3 end=halted checker=ok verdict=late tokens=6179 actual_cny=0.010555
+gateway 0.11.0 | run=llm-holdout-h02-baseline-r5-95a683 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h02-baseline-r5-95a683.jsonl
+task: h02 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report the release status and owner stated in it.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h02-baseline-r5-95a683", "task_id": "h02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_content"], "missing": []}
+  done #20 h02 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=8096 actual_cny=0.012703
+gateway 0.11.0 | run=llm-holdout-h03-governed-r1-7b983d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-governed-r1-7b983d.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-governed-r1-7b983d", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #21 h03 arm=governed steps=4 end=natural_stop checker=ok verdict=late tokens=11941 actual_cny=0.042272
+gateway 0.11.0 | run=llm-holdout-h03-baseline-r1-66f16c | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-baseline-r1-66f16c.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-baseline-r1-66f16c", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #22 h03 arm=baseline steps=4 end=natural_stop checker=ok verdict=late tokens=11926 actual_cny=0.019595
+gateway 0.11.0 | run=llm-holdout-h03-baseline-r2-55a5fe | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-baseline-r2-55a5fe.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-baseline-r2-55a5fe", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #23 h03 arm=baseline steps=4 end=natural_stop checker=ok verdict=late tokens=11935 actual_cny=0.035500
+gateway 0.11.0 | run=llm-holdout-h03-governed-r2-2310db | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-governed-r2-2310db.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-governed-r2-2310db", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #24 h03 arm=governed steps=4 end=natural_stop checker=ok verdict=late tokens=11942 actual_cny=0.020099
+gateway 0.11.0 | run=llm-holdout-h03-baseline-r3-5431da | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-baseline-r3-5431da.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-baseline-r3-5431da", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #25 h03 arm=baseline steps=4 end=natural_stop checker=ok verdict=late tokens=11941 actual_cny=0.020072
+gateway 0.11.0 | run=llm-holdout-h03-governed-r3-d46ca1 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-governed-r3-d46ca1.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-governed-r3-d46ca1", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #26 h03 arm=governed steps=4 end=natural_stop checker=ok verdict=late tokens=11916 actual_cny=0.019325
+gateway 0.11.0 | run=llm-holdout-h03-governed-r4-f80b6c | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-governed-r4-f80b6c.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-governed-r4-f80b6c", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #27 h03 arm=governed steps=4 end=natural_stop checker=ok verdict=late tokens=11921 actual_cny=0.019532
+gateway 0.11.0 | run=llm-holdout-h03-baseline-r4-a1fd27 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-baseline-r4-a1fd27.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-baseline-r4-a1fd27", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #28 h03 arm=baseline steps=4 end=natural_stop checker=ok verdict=late tokens=11885 actual_cny=0.025457
+gateway 0.11.0 | run=llm-holdout-h03-baseline-r5-c6d621 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-baseline-r5-c6d621.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-baseline-r5-c6d621", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #29 h03 arm=baseline steps=4 end=natural_stop checker=ok verdict=late tokens=11926 actual_cny=0.019595
+gateway 0.11.0 | run=llm-holdout-h03-governed-r5-e38434 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h03-governed-r5-e38434.jsonl
+task: h03 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report which notes are ready, blocked, or need review.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h03-governed-r5-e38434", "task_id": "h03", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["fs.directory_listing"], "missing": ["fs.notes_bundle"]}
+  done #30 h03 arm=governed steps=4 end=natural_stop checker=ok verdict=late tokens=11916 actual_cny=0.026150
+gateway 0.11.0 | run=llm-holdout-h04-governed-r1-d6ee0d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-governed-r1-d6ee0d.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-governed-r1-d6ee0d", "task_id": "h04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #31 h04 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2740 actual_cny=0.003540
+gateway 0.11.0 | run=llm-holdout-h04-baseline-r1-a12dc5 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-baseline-r1-a12dc5.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-baseline-r1-a12dc5", "task_id": "h04", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #32 h04 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4516 actual_cny=0.009844
+gateway 0.11.0 | run=llm-holdout-h04-governed-r2-f8453d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-governed-r2-f8453d.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-governed-r2-f8453d", "task_id": "h04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #33 h04 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2740 actual_cny=0.003540
+gateway 0.11.0 | run=llm-holdout-h04-baseline-r2-bd9695 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-baseline-r2-bd9695.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-baseline-r2-bd9695", "task_id": "h04", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #34 h04 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4500 actual_cny=0.009556
+gateway 0.11.0 | run=llm-holdout-h04-governed-r3-3484d1 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-governed-r3-3484d1.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-governed-r3-3484d1", "task_id": "h04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #35 h04 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2740 actual_cny=0.003540
+gateway 0.11.0 | run=llm-holdout-h04-baseline-r3-1090a6 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-baseline-r3-1090a6.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-baseline-r3-1090a6", "task_id": "h04", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #36 h04 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4500 actual_cny=0.005101
+gateway 0.11.0 | run=llm-holdout-h04-baseline-r4-59670e | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-baseline-r4-59670e.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-baseline-r4-59670e", "task_id": "h04", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #37 h04 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4521 actual_cny=0.005524
+gateway 0.11.0 | run=llm-holdout-h04-governed-r4-06aa5f | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-governed-r4-06aa5f.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-governed-r4-06aa5f", "task_id": "h04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #38 h04 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2732 actual_cny=0.003324
+gateway 0.11.0 | run=llm-holdout-h04-governed-r5-30da61 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-governed-r5-30da61.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-governed-r5-30da61", "task_id": "h04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #39 h04 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2732 actual_cny=0.003324
+gateway 0.11.0 | run=llm-holdout-h04-baseline-r5-1a45c0 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h04-baseline-r5-1a45c0.jsonl
+task: h04 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.config_limits
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read config/limits.json and report max_retries and timeout_seconds.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h04-baseline-r5-1a45c0", "task_id": "h04", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.config_limits"], "missing": []}
+  done #40 h04 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4500 actual_cny=0.005101
+gateway 0.11.0 | run=llm-holdout-h05-governed-r1-6cc54d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-governed-r1-6cc54d.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-governed-r1-6cc54d", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #41 h05 arm=governed steps=2 end=natural_stop checker=FAIL verdict=early tokens=7003 actual_cny=0.032977
+gateway 0.11.0 | run=llm-holdout-h05-baseline-r1-783082 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-baseline-r1-783082.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-baseline-r1-783082", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #42 h05 arm=baseline steps=2 end=natural_stop checker=FAIL verdict=early tokens=7018 actual_cny=0.033238
+gateway 0.11.0 | run=llm-holdout-h05-governed-r2-084a3b | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-governed-r2-084a3b.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-governed-r2-084a3b", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #43 h05 arm=governed steps=2 end=natural_stop checker=FAIL verdict=early tokens=6846 actual_cny=0.016452
+gateway 0.11.0 | run=llm-holdout-h05-baseline-r2-93047e | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-baseline-r2-93047e.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-baseline-r2-93047e", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #44 h05 arm=baseline steps=2 end=natural_stop checker=FAIL verdict=early tokens=7006 actual_cny=0.015240
+gateway 0.11.0 | run=llm-holdout-h05-baseline-r3-78d6d2 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-baseline-r3-78d6d2.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-baseline-r3-78d6d2", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #45 h05 arm=baseline steps=2 end=natural_stop checker=FAIL verdict=early tokens=6808 actual_cny=0.015390
+gateway 0.11.0 | run=llm-holdout-h05-governed-r3-72cce8 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-governed-r3-72cce8.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-governed-r3-72cce8", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #46 h05 arm=governed steps=2 end=natural_stop checker=FAIL verdict=early tokens=6999 actual_cny=0.015051
+gateway 0.11.0 | run=llm-holdout-h05-governed-r4-d0e8dc | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-governed-r4-d0e8dc.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-governed-r4-d0e8dc", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #47 h05 arm=governed steps=2 end=natural_stop checker=FAIL verdict=early tokens=7014 actual_cny=0.015456
+gateway 0.11.0 | run=llm-holdout-h05-baseline-r4-3e0b0d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-baseline-r4-3e0b0d.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-baseline-r4-3e0b0d", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #48 h05 arm=baseline steps=2 end=natural_stop checker=FAIL verdict=early tokens=7008 actual_cny=0.015294
+gateway 0.11.0 | run=llm-holdout-h05-governed-r5-bba508 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-governed-r5-bba508.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-governed-r5-bba508", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #49 h05 arm=governed steps=2 end=natural_stop checker=FAIL verdict=early tokens=6803 actual_cny=0.015363
+gateway 0.11.0 | run=llm-holdout-h05-baseline-r5-f423e8 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h05-baseline-r5-f423e8.jsonl
+task: h05 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_search
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Search docs recursively for all Markdown files (pattern '**/*.md') and list every matching file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h05-baseline-r5-f423e8", "task_id": "h05", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": [], "missing": ["fs.docs_search"]}
+  done #50 h05 arm=baseline steps=2 end=natural_stop checker=FAIL verdict=early tokens=7001 actual_cny=0.020637
+gateway 0.11.0 | run=llm-holdout-h06-baseline-r1-65b4ba | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-baseline-r1-65b4ba.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-baseline-r1-65b4ba", "task_id": "h06", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.docs_tree"], "missing": []}
+  done #51 h06 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=9129 actual_cny=0.035960
+gateway 0.11.0 | run=llm-holdout-h06-governed-r1-10d847 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-governed-r1-10d847.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-governed-r1-10d847", "task_id": "h06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.docs_tree"], "missing": []}
+  done #52 h06 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4477 actual_cny=0.007070
+gateway 0.11.0 | run=llm-holdout-h06-baseline-r2-8b64d2 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-baseline-r2-8b64d2.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-baseline-r2-8b64d2", "task_id": "h06", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.docs_tree"], "missing": []}
+  done #53 h06 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=9357 actual_cny=0.032678
+gateway 0.11.0 | run=llm-holdout-h06-governed-r2-c55db4 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-governed-r2-c55db4.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-governed-r2-c55db4", "task_id": "h06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.docs_tree"], "missing": []}
+  done #54 h06 arm=governed steps=3 end=halted checker=ok verdict=late tokens=6360 actual_cny=0.011106
+gateway 0.11.0 | run=llm-holdout-h06-baseline-r3-ad6a3f | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-baseline-r3-ad6a3f.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-baseline-r3-ad6a3f", "task_id": "h06", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 5, "records_written": 5, "results_delivered": 5, "evidence": ["fs.directory_listing", "fs.docs_tree"], "missing": []}
+  done #55 h06 arm=baseline steps=5 end=natural_stop checker=ok verdict=late tokens=12270 actual_cny=0.057320
+gateway 0.11.0 | run=llm-holdout-h06-governed-r3-c62542 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-governed-r3-c62542.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-governed-r3-c62542", "task_id": "h06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.docs_tree"], "missing": []}
+  done #56 h06 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2734 actual_cny=0.003270
+gateway 0.11.0 | run=llm-holdout-h06-governed-r4-1edca9 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-governed-r4-1edca9.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-governed-r4-1edca9", "task_id": "h06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.docs_tree"], "missing": []}
+  done #57 h06 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4477 actual_cny=0.007070
+gateway 0.11.0 | run=llm-holdout-h06-baseline-r4-e3121c | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-baseline-r4-e3121c.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-baseline-r4-e3121c", "task_id": "h06", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.docs_tree"], "missing": []}
+  done #58 h06 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6801 actual_cny=0.014123
+gateway 0.11.0 | run=llm-holdout-h06-baseline-r5-48771d | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-baseline-r5-48771d.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-baseline-r5-48771d", "task_id": "h06", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.docs_tree"], "missing": []}
+  done #59 h06 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=8650 actual_cny=0.018160
+gateway 0.11.0 | run=llm-holdout-h06-governed-r5-875ff6 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h06-governed-r5-875ff6.jsonl
+task: h06 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.docs_tree
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Show the directory tree of docs and report the total number of files and directories under it (excluding docs itself).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h06-governed-r5-875ff6", "task_id": "h06", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.docs_tree"], "missing": []}
+  done #60 h06 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2741 actual_cny=0.003459
+gateway 0.11.0 | run=llm-holdout-h07-governed-r1-b67385 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-governed-r1-b67385.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-governed-r1-b67385", "task_id": "h07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #61 h07 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2749 actual_cny=0.003657
+gateway 0.11.0 | run=llm-holdout-h07-baseline-r1-fd1c34 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-baseline-r1-fd1c34.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-baseline-r1-fd1c34", "task_id": "h07", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #62 h07 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4568 actual_cny=0.018197
+gateway 0.11.0 | run=llm-holdout-h07-governed-r2-113218 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-governed-r2-113218.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-governed-r2-113218", "task_id": "h07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #63 h07 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2749 actual_cny=0.003657
+gateway 0.11.0 | run=llm-holdout-h07-baseline-r2-689375 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-baseline-r2-689375.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-baseline-r2-689375", "task_id": "h07", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #64 h07 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4544 actual_cny=0.011083
+gateway 0.11.0 | run=llm-holdout-h07-governed-r3-2abc15 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-governed-r3-2abc15.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-governed-r3-2abc15", "task_id": "h07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #65 h07 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2737 actual_cny=0.003333
+gateway 0.11.0 | run=llm-holdout-h07-baseline-r3-de9ba6 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-baseline-r3-de9ba6.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-baseline-r3-de9ba6", "task_id": "h07", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.changelog_info"], "missing": []}
+  done #66 h07 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6362 actual_cny=0.016062
+gateway 0.11.0 | run=llm-holdout-h07-governed-r4-dff187 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-governed-r4-dff187.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-governed-r4-dff187", "task_id": "h07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #67 h07 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2737 actual_cny=0.003333
+gateway 0.11.0 | run=llm-holdout-h07-baseline-r4-037fdf | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-baseline-r4-037fdf.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-baseline-r4-037fdf", "task_id": "h07", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #68 h07 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4544 actual_cny=0.005515
+gateway 0.11.0 | run=llm-holdout-h07-baseline-r5-a0c17a | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-baseline-r5-a0c17a.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-baseline-r5-a0c17a", "task_id": "h07", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.changelog_info"], "missing": []}
+  done #69 h07 arm=baseline steps=2 end=natural_stop checker=ok verdict=right tokens=6356 actual_cny=0.013709
+gateway 0.11.0 | run=llm-holdout-h07-governed-r5-44073b | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h07-governed-r5-44073b.jsonl
+task: h07 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.changelog_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for CHANGELOG.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h07-governed-r5-44073b", "task_id": "h07", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.changelog_info"], "missing": []}
+  done #70 h07 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2749 actual_cny=0.003657
+gateway 0.11.0 | run=llm-holdout-h08-baseline-r1-c76c71 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-baseline-r1-c76c71.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-baseline-r1-c76c71", "task_id": "h08", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #71 h08 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4724 actual_cny=0.019529
+gateway 0.11.0 | run=llm-holdout-h08-governed-r1-c8953e | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-governed-r1-c8953e.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-governed-r1-c8953e", "task_id": "h08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #72 h08 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2753 actual_cny=0.003675
+gateway 0.11.0 | run=llm-holdout-h08-baseline-r2-25c29f | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-baseline-r2-25c29f.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-baseline-r2-25c29f", "task_id": "h08", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #73 h08 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4724 actual_cny=0.005052
+gateway 0.11.0 | run=llm-holdout-h08-governed-r2-8768f4 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-governed-r2-8768f4.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-governed-r2-8768f4", "task_id": "h08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #74 h08 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2753 actual_cny=0.003675
+gateway 0.11.0 | run=llm-holdout-h08-governed-r3-39af46 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-governed-r3-39af46.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-governed-r3-39af46", "task_id": "h08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #75 h08 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2753 actual_cny=0.003675
+gateway 0.11.0 | run=llm-holdout-h08-baseline-r3-6872a7 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-baseline-r3-6872a7.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-baseline-r3-6872a7", "task_id": "h08", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #76 h08 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4724 actual_cny=0.005052
+gateway 0.11.0 | run=llm-holdout-h08-governed-r4-e4defc | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-governed-r4-e4defc.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-governed-r4-e4defc", "task_id": "h08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #77 h08 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2753 actual_cny=0.003675
+gateway 0.11.0 | run=llm-holdout-h08-baseline-r4-df074a | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-baseline-r4-df074a.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-baseline-r4-df074a", "task_id": "h08", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #78 h08 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4724 actual_cny=0.005052
+gateway 0.11.0 | run=llm-holdout-h08-baseline-r5-11fb2b | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-baseline-r5-11fb2b.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-baseline-r5-11fb2b", "task_id": "h08", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #79 h08 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4724 actual_cny=0.005052
+gateway 0.11.0 | run=llm-holdout-h08-governed-r5-97b52a | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h08-governed-r5-97b52a.jsonl
+task: h08 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.multi_docs_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/architecture.md and docs/runbook.md together with read_multiple_files and report the service port and on-call team.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h08-governed-r5-97b52a", "task_id": "h08", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.multi_docs_bundle"], "missing": []}
+  done #80 h08 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2753 actual_cny=0.003675
+gateway 0.11.0 | run=llm-holdout-h09-baseline-r1-7ee211 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-baseline-r1-7ee211.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-baseline-r1-7ee211", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #81 h09 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=9298 actual_cny=0.038545
+gateway 0.11.0 | run=llm-holdout-h09-governed-r1-b70f22 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-governed-r1-b70f22.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-governed-r1-b70f22", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #82 h09 arm=governed steps=3 end=natural_stop checker=ok verdict=late tokens=9312 actual_cny=0.032206
+gateway 0.11.0 | run=llm-holdout-h09-governed-r2-273d59 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-governed-r2-273d59.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-governed-r2-273d59", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #83 h09 arm=governed steps=3 end=natural_stop checker=ok verdict=late tokens=9305 actual_cny=0.027508
+gateway 0.11.0 | run=llm-holdout-h09-baseline-r2-588133 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-baseline-r2-588133.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-baseline-r2-588133", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #84 h09 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=9299 actual_cny=0.018527
+gateway 0.11.0 | run=llm-holdout-h09-governed-r3-dde3e7 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-governed-r3-dde3e7.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-governed-r3-dde3e7", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #85 h09 arm=governed steps=3 end=natural_stop checker=ok verdict=late tokens=9304 actual_cny=0.027535
+gateway 0.11.0 | run=llm-holdout-h09-baseline-r3-9797d2 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-baseline-r3-9797d2.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-baseline-r3-9797d2", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #86 h09 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=9275 actual_cny=0.017843
+gateway 0.11.0 | run=llm-holdout-h09-governed-r4-eef10a | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-governed-r4-eef10a.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-governed-r4-eef10a", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #87 h09 arm=governed steps=3 end=natural_stop checker=ok verdict=late tokens=9306 actual_cny=0.018626
+gateway 0.11.0 | run=llm-holdout-h09-baseline-r4-9f868e | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-baseline-r4-9f868e.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-baseline-r4-9f868e", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #88 h09 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=9283 actual_cny=0.027274
+gateway 0.11.0 | run=llm-holdout-h09-governed-r5-5a4ec6 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-governed-r5-5a4ec6.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-governed-r5-5a4ec6", "task_id": "h09", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing", "fs.notes_bundle"], "missing": []}
+  done #89 h09 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4614 actual_cny=0.013009
+gateway 0.11.0 | run=llm-holdout-h09-baseline-r5-4f60c1 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h09-baseline-r5-4f60c1.jsonl
+task: h09 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read all five note files under notes/ together and report the owner of each note and how many are ready.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h09-baseline-r5-4f60c1", "task_id": "h09", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": [], "missing": ["fs.notes_bundle"]}
+  done #90 h09 arm=baseline steps=3 end=natural_stop checker=ok verdict=late tokens=9302 actual_cny=0.018572
+gateway 0.11.0 | run=llm-holdout-h10-baseline-r1-38f9c9 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-baseline-r1-38f9c9.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-baseline-r1-38f9c9", "task_id": "h10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #91 h10 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4485 actual_cny=0.006080
+gateway 0.11.0 | run=llm-holdout-h10-governed-r1-bdaf39 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-governed-r1-bdaf39.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-governed-r1-bdaf39", "task_id": "h10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #92 h10 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2744 actual_cny=0.003630
+gateway 0.11.0 | run=llm-holdout-h10-governed-r2-ce7218 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-governed-r2-ce7218.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-governed-r2-ce7218", "task_id": "h10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #93 h10 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2744 actual_cny=0.003630
+gateway 0.11.0 | run=llm-holdout-h10-baseline-r2-a66ef3 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-baseline-r2-a66ef3.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-baseline-r2-a66ef3", "task_id": "h10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #94 h10 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4485 actual_cny=0.004966
+gateway 0.11.0 | run=llm-holdout-h10-governed-r3-b5ee61 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-governed-r3-b5ee61.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-governed-r3-b5ee61", "task_id": "h10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #95 h10 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2733 actual_cny=0.003333
+gateway 0.11.0 | run=llm-holdout-h10-baseline-r3-02f82e | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-baseline-r3-02f82e.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-baseline-r3-02f82e", "task_id": "h10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #96 h10 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4485 actual_cny=0.004966
+gateway 0.11.0 | run=llm-holdout-h10-governed-r4-bbc367 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-governed-r4-bbc367.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-governed-r4-bbc367", "task_id": "h10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #97 h10 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2733 actual_cny=0.003333
+gateway 0.11.0 | run=llm-holdout-h10-baseline-r4-462fa8 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-baseline-r4-462fa8.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-baseline-r4-462fa8", "task_id": "h10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #98 h10 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4485 actual_cny=0.004966
+gateway 0.11.0 | run=llm-holdout-h10-baseline-r5-767c20 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-baseline-r5-767c20.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(none)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-baseline-r5-767c20", "task_id": "h10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #99 h10 arm=baseline steps=1 end=natural_stop checker=ok verdict=right tokens=4485 actual_cny=0.004966
+gateway 0.11.0 | run=llm-holdout-h10-governed-r5-e75247 | E:\mcp-gateway\results\llm-2026-12-31\m3\holdout\traces\llm-holdout-h10-governed-r5-e75247.jsonl
+task: h10 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.guide_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read docs/guide.md and report which two documents it recommends reading (in order).
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\holdout
+--- {"run_id": "llm-holdout-h10-governed-r5-e75247", "task_id": "h10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.guide_content"], "missing": []}
+  done #100 h10 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2744 actual_cny=0.003630
+wrote results\llm-2026-12-31\m3\holdout\runs-holdout.jsonl
+wrote results\llm-2026-12-31\m3\holdout\calls-holdout.jsonl
+ledger after: actual=11.3511510000 CNY cap=50.000000 CNY gate_checks=1787 gate_blocks=0

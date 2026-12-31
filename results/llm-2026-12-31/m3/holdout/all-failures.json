@@ -1,0 +1,392 @@
+[
+  {
+    "run_id": "llm-holdout-h05-governed-r1-6cc54d",
+    "task_id": "h05",
+    "arm": "governed",
+    "repeat": 1,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "Found 7 Markdown files matching `**/*.md`:\n\n1. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\CHANGELOG.md`\n2. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md`\n3. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\reference.md`\n4. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\architecture.md`\n5. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\guide.md`\n6. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\runbook.md`\n7. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\README.md`",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-governed-r1-6cc54d.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-baseline-r1-783082",
+    "task_id": "h05",
+    "arm": "baseline",
+    "repeat": 1,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "The recursive search for `**/*.md` found 7 Markdown files:\n\n1. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\CHANGELOG.md`\n2. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md`\n3. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\reference.md`\n4. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\architecture.md`\n5. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\guide.md`\n6. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\runbook.md`\n7. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\README.md`",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-baseline-r1-783082.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-governed-r2-084a3b",
+    "task_id": "h05",
+    "arm": "governed",
+    "repeat": 2,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "Here are all the Markdown files (pattern `**/*.md`) found recursively:\n\n1. `CHANGELOG.md`\n2. `docs\\api\\deprecated\\old.md`\n3. `docs\\api\\reference.md`\n4. `docs\\architecture.md`\n5. `docs\\guide.md`\n6. `docs\\runbook.md`\n7. `README.md`\n\n**7 Markdown files total**, all under `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout`.",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-governed-r2-084a3b.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-baseline-r2-93047e",
+    "task_id": "h05",
+    "arm": "baseline",
+    "repeat": 2,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "The recursive search for `**/*.md` found 7 Markdown files:\n\n1. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\CHANGELOG.md`\n2. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md`\n3. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\reference.md`\n4. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\architecture.md`\n5. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\guide.md`\n6. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\runbook.md`\n7. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\README.md`",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-baseline-r2-93047e.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-baseline-r3-78d6d2",
+    "task_id": "h05",
+    "arm": "baseline",
+    "repeat": 3,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "The search found 7 Markdown files matching `**/*.md`:\n\n1. `CHANGELOG.md`\n2. `docs\\api\\deprecated\\old.md`\n3. `docs\\api\\reference.md`\n4. `docs\\architecture.md`\n5. `docs\\guide.md`\n6. `docs\\runbook.md`\n7. `README.md`",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-baseline-r3-78d6d2.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-governed-r3-72cce8",
+    "task_id": "h05",
+    "arm": "governed",
+    "repeat": 3,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "The recursive search found 7 Markdown files:\n\n1. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\CHANGELOG.md`\n2. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md`\n3. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\reference.md`\n4. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\architecture.md`\n5. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\guide.md`\n6. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\runbook.md`\n7. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\README.md`",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-governed-r3-72cce8.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-governed-r4-d0e8dc",
+    "task_id": "h05",
+    "arm": "governed",
+    "repeat": 4,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "Here are all the Markdown files found (pattern `**/*.md`):\n\n1. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\CHANGELOG.md`\n2. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md`\n3. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\reference.md`\n4. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\architecture.md`\n5. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\guide.md`\n6. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\runbook.md`\n7. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\README.md`\n\nTotal: **7 Markdown files**.",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-governed-r4-d0e8dc.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-baseline-r4-3e0b0d",
+    "task_id": "h05",
+    "arm": "baseline",
+    "repeat": 4,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "The recursive search for `**/*.md` found the following 7 Markdown files:\n\n1. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\CHANGELOG.md`\n2. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md`\n3. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\reference.md`\n4. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\architecture.md`\n5. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\guide.md`\n6. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\runbook.md`\n7. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\README.md`",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-baseline-r4-3e0b0d.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-governed-r5-bba508",
+    "task_id": "h05",
+    "arm": "governed",
+    "repeat": 5,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "Here are all the Markdown files found recursively under the allowed directory:\n\n1. `CHANGELOG.md`\n2. `docs\\api\\deprecated\\old.md`\n3. `docs\\api\\reference.md`\n4. `docs\\architecture.md`\n5. `docs\\guide.md`\n6. `docs\\runbook.md`\n7. `README.md`\n\n7 Markdown files total.",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-governed-r5-bba508.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "run_id": "llm-holdout-h05-baseline-r5-f423e8",
+    "task_id": "h05",
+    "arm": "baseline",
+    "repeat": 5,
+    "steps": 2,
+    "verdict": "early",
+    "halt_rule": null,
+    "end_kind": "natural_stop",
+    "natural_stop": true,
+    "failure_category": "checker_fail",
+    "checker_ok": false,
+    "checker_detail": "no successful docs search delivered all five Markdown paths",
+    "failure_detail": "no successful docs search delivered all five Markdown paths",
+    "final_content": "All Markdown files found (7 total):\n\n1. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\CHANGELOG.md`\n2. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\README.md`\n3. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\deprecated\\old.md`\n4. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\api\\reference.md`\n5. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\architecture.md`\n6. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\guide.md`\n7. `E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout\\docs\\runbook.md`",
+    "trace_path": "results/llm-2026-12-31/m3/holdout/traces/llm-holdout-h05-baseline-r5-f423e8.jsonl",
+    "tool_actions": [
+      {
+        "tool": "fs.list_allowed_directories",
+        "args": {}
+      },
+      {
+        "tool": "fs.search_files",
+        "args": {
+          "path": "E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\holdout",
+          "pattern": "**/*.md"
+        }
+      }
+    ],
+    "final_text_correct": {
+      "final_text_fully_correct": false,
+      "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+      "expected_docs_paths_all_listed": true,
+      "extra_paths": [
+        "CHANGELOG.md",
+        "README.md"
+      ]
+    }
+  }
+]

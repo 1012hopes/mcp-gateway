@@ -1,0 +1,76 @@
+{
+  "suite": "holdout",
+  "runs": 100,
+  "planned": 100,
+  "unique_run_ids": 100,
+  "trace_files_present": 100,
+  "calls": 265,
+  "schedule_matches_runs": true,
+  "seed": 20261231,
+  "arms": {
+    "baseline": 50,
+    "governed": 50
+  },
+  "tasks": 10,
+  "task_ids": [
+    "h01",
+    "h02",
+    "h03",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h09",
+    "h10"
+  ],
+  "repeat_counts": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20
+  },
+  "end_kind_by_arm": {
+    "baseline": {
+      "natural_stop": 50
+    },
+    "governed": {
+      "halted": 36,
+      "natural_stop": 14
+    }
+  },
+  "failure_by_arm": {
+    "baseline": {
+      "ok": 45,
+      "checker_fail": 5
+    },
+    "governed": {
+      "ok": 45,
+      "checker_fail": 5
+    }
+  },
+  "halt_rule_by_arm": {
+    "baseline": {
+      "none": 50
+    },
+    "governed": {
+      "R4": 36,
+      "none": 14
+    }
+  },
+  "model_or_param_bad": [],
+  "model_mismatch": [],
+  "trace_chain_ok": true,
+  "halt_rule_trace_mismatches": [],
+  "trace_stop_check_hits": {
+    "R4": 36
+  },
+  "r6_attempts": 96,
+  "r6_attempts_missing_producers_offered": 96,
+  "r6_missing_producer_not_offered": [],
+  "r6_hits": [],
+  "r6_hits_or_degraded": [],
+  "false_r6_count": 0,
+  "parse_failures": []
+}

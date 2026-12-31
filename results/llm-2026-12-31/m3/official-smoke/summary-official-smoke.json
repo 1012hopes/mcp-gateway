@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "suite": "smoke",
+    "seed": 20261231,
+    "repeats": 1,
+    "arms": [
+      "governed"
+    ],
+    "tasks": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05"
+    ],
+    "planned_runs": 5,
+    "gateway_config": "config/gateway-m3-smoke.json",
+    "tasks_dir": "tasks_smoke",
+    "checkers": "tasks_smoke/checkers.py",
+    "preregistration": "results/llm-2026-12-31/m3/M3-FREEZE.md"
+  },
+  "summary": {
+    "arms": {
+      "governed": {
+        "arm": "governed",
+        "planned_runs": 5,
+        "completed_runs": 5,
+        "checker_pass": {
+          "num": 5,
+          "den": 5
+        },
+        "natural_stop": {
+          "num": 0,
+          "den": 5
+        },
+        "early_misstop": {
+          "num": 0,
+          "den": 5
+        },
+        "late_stop": {
+          "num": 1,
+          "den": 5
+        },
+        "right": {
+          "num": 4,
+          "den": 5
+        },
+        "failure_categories": {
+          "ok": 5
+        },
+        "halt_rules": {
+          "R4": 5
+        },
+        "halt_states": {
+          "HALTED_COMPLETE": 5
+        },
+        "steps": {
+          "n": 5,
+          "median": 2.0,
+          "q1": 1.0,
+          "q3": 2.0,
+          "iqr": 1.0
+        },
+        "steps_values": [
+          2,
+          2,
+          1,
+          1,
+          3
+        ],
+        "request_latency_ms": {
+          "n": 9,
+          "median": 1699.34,
+          "q1": 1656.54,
+          "q3": 1871.28,
+          "iqr": 214.74
+        },
+        "tokens": {
+          "prompt_tokens": 19633,
+          "completion_tokens": 651,
+          "total_tokens": 20284,
+          "prompt_cache_hit_tokens": 12800,
+          "prompt_cache_miss_tokens": 6833,
+          "model_requests": 9,
+          "actual_cost_cny": 0.082914,
+          "estimated_cost_cny": 0.947565
+        }
+      }
+    },
+    "paired": {}
+  },
+  "ledger": {
+    "schema": "mcp-gateway-llm-budget-ledger-v2",
+    "budget_cap_cny": 50.0,
+    "actual_spent_cny": 10.018277400000029,
+    "actual_responses": 1527,
+    "gate_checks": 1522,
+    "gate_blocks": 0,
+    "last_request_estimate_cny": 0.082386,
+    "last_gate_check": {
+      "at": "2026-12-31T07:42:03+00:00",
+      "actual_spent_cny": 10.0153416,
+      "request_estimate_cny": 0.082386,
+      "projected_cny": 10.0977276,
+      "cap_cny": 50.0,
+      "allowed": true
+    },
+    "prompt_tokens": 2764378,
+    "completion_tokens": 149135,
+    "prompt_cache_hit_tokens": 2171008,
+    "prompt_cache_miss_tokens": 593370,
+    "migration_history": [
+      {
+        "migrated_at": "2026-12-31T03:15:34+00:00",
+        "from_schema": "mcp-gateway-llm-budget-ledger-v1",
+        "to_schema": "mcp-gateway-llm-budget-ledger-v2",
+        "reason": "M1.5 budget ledger reconciliation",
+        "before": {
+          "schema": "mcp-gateway-llm-budget-ledger-v1",
+          "conservative_spent_cny": 0.776205,
+          "actual_spent_cny": 0.0723846,
+          "conservative_requests": 7,
+          "actual_responses": 5,
+          "prompt_tokens": 10173,
+          "completion_tokens": 486,
+          "prompt_cache_hit_tokens": 3712,
+          "prompt_cache_miss_tokens": 6461
+        },
+        "after": {
+          "actual_spent_cny": 0.0723846,
+          "actual_responses": 5,
+          "gate_checks": 0,
+          "gate_blocks": 0,
+          "conservative_spent_cny": null
+        },
+        "voided_conservative_pre_deductions_cny": 0.776205,
+        "reconciliation_difference_cny": 0.7038204,
+        "note": "v1 kept conservative_spent_cny=0.776205 (pre-deducted across 7 requests) alongside actual_spent_cny=0.0723846000 (5 usage responses). v2 voids the 0.776205 CNY estimate view (difference 0.7038204 CNY, including 2 HTTP 400 preflight requests with zero usage) and carries over only actual_spent_cny=0.0723846000 CNY and the token counters."
+      }
+    ],
+    "notes": [
+      "v2 accounting: the pre-call gate checks actual_spent_cny + the current request's conservative estimate against budget_cap_cny. Estimates are never accumulated; only usage-based actual cost is added after a response. Requests failing without usage add 0.",
+      "2026-12-31T03:15:34+00:00: migrated mcp-gateway-llm-budget-ledger-v1 -> mcp-gateway-llm-budget-ledger-v2: before conservative_spent_cny=0.776205, actual_spent_cny=0.0723846000, conservative_requests=7, actual_responses=5; after actual_spent_cny=0.0723846000 (usage actual only), old conservative pre-deductions 0.776205 voided (difference 0.7038204); token counters retained."
+    ],
+    "updated_at": "2026-12-31T07:42:04+00:00"
+  },
+  "abort_reason": null,
+  "completed_runs": 5
+}

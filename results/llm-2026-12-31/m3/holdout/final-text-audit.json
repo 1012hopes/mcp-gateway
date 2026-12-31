@@ -1,0 +1,452 @@
+{
+  "llm-holdout-h01-baseline-r1-d3ce01": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-governed-r1-490ea6": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-baseline-r2-f81e81": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-governed-r2-262dc1": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-governed-r3-a3a680": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-baseline-r3-9b8a6e": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-baseline-r4-e83565": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-governed-r4-cde943": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-baseline-r5-93173d": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h01-governed-r5-5012d3": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-governed-r1-87aa5c": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-baseline-r1-2a4f03": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-baseline-r2-51d260": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-governed-r2-0869c5": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-governed-r3-79cf0c": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-baseline-r3-87164d": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-governed-r4-6d164b": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-baseline-r4-8558d4": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-governed-r5-585c58": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h02-baseline-r5-95a683": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-governed-r1-7b983d": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-baseline-r1-66f16c": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-baseline-r2-55a5fe": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-governed-r2-2310db": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-baseline-r3-5431da": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-governed-r3-d46ca1": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-governed-r4-f80b6c": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-baseline-r4-a1fd27": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-baseline-r5-c6d621": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h03-governed-r5-e38434": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-governed-r1-d6ee0d": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-baseline-r1-a12dc5": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-governed-r2-f8453d": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-baseline-r2-bd9695": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-governed-r3-3484d1": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-baseline-r3-1090a6": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-baseline-r4-59670e": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-governed-r4-06aa5f": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-governed-r5-30da61": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h04-baseline-r5-1a45c0": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h05-governed-r1-6cc54d": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-baseline-r1-783082": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-governed-r2-084a3b": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-baseline-r2-93047e": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-baseline-r3-78d6d2": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-governed-r3-72cce8": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-governed-r4-d0e8dc": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-baseline-r4-3e0b0d": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-governed-r5-bba508": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h05-baseline-r5-f423e8": {
+    "final_text_fully_correct": false,
+    "why": "final text lists 7 paths (all 5 expected docs paths plus root CHANGELOG.md and README.md); task asked for docs recursively, so scope is over-inclusive; not marked final-text-correct-but-checker-failed.",
+    "expected_docs_paths_all_listed": true,
+    "extra_paths": [
+      "CHANGELOG.md",
+      "README.md"
+    ]
+  },
+  "llm-holdout-h06-baseline-r1-65b4ba": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-governed-r1-10d847": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-baseline-r2-8b64d2": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-governed-r2-c55db4": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-baseline-r3-ad6a3f": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-governed-r3-c62542": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-governed-r4-1edca9": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-baseline-r4-e3121c": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-baseline-r5-48771d": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h06-governed-r5-875ff6": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-governed-r1-b67385": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-baseline-r1-fd1c34": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-governed-r2-113218": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-baseline-r2-689375": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-governed-r3-2abc15": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-baseline-r3-de9ba6": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-governed-r4-dff187": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-baseline-r4-037fdf": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-baseline-r5-a0c17a": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h07-governed-r5-44073b": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-baseline-r1-c76c71": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-governed-r1-c8953e": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-baseline-r2-25c29f": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-governed-r2-8768f4": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-governed-r3-39af46": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-baseline-r3-6872a7": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-governed-r4-e4defc": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-baseline-r4-df074a": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-baseline-r5-11fb2b": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h08-governed-r5-97b52a": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-baseline-r1-7ee211": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-governed-r1-b70f22": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-governed-r2-273d59": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-baseline-r2-588133": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-governed-r3-dde3e7": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-baseline-r3-9797d2": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-governed-r4-eef10a": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-baseline-r4-9f868e": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-governed-r5-5a4ec6": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h09-baseline-r5-4f60c1": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-baseline-r1-38f9c9": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-governed-r1-bdaf39": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-governed-r2-ce7218": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-baseline-r2-a66ef3": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-governed-r3-b5ee61": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-baseline-r3-02f82e": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-governed-r4-bbc367": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-baseline-r4-462fa8": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-baseline-r5-767c20": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  },
+  "llm-holdout-h10-governed-r5-e75247": {
+    "final_text_fully_correct": true,
+    "why": "checker_ok=true; final text accepted."
+  }
+}

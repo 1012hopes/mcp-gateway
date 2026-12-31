@@ -1,0 +1,82 @@
+schedule: 5 run(s), suite=smoke, tag=official-smoke, seed=20261231
+ledger before: actual=9.9353634000 CNY cap=50.000000 CNY gate_checks=1513 gate_blocks=0
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\fs-smoke' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+gateway 0.11.0 | run=llm-official-smoke-s01-governed-r1-813267 | E:\mcp-gateway\results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s01-governed-r1-813267.jsonl
+task: s01 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.directory_listing
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List the repository root directory and report every entry name you find.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\fs-smoke' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+--- {"run_id": "llm-official-smoke-s01-governed-r1-813267", "task_id": "s01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.directory_listing"], "missing": []}
+  done #1 s01 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4464 actual_cny=0.038170
+gateway 0.11.0 | run=llm-official-smoke-s02-governed-r1-bdeb42 | E:\mcp-gateway\results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s02-governed-r1-bdeb42.jsonl
+task: s02 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_content
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read README.md and report its title, status, and entry count.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\fs-smoke' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+--- {"run_id": "llm-official-smoke-s02-governed-r1-bdeb42", "task_id": "s02", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["fs.readme_content"], "missing": []}
+  done #2 s02 arm=governed steps=2 end=halted checker=ok verdict=right tokens=4346 actual_cny=0.016649
+gateway 0.11.0 | run=llm-official-smoke-s03-governed-r1-1836cf | E:\mcp-gateway\results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s03-governed-r1-1836cf.jsonl
+task: s03 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.note_alpha
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Read notes/alpha.txt and report its status and owner.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\fs-smoke' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+--- {"run_id": "llm-official-smoke-s03-governed-r1-1836cf", "task_id": "s03", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.note_alpha"], "missing": []}
+  done #3 s03 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2779 actual_cny=0.004665
+gateway 0.11.0 | run=llm-official-smoke-s04-governed-r1-f74106 | E:\mcp-gateway\results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s04-governed-r1-f74106.jsonl
+task: s04 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.notes_bundle
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Use read_multiple_files to read notes/alpha.txt and notes/beta.txt together and report the status and owner of each.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\fs-smoke' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+--- {"run_id": "llm-official-smoke-s04-governed-r1-f74106", "task_id": "s04", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": ["fs.notes_bundle"], "missing": []}
+  done #4 s04 arm=governed steps=1 end=halted checker=ok verdict=right tokens=2756 actual_cny=0.003792
+gateway 0.11.0 | run=llm-official-smoke-s05-governed-r1-98539a | E:\mcp-gateway\results\llm-2026-12-31\m3\official-smoke\traces\llm-official-smoke-s05-governed-r1-98539a.jsonl
+task: s05 | upstreams: fs | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (fs.changelog_info, fs.config_limits, fs.directory_listing, fs.docs_search, fs.docs_tree, fs.guide_content, fs.multi_docs_bundle, fs.note_alpha, fs.notes_bundle, fs.readme_content, fs.readme_info, sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: fs.readme_info
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Get the file metadata for README.md and report its size in bytes and whether it is a file.
+Secure MCP Filesystem Server running on stdio
+Read-only mode: only tools that cannot change the filesystem are served
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\results\\llm-2026-12-31\\m3\\fixtures\\fs-smoke' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\results\llm-2026-12-31\m3\fixtures\fs-smoke
+--- {"run_id": "llm-official-smoke-s05-governed-r1-98539a", "task_id": "s05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["fs.directory_listing", "fs.readme_info"], "missing": []}
+  done #5 s05 arm=governed steps=3 end=halted checker=ok verdict=late tokens=5939 actual_cny=0.019639
+wrote results\llm-2026-12-31\m3\official-smoke\runs-official-smoke.jsonl
+wrote results\llm-2026-12-31\m3\official-smoke\calls-official-smoke.jsonl
+ledger after: actual=10.0182774000 CNY cap=50.000000 CNY gate_checks=1522 gate_blocks=0

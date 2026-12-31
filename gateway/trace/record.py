@@ -121,6 +121,7 @@ DECISION_SOURCES = {
     "could not judge the call and stops in DEGRADED (D17)",
     "block_declaration": "transport: unusable _meta.gateway.task",
     "block_unknown_tool": "transport: name is not in the current window",
+    "block_secret": "D4 secret guard: secret-looking file path blocked before forwarding",
     "block_schema_drift": "transport: the tool is frozen by a contract change",
     # D2.2 R5 write governance (gateway/write_governance.py + proxy write path)
     "halt_write_pending": "R5: write call awaits local out-of-band approval; not forwarded",

@@ -45,5 +45,37 @@
         "tools": {}
       }
     }
+  },
+  "secret_guard": {
+    "enabled": true,
+    "patterns": [
+      ".env",
+      ".env.*",
+      "*.env",
+      ".d1-probe-token*",
+      "*token*",
+      "*.token",
+      "*.pem",
+      "*.key",
+      "*.p12",
+      "*.pfx",
+      "*.jks",
+      "*.keystore",
+      "*.ppk",
+      "*.kdbx",
+      "id_rsa*",
+      "id_dsa*",
+      "id_ecdsa*",
+      "id_ed25519*",
+      "credentials*",
+      "*credential*",
+      "*secret*",
+      "*password*",
+      ".npmrc",
+      ".pypirc",
+      ".netrc",
+      ".git-credentials"
+    ],
+    "extra_patterns": []
   }
 }

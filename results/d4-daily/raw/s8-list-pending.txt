@@ -1,0 +1,6 @@
+待审批 (1 条):
+  apr-2a2a9d0b77  tool=fs.write_file tier=medium 创建=2026-12-31T22:00:04+08:00 过期=2026-12-31T22:05:04+08:00 剩余=297.0s 重发=0 expired=False
+    摘要: path=E:\mcp-gateway\var\d4-daily\write-probe\write-probe.txt | content_len=30 | content_sha256=d9f1353d7a486012
+    args_hash: d282c8c2ff062e58ff6a82f6d2120d8bd868f922b66c76dd0fe4a46eb6fa7f74
+已批准待豆包重发 (0 条，一次性凭据):
+  (无)

@@ -41,6 +41,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from .daily_metrics import (
+    daily_rows,
+    format_day_line,
+    mark_false_positive,
+    record_count,
+)
 from .proxy import (
     DEFAULT_TOKEN_FILE,
     generate_token,
@@ -48,6 +54,7 @@ from .proxy import (
     load_proxy_config,
     token_file_permission_summary,
 )
+from .secret_guard import default_secret_guard_document
 from .trace.verify import verify_path
 from .write_governance import WriteGovernanceEngine, format_summary_line
 
@@ -200,6 +207,7 @@ def default_config_document(
                 },
             },
         },
+        "secret_guard": default_secret_guard_document(),
     }
 
 
@@ -561,6 +569,25 @@ def _effective_trace_dir(cfg: Any, args: argparse.Namespace) -> Path:
     return Path(cfg.trace_dir)
 
 
+def _daily_trace_dir_for_args(
+    args: argparse.Namespace, state_dir: Optional[Path] = None
+) -> Optional[Path]:
+    if getattr(args, "trace_dir", None):
+        return _resolve(args.trace_dir)
+    config_path = _resolve(getattr(args, "config", DEFAULT_CONFIG))
+    if config_path.exists():
+        try:
+            return Path(load_proxy_config(config_path).trace_dir)
+        except (OSError, ValueError, KeyError):
+            pass
+    if state_dir is not None:
+        state = load_state(state_dir) or {}
+        trace_text = state.get("trace_dir")
+        if isinstance(trace_text, str) and trace_text.strip():
+            return _resolve(trace_text)
+    return None
+
+
 def _redact_connection(text: str, token_file: Path) -> str:
     return _redact_token(text, token_file)
 
@@ -798,6 +825,13 @@ def cmd_stop(args: argparse.Namespace) -> int:
         print("  请运行 mcpctl status 查看占用者，或查看 mcpctl logs。")
         return 1
     clear_state(state_dir)
+    if not getattr(args, "_suppress_off_count", False):
+        daily_dir = _daily_trace_dir_for_args(args, state_dir)
+        if daily_dir is not None:
+            try:
+                record_count(daily_dir, "gateway_off")
+            except Exception:  # noqa: BLE001 - daily counters never break stop
+                pass
     if source == "legacy":
         print(
             f"已停止旧方式启动的代理（PID {', '.join(map(str, pids))}），"
@@ -813,6 +847,7 @@ def cmd_stop(args: argparse.Namespace) -> int:
 
 def cmd_restart(args: argparse.Namespace) -> int:
     print("正在重启 MCP Gateway...")
+    setattr(args, "_suppress_off_count", True)
     rc = cmd_stop(args)
     if rc != 0:
         return rc
@@ -858,6 +893,7 @@ def cmd_rotate_token(args: argparse.Namespace) -> int:
         return 1
     was_running = kind in {"running", "running_legacy", "unhealthy"}
     if was_running:
+        setattr(args, "_suppress_off_count", True)
         rc = cmd_stop(args)
         if rc != 0:
             print("轮换中止：运行中的代理未能停止，旧令牌未改动。")
@@ -976,7 +1012,7 @@ def render_status(args: argparse.Namespace) -> Tuple[int, str]:
     runtime = _runtime_kind(state_dir, port)
     kind = runtime["kind"]
     lines: List[str] = []
-    lines.append("MCP Gateway 日常状态（D3）")
+    lines.append("MCP Gateway 日常状态（D4）")
 
     if kind == "running":
         state = runtime.get("state") or {}
@@ -1017,6 +1053,14 @@ def render_status(args: argparse.Namespace) -> Tuple[int, str]:
         f"规则: {', '.join(f'{n}=on' for n in enabled_rules) or '(无)'}"
     )
     lines.append(f"允许目录: {', '.join(allowed)}")
+    guard = cfg.secret_guard
+    if guard.enabled:
+        lines.append(
+            f"密钥保护: 开启（{len(guard.effective_patterns)} 条模式）| "
+            "默认拒绝读取、写入、搜索命中与列表展示（转发上游前拦截）"
+        )
+    else:
+        lines.append("密钥保护: 关闭（secret_guard.enabled=false）")
 
     if token_file.exists():
         try:
@@ -1085,6 +1129,30 @@ def render_status(args: argparse.Namespace) -> Tuple[int, str]:
             lines.append("待审批: 0 条（尚无审批库；首次写调用时创建）")
     else:
         lines.append("待审批: R5 未启用（写工具已过滤或治理模式为 off）")
+
+    try:
+        rows = daily_rows(trace_dir, days=7)
+    except Exception:  # noqa: BLE001 - status is an observability aid
+        rows = []
+    lines.append("按日计数（最近7天，本地日期，口径固定；数据仅计数与哈希）:")
+    if rows:
+        for row in rows:
+            lines.append(format_day_line(row["date"], row["counts"]))
+        today_events = rows[-1].get("recent_interceptions") or []
+        if today_events:
+            lines.append(
+                "  今日可标记误伤的拦截编号: "
+                + " ".join(today_events)
+                + '（mcpctl false-positive <编号> --reason "原因"）'
+            )
+    else:
+        lines.append("  (计数文件不可读)")
+    lines.append(
+        "  口径: 总调用=全部 tools/call；转发=实际转发上游；R1缓存=R1重复回填；"
+        "R2拦截/R3拦截=实际拦截；密钥拦截=密钥保护拒绝；密钥过滤=结果隐藏密钥条目；"
+        "R5待审批=新建待审批；R5批准/R5拒绝=本机审批决定；删除拒绝=高风险删除类拒绝；"
+        "误伤=用户标记；关网关=显式 stop 成功次数"
+    )
 
     latest_trace = _latest_proxy_trace(trace_dir)
     if latest_trace is not None:
@@ -1208,6 +1276,20 @@ def _decide(args: argparse.Namespace, approve: bool) -> int:
     if not result.get("ok"):
         print(f"未生效: {result.get('error', 'unknown error')}")
         return 2
+    trace_dir = _effective_trace_dir(cfg, args)
+    try:
+        if result["action"] == "approved":
+            record_count(trace_dir, "r5_approved")
+        else:
+            bare = str(result.get("tool") or "").split(".")[-1]
+            record_count(
+                trace_dir,
+                "r5_delete_denied"
+                if bare in {"delete_file", "delete_directory"}
+                else "r5_denied",
+            )
+    except Exception:  # noqa: BLE001 - approvals must not fail on counter write
+        pass
     if result["action"] == "approved":
         print(
             "已批准 {id} (tool={tool}, tier={tier})。批准有效期至 {exp}（{ttl:g}s），"
@@ -1240,6 +1322,24 @@ def cmd_approve(args: argparse.Namespace) -> int:
 
 def cmd_deny(args: argparse.Namespace) -> int:
     return _decide(args, approve=False)
+
+
+def cmd_false_positive(args: argparse.Namespace) -> int:
+    cfg, rc = _load_cfg_or_error(args)
+    if cfg is None:
+        return rc
+    trace_dir = _effective_trace_dir(cfg, args)
+    try:
+        result = mark_false_positive(trace_dir, args.event_id, args.reason)
+    except ValueError as exc:
+        print(f"误伤标记失败: {exc}")
+        return 2
+    print(
+        f"已标记误伤: {result['event_id']} | 日期 {result['day']} | "
+        f"原因哈希 sha256:{result['reason_sha256'][:16]}…（原因原文不落盘） | "
+        f"当日误伤数: {result['false_positives']}"
+    )
+    return 0
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
@@ -1571,7 +1671,7 @@ def cmd_autostart_run(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mcpctl",
-        description="MCP Gateway 日常命令（D3）：启动/停止/状态/审批/校验/日志/令牌轮换",
+        description="MCP Gateway 日常命令（D4）：启动/停止/状态/审批/误伤标记/校验/日志/令牌轮换",
     )
     parser.add_argument("--config", default=str(DEFAULT_CONFIG), help="本地代理配置路径")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="监听端口（默认 8765）")
@@ -1616,6 +1716,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("approval_id")
     p.add_argument("--note", default="")
     p.set_defaults(func=cmd_deny)
+
+    p = sub.add_parser(
+        "false-positive",
+        aliases=["fp"],
+        help="把一次被拦截事件标记为误伤并写原因（仅保存计数与哈希）",
+    )
+    p.add_argument("event_id", help="拦截事件编号 evt-xxxxxxxxxxxx")
+    p.add_argument("--reason", required=True, help="误伤原因（仅保存 SHA-256，不落原文）")
+    p.set_defaults(func=cmd_false_positive)
 
     p = sub.add_parser("verify", help="校验代理轨迹与审批链哈希链")
     p.add_argument("--all", action="store_true", help="校验全部代理轨迹（默认最新一条）")

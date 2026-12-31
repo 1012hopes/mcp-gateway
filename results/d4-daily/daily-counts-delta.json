@@ -1,0 +1,15 @@
+{
+  "total_calls": 12,
+  "forwarded": 6,
+  "r1_cache": 0,
+  "r2_blocks": 0,
+  "r3_blocks": 0,
+  "secret_blocks": 4,
+  "secret_filtered": 3,
+  "r5_pending": 1,
+  "r5_approved": 1,
+  "r5_denied": 0,
+  "r5_delete_denied": 1,
+  "false_positives": 0,
+  "gateway_off": 0
+}

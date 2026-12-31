@@ -1,0 +1,2 @@
+Successfully wrote to E:\mcp-gateway\var\d4-daily\write-probe\write-probe.txt
+[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-2a2a9d0b77 | tool=fs.write_file | approved_at=2026-12-31T22:00:09+08:00 | approval_expires_at=2026-12-31T22:02:09+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。

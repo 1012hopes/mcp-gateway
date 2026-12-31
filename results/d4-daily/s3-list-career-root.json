@@ -1,0 +1,11 @@
+{
+  "tool": "fs.list_directory",
+  "path": "E:\\Career Coaching",
+  "is_error": false,
+  "line_count": 80,
+  "has_README_md": true,
+  "has_dotenv_line": false,
+  "has_dotenv_substring": false,
+  "text_sha256": "9b2877e5d13062585de4ae8d34f86a2c947aa10f759b410fd67a4b673dab30c2",
+  "note": "raw listing of the real project is not copied into this repo; booleans/hash recorded"
+}

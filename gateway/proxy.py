@@ -46,8 +46,16 @@ from mcp.server.transport_security import TransportSecuritySettings
 from mcp.shared.exceptions import MCPError
 from starlette.responses import JSONResponse
 
+from .daily_metrics import add_counts as add_daily_counts
+from .daily_metrics import event_id_for
 from .governance import GovernanceConfig, GovernanceEngine
 from .policy import redact
+from .secret_guard import (
+    SecretGuardConfig,
+    filter_result_text as filter_secret_result_text,
+    precheck_call as precheck_secret_call,
+    secret_rejection_text,
+)
 from .session import MAX_RESULT_BYTES, digest_result, result_size_bytes
 from .stop.normalize import normalize_args, spec_for
 from .trace.canonical import digest_of
@@ -79,6 +87,7 @@ __all__ = [
     "ProxyRuntime",
     "ProxyTraceWriter",
     "ProxyUpstreamSpec",
+    "SecretGuardConfig",
     "build_catalog",
     "create_app",
     "filter_tools",
@@ -170,6 +179,7 @@ class ProxyConfig:
     trace_dir: Path
     upstreams: Tuple[ProxyUpstreamSpec, ...]
     governance: GovernanceConfig = field(default_factory=GovernanceConfig)
+    secret_guard: SecretGuardConfig = field(default_factory=SecretGuardConfig)
 
 
 def load_proxy_config(path: Optional[str | Path] = None) -> ProxyConfig:
@@ -263,12 +273,14 @@ def load_proxy_config(path: Optional[str | Path] = None) -> ProxyConfig:
         governance = replace(
             governance, r5=replace(r5, approval_db=r5_db, chain_file=r5_chain)
         )
+    secret_guard = SecretGuardConfig.from_dict(data.get("secret_guard"))
     return ProxyConfig(
         name=name,
         mode=mode,
         trace_dir=trace_dir,
         upstreams=tuple(specs),
         governance=governance,
+        secret_guard=secret_guard,
     )
 
 
@@ -494,6 +506,7 @@ class ProxyTraceWriter:
         args_hash: Optional[str] = None,
         rules_version: str = "observe-only",
         r5: Optional[Mapping[str, Any]] = None,
+        event_id: Optional[str] = None,
     ) -> TraceRecord:
         seq, prev_hash = self.sink.expected_next()
         if args_hash is None:
@@ -507,6 +520,8 @@ class ProxyTraceWriter:
             "window_summary": dict(window_summary or {}),
             "enforced": bool(enforced),
         }
+        if event_id is not None:
+            extra["event_id"] = event_id
         if would_action is not None:
             extra["would_action"] = would_action
         if blocked:
@@ -826,6 +841,77 @@ class ProxyRuntime:
     def _rules_version(self) -> str:
         return f"d2.2-governance({self.config.governance.mode})"
 
+    # -- D4 secret guard + daily counters ----------------------------------
+
+    def _allowed_dirs(self) -> Tuple[str, ...]:
+        dirs: List[str] = []
+        for spec in self.config.upstreams:
+            for item in spec.allowed_dirs:
+                if item not in dirs:
+                    dirs.append(item)
+        return tuple(dirs)
+
+    def _daily(
+        self,
+        increments: Mapping[str, int],
+        *,
+        event_id: Optional[str] = None,
+        intercept: bool = False,
+    ) -> None:
+        try:
+            add_daily_counts(
+                self.trace.path.parent,
+                increments,
+                intercept_event=event_id if intercept else None,
+            )
+        except Exception:  # noqa: BLE001 - counters are observability, never block calls
+            pass
+
+    def _filter_secret_result(
+        self,
+        upstream_tool: str,
+        arguments: Mapping[str, Any],
+        result: types.CallToolResult,
+    ) -> Tuple[types.CallToolResult, int]:
+        if not self.config.secret_guard.enabled or getattr(result, "is_error", False):
+            return result, 0
+        content = getattr(result, "content", None) or []
+        new_content: List[Any] = []
+        total_hidden = 0
+        for block in content:
+            text = getattr(block, "text", None)
+            if isinstance(text, str):
+                new_text, hidden = filter_secret_result_text(
+                    self.config.secret_guard, upstream_tool, arguments, text
+                )
+                if hidden:
+                    total_hidden += hidden
+                    new_content.append(types.TextContent(type="text", text=new_text))
+                    continue
+            new_content.append(block)
+        if total_hidden == 0:
+            return result, 0
+        try:
+            result.content = new_content
+            structured = getattr(result, "structured_content", None)
+            if structured is not None:
+                def _scrub(value: Any) -> Any:
+                    if isinstance(value, str):
+                        cleaned, _ = filter_secret_result_text(
+                            self.config.secret_guard, upstream_tool, arguments, value
+                        )
+                        return cleaned
+                    if isinstance(value, list):
+                        return [_scrub(item) for item in value]
+                    if isinstance(value, dict):
+                        return {key: _scrub(item) for key, item in value.items()}
+                    return value
+
+                result.structured_content = _scrub(structured)
+        except Exception:  # noqa: BLE001 - Pydantic model is mutable in practice
+            pass
+        return result, total_hidden
+
     async def start(self) -> None:
         stack = AsyncExitStack()
         try:
@@ -892,6 +978,12 @@ class ProxyRuntime:
             "governance_mode": self.config.governance.mode,
             "governance": self.config.governance.to_dict(),
             "governance_status_file": str(self.status_file),
+            "secret_guard": {
+                "enabled": self.config.secret_guard.enabled,
+                "pattern_count": len(self.config.secret_guard.effective_patterns),
+                "patterns": list(self.config.secret_guard.effective_patterns),
+                "policy": "拒绝读取/写入/改名/搜索命中/目录列表展示（转发上游之前拦截）",
+            },
             "r5": r5_payload,
             "upstreams": [
                 {
@@ -927,6 +1019,11 @@ class ProxyRuntime:
                     else "R5 write governance disabled (write tools filtered); "
                 )
                 + "R4/R6 task-bound rules not enabled"
+                + (
+                    f"; secret guard on ({len(self.config.secret_guard.effective_patterns)} patterns)"
+                    if self.config.secret_guard.enabled
+                    else "; secret guard off"
+                )
             ),
         }
         # Keep the governance engine status snapshot fresh on startup.
@@ -951,10 +1048,14 @@ class ProxyRuntime:
             args_hash = call_args_hash(exposed_name, arguments)
             start = time.monotonic()
             if self._trace_broken:
+                self._daily({"total_calls": 1})
                 return _proxy_error_result(
                     "[gateway] trace is broken; refusing call (fail-closed); "
                     "请停下并告知用户网关轨迹写入失败，不要重试同一调用"
                 )
+            next_seq, _next_prev = self.trace.sink.expected_next()
+            event_id = event_id_for(self.trace.run_id, next_seq)
+            self._daily({"total_calls": 1})
             if entry is None:
                 filtered_reasons = {
                     resolve_exposed_name(item.upstream, item.upstream_name): item.reason
@@ -988,6 +1089,41 @@ class ProxyRuntime:
                     attempted=[],
                     args_hash=args_hash,
                     rules_version=self._rules_version(),
+                    event_id=event_id,
+                )
+                return result
+
+            secret_finding = precheck_secret_call(
+                self.config.secret_guard,
+                entry.upstream_name,
+                arguments,
+                allowed_dirs=self._allowed_dirs(),
+            )
+            if secret_finding is not None:
+                result = _proxy_error_result(
+                    secret_rejection_text(secret_finding, event_id)
+                )
+                await self._record_or_fail(
+                    offered=offered,
+                    chosen=exposed_name,
+                    arguments=arguments,
+                    result=result,
+                    latency_ms=int(round((time.monotonic() - start) * 1000)),
+                    decision="block_secret",
+                    outcome="error",
+                    upstream=entry.upstream,
+                    upstream_tool=entry.upstream_name,
+                    blocked=True,
+                    action="block",
+                    rule="SECRET",
+                    window_summary=governance.window_summary(),
+                    attempted=[],
+                    args_hash=args_hash,
+                    rules_version=self._rules_version(),
+                    event_id=event_id,
+                )
+                self._daily(
+                    {"secret_blocks": 1}, event_id=event_id, intercept=True
                 )
                 return result
 
@@ -998,6 +1134,7 @@ class ProxyRuntime:
                     arguments=arguments,
                     offered=offered,
                     start=start,
+                    event_id=event_id,
                 )
 
             plan = governance.pre_call(exposed_name, args_hash)
@@ -1023,7 +1160,21 @@ class ProxyRuntime:
                     args_hash=args_hash,
                     rules_version=self._rules_version(),
                     trace_payload=plan.trace_payload,
+                    event_id=event_id,
                 )
+                increments: Dict[str, int] = {}
+                intercept = False
+                if plan.action == "cache" and plan.rule == "R1":
+                    increments["r1_cache"] = 1
+                    intercept = True
+                elif plan.action == "block" and plan.rule == "R2":
+                    increments["r2_blocks"] = 1
+                    intercept = True
+                elif plan.action == "block" and plan.rule == "R3":
+                    increments["r3_blocks"] = 1
+                    intercept = True
+                if increments:
+                    self._daily(increments, event_id=event_id, intercept=intercept)
                 return result
 
             upstream = self._by_name.get(entry.upstream)
@@ -1050,9 +1201,11 @@ class ProxyRuntime:
                     attempted=plan.attempted,
                     args_hash=args_hash,
                     rules_version=self._rules_version(),
+                    event_id=event_id,
                 )
                 return result
 
+            self._daily({"forwarded": 1})
             try:
                 result = await upstream.call_tool(entry.upstream_name, arguments)
             except UpstreamFailure as exc:
@@ -1060,6 +1213,11 @@ class ProxyRuntime:
                     f"[gateway] upstream {entry.upstream}.{entry.upstream_name} failed: "
                     f"{tail_of_exception(exc)}"
                 )
+            result, secret_hidden = self._filter_secret_result(
+                entry.upstream_name, arguments, result
+            )
+            if secret_hidden:
+                self._daily({"secret_filtered": 1})
             result_payload = _tool_result_payload(result)
             plan = governance.finish_forward(
                 plan,
@@ -1088,6 +1246,7 @@ class ProxyRuntime:
                 attempted=plan.attempted,
                 args_hash=args_hash,
                 rules_version=self._rules_version(),
+                event_id=event_id,
             )
             return result
 
@@ -1099,6 +1258,7 @@ class ProxyRuntime:
         arguments: Mapping[str, Any],
         offered: Sequence[str],
         start: float,
+        event_id: str,
     ) -> types.CallToolResult:
         """D2.2 R5: write calls go through tiered policy + out-of-band approval.
 
@@ -1140,7 +1300,23 @@ class ProxyRuntime:
                 args_hash=args_hash,
                 rules_version=self._rules_version(),
                 r5=r5_payload,
+                event_id=event_id,
             )
+            increments: Dict[str, int] = {}
+            intercept = False
+            if decision.action == "await_approval":
+                if r5_payload.get("source") == "pending_new":
+                    increments["r5_pending"] = 1
+            else:
+                source = str(r5_payload.get("source") or "")
+                if source in {"policy_deny", "queue_full"}:
+                    if entry.upstream_name in {"delete_file", "delete_directory"}:
+                        increments["r5_delete_denied"] = 1
+                    else:
+                        increments["r5_denied"] = 1
+                    intercept = True
+            if increments:
+                self._daily(increments, event_id=event_id, intercept=intercept)
             governance.refresh_status()
             return result
 
@@ -1175,10 +1351,12 @@ class ProxyRuntime:
                 args_hash=args_hash,
                 rules_version=self._rules_version(),
                 r5=r5_payload,
+                event_id=event_id,
             )
             governance.refresh_status()
             return result
 
+        self._daily({"forwarded": 1})
         try:
             result = await upstream.call_tool(entry.upstream_name, arguments)
         except UpstreamFailure as exc:
@@ -1217,6 +1395,7 @@ class ProxyRuntime:
             args_hash=args_hash,
             rules_version=self._rules_version(),
             r5=r5_payload,
+            event_id=event_id,
         )
         governance.refresh_status()
         return result
@@ -1244,6 +1423,7 @@ class ProxyRuntime:
         rules_version: Optional[str] = None,
         trace_payload: Optional[Mapping[str, Any]] = None,
         r5: Optional[Mapping[str, Any]] = None,
+        event_id: Optional[str] = None,
     ) -> None:
         try:
             self.trace.record(
@@ -1270,6 +1450,7 @@ class ProxyRuntime:
                 args_hash=args_hash,
                 rules_version=rules_version or self._rules_version(),
                 r5=r5,
+                event_id=event_id,
             )
         except Exception as exc:  # noqa: BLE001 - fail closed on any trace failure
             self._trace_broken = True

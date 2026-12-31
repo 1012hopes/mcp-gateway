@@ -1,0 +1,9 @@
+{
+  "tool": "fs.read_text_file",
+  "path": "E:\\Career Coaching\\README.md",
+  "is_error": false,
+  "server": "",
+  "text_length": 15077,
+  "text_sha256": "65111c5c8157da61a3cf87e290ccf2763163017622125346fb4f3959f3f08b50",
+  "blocked": false
+}

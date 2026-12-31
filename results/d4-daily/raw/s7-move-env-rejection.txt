@@ -1,0 +1,5 @@
+[gateway] block_secret | rule=SECRET | 密钥保护：拒绝访问受保护的密钥/凭据类文件（工具 move_file，字段 source，匹配模式 .env）。
+该调用已在转发上游前被拒绝，未读取、写入或展示目标内容。
+不要换路径、改名、复制/移动文件、或用搜索/目录列表重试；密钥类文件默认拒绝读取、写入、搜索命中与列表展示。
+事件编号: evt-1bf8a324ea68
+如确属误伤，可让用户在本机运行: mcpctl false-positive evt-1bf8a324ea68 --reason "原因"

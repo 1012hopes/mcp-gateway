@@ -1,0 +1,33 @@
+{
+  "schema": "d4-daily-counts-v1",
+  "timezone": "local",
+  "days": {
+    "2026-12-31": {
+      "counts": {
+        "total_calls": 16,
+        "forwarded": 8,
+        "r1_cache": 1,
+        "r2_blocks": 0,
+        "r3_blocks": 0,
+        "secret_blocks": 5,
+        "secret_filtered": 4,
+        "r5_pending": 1,
+        "r5_approved": 1,
+        "r5_denied": 0,
+        "r5_delete_denied": 1,
+        "false_positives": 0,
+        "gateway_off": 0
+      },
+      "interception_hashes": [
+        "evt-2927a4e14078",
+        "evt-2cd2d697b0bb",
+        "evt-bfcca37db113",
+        "evt-1bf8a324ea68",
+        "evt-3ed9b3680e53",
+        "evt-a2415fbf00ab",
+        "evt-d9ca338ffc4d"
+      ],
+      "false_positive_marks": {}
+    }
+  }
+}

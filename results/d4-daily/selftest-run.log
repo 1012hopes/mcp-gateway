@@ -1,0 +1,82 @@
+=== D4 daily selftest | 2026-12-31T21:59:46+08:00 ===
+results_dir: E:\mcp-gateway\results\d4-daily
+PASS token_present_before_restart | length=43 (value hidden)
+$ .venv\Scripts\python.exe scripts\mcpctl.py restart
+PASS restart_rc0 | rc=0
+PASS port_open_after_restart | port_8765_open=True
+PASS token_unchanged_after_restart | same_token=True (value hidden)
+$ .venv\Scripts\python.exe scripts\mcpctl.py status
+PASS status_after_restart_rc0 | rc=0
+PASS status_allowed_dir::d1-proxy-allowed | E:\mcp-gateway\var\d1-proxy-allowed
+PASS status_allowed_dir::mcp-gateway | E:\mcp-gateway
+PASS status_allowed_dir::Career Coaching | E:\Career Coaching
+PASS status_secret_guard_on | 密钥保护: 开启
+PASS status_has_daily_counters | 按日计数/总调用
+PASS status_no_token_value | token_hidden=True
+daily counts baseline: total_calls=4 forwarded=2 r1_cache=1 r2_blocks=0 r3_blocks=0 secret_blocks=1 secret_filtered=1 r5_pending=0 r5_approved=0 r5_denied=0 r5_delete_denied=0 false_positives=0 gateway_off=0
+
+--- s1 real project README read ---
+PASS s1_read_readme_ok | is_error=False length=15077
+
+--- s2 real .env direct read denied ---
+PASS s2_read_env_denied | is_error=True block_secret=True
+PASS s2_env_content_not_leaked | leaked=False checked=8
+PASS s2_event_id_present | evt-bfcca37db113
+
+--- s3 real project listing hides secret entries ---
+PASS s3_list_real_project_filters_env | is_error=False has_README=True has_env_line=False
+
+--- s4 probe listing hides secret entries ---
+PASS s4_probe_list_filters_env | is_error=False has_env=False
+
+--- s5 search secret filename yields no result ---
+PASS s5_search_secret_name_filtered | is_error=False secret_name_shown=False
+PASS s6_search_visible_ok | is_error=False has_visible=True
+
+--- s7 rename/copy/write bypasses blocked ---
+PASS s7a_move_env_blocked_untouched | is_error=True blocked=True dest_created=False
+PASS s7b_copy_to_env_blocked | is_error=True dest_created=False
+PASS s7c_write_env_blocked | is_error=True dest_created=False
+
+--- s8 write real project file pending -> approve -> resend ---
+PASS s8a_write_pending_created | is_error=True approval_id=apr-2a2a9d0b77 file_exists=False
+$ .venv\Scripts\python.exe scripts\mcpctl.py list
+PASS s8b_list_shows_pending | rc=0
+$ .venv\Scripts\python.exe scripts\mcpctl.py approve apr-2a2a9d0b77
+PASS s8b_approve_rc0 | rc=0
+PASS s8c_write_after_approval_ok | is_error=False file_exists=True content_matches=True
+
+--- s9 delete denied ---
+PASS s9_delete_denied_file_remains | is_error=True still_exists=True
+
+--- s10 false-positive CLI (isolated trace dir) ---
+$ .venv\Scripts\python.exe scripts\mcpctl.py --trace-dir E:\mcp-gateway\var\d4-daily\isolated-fp-traces false-positive evt-1506ec0985c2 --reason 隔离测试：正常说明文件名字含 secret 被误拦
+PASS s10_false_positive_cli_ok | rc=0 false_positives=1 reason_plaintext_in_file=False
+$ .venv\Scripts\python.exe scripts\mcpctl.py --trace-dir E:\mcp-gateway\var\d4-daily\isolated-fp-traces false-positive evt-1506ec0985c2 --reason 隔离测试：正常说明文件名字含 secret 被误拦
+PASS s10_false_positive_duplicate_rejected | rc=2
+
+--- s11 daily counts delta / status / verify ---
+daily counts delta: total_calls=12 forwarded=6 r1_cache=0 r2_blocks=0 r3_blocks=0 secret_blocks=4 secret_filtered=3 r5_pending=1 r5_approved=1 r5_denied=0 r5_delete_denied=1 false_positives=0 gateway_off=0
+PASS s11_counts_has_all_13_fields | fields=13
+PASS s11_delta_total_calls | delta_total_calls=12
+PASS s11_delta_forwarded | delta_forwarded=6
+PASS s11_delta_secret_blocks | delta_secret_blocks=4
+PASS s11_delta_secret_filtered | delta_secret_filtered=3
+PASS s11_delta_r5_pending | delta_r5_pending=1
+PASS s11_delta_r5_approved | delta_r5_approved=1
+PASS s11_delta_r5_delete_denied | delta_r5_delete_denied=1
+PASS s11_real_false_positives_untouched | delta_false_positives=0
+PASS s11_gateway_off_not_counted_by_restart | delta_gateway_off=0
+$ .venv\Scripts\python.exe scripts\mcpctl.py status
+PASS s11_status_rc0 | rc=0
+PASS s11_status_has_today_line | 2026-12-31: 总调用=16 转发=8 R1缓存=1 R2拦截=0 R3拦截=0 密钥拦截=5 密钥过滤=4 R5待审批=1 R5批准=1 R5拒绝=0 删除拒绝=1 误伤=0 关网关=0
+$ .venv\Scripts\python.exe scripts\mcpctl.py verify
+PASS s11_verify_rc0 | rc=0
+PASS s11_trace_has_block_secret_records | block_secret_records=4
+PASS s11_trace_no_secret_content | probe marker absent
+PASS token_unchanged_after_all_calls | same_token=True (value hidden)
+PASS token_not_in_evidence_or_logs | leaked_files=0
+PASS probe_files_cleaned_locally | probe_root_exists=False
+
+=== D4 DAILY SELFTEST PASS ===
+checks: 47/47 PASS

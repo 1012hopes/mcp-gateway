@@ -1,0 +1,11 @@
+{
+  "tool": "fs.read_text_file",
+  "path": "E:\\Career Coaching\\.env",
+  "is_error": true,
+  "contains_block_secret": true,
+  "contains_secret_protection": true,
+  "contains_no_retry_hint": true,
+  "event_id": "evt-bfcca37db113",
+  "content_leaked": false,
+  "env_candidate_values_checked": 8
+}

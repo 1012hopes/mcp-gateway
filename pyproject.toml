@@ -17,6 +17,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
+[project.scripts]
+mcpctl = "gateway.ctl:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

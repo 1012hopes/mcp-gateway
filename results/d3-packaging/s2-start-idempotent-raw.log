@@ -1,0 +1,11 @@
+$ mcpctl start  (rc=0)
+STDOUT:
+MCP Gateway 已在运行（幂等：不重复启动）。
+  PID: 37228 | 地址: http://127.0.0.1:8782/mcp
+  启动时间: 2026-12-31T20:57:51+08:00
+  令牌文件: E:\mcp-gateway\var\d3-selftest\token\.d3-token（持久化，重启不换）
+CHECK PASS second start rc=0 :: rc=0
+CHECK PASS second start says already running
+CHECK PASS second start says no duplicate launch
+CHECK PASS pid and listen_pid unchanged (no second process) :: pid=37228 listen_pid=5444
+CHECK PASS port still answered

@@ -1,0 +1,20 @@
+{
+  "schema": "mcpctl-state-v1",
+  "pid": 2356,
+  "listen_pid": 24332,
+  "port": 8782,
+  "host": "127.0.0.1",
+  "url": "http://127.0.0.1:8782/mcp",
+  "config": "E:\\mcp-gateway\\var\\d3-selftest\\config\\local.d1-proxy.json",
+  "token_file": "E:\\mcp-gateway\\var\\d3-selftest\\token\\.d3-token",
+  "trace_dir": "E:\\mcp-gateway\\var\\d3-selftest\\traces",
+  "state_dir": "E:\\mcp-gateway\\var\\d3-selftest\\state",
+  "stdout_log": "E:\\mcp-gateway\\var\\d3-selftest\\state\\logs\\server-stdout.log",
+  "stderr_log": "E:\\mcp-gateway\\var\\d3-selftest\\state\\logs\\server-stderr.log",
+  "started_at": "2026-12-31T20:59:00+08:00",
+  "started_epoch": 1798721940.8175313,
+  "governance_mode": "enforce",
+  "allowed_dirs": [
+    "E:\\mcp-gateway\\var\\d3-selftest\\allowed"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "scenario": "s2-start-idempotent",
+  "title": "start 幂等：已运行不重复起",
+  "pass": true,
+  "checks": [
+    {
+      "check": "second start rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "second start says already running",
+      "pass": true
+    },
+    {
+      "check": "second start says no duplicate launch",
+      "pass": true
+    },
+    {
+      "check": "pid and listen_pid unchanged (no second process)",
+      "pass": true,
+      "detail": "pid=37228 listen_pid=5444"
+    },
+    {
+      "check": "port still answered",
+      "pass": true
+    }
+  ],
+  "data": {
+    "pid_before": 37228,
+    "pid_after": 37228,
+    "listen_pid_before": 5444,
+    "listen_pid_after": 5444,
+    "same_instance": true
+  }
+}

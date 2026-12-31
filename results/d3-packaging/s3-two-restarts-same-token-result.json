@@ -1,0 +1,83 @@
+{
+  "scenario": "s3-two-restarts-same-token",
+  "title": "重启两次令牌不变：同令牌同连接器继续调用成功；stop 后端口释放",
+  "pass": true,
+  "checks": [
+    {
+      "check": "restart #1 rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "restart #1 token unchanged",
+      "pass": true
+    },
+    {
+      "check": "restart #1 reuses token (output)",
+      "pass": true
+    },
+    {
+      "check": "restart #1 new server pid",
+      "pass": true,
+      "detail": "pid 37228 -> 16848"
+    },
+    {
+      "check": "same token call succeeds after restart #1 (connector not rebuilt)",
+      "pass": true
+    },
+    {
+      "check": "stop rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "stop output says 已停止",
+      "pass": true
+    },
+    {
+      "check": "port released after stop",
+      "pass": true
+    },
+    {
+      "check": "state file removed after stop",
+      "pass": true
+    },
+    {
+      "check": "start after stop rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "restart #2 (stop->start) token unchanged",
+      "pass": true
+    },
+    {
+      "check": "restart #2 new server pid",
+      "pass": true,
+      "detail": "pid 16848 -> 28360"
+    },
+    {
+      "check": "same token call succeeds after restart #2",
+      "pass": true
+    }
+  ],
+  "data": {
+    "port_released_after_stop": true,
+    "restarts": 2,
+    "token_length": 43,
+    "token_unchanged_across_two_restarts": true,
+    "connector_rebuilt": false,
+    "connector_header_unchanged": true,
+    "same_token_calls": [
+      {
+        "after": "restart_1",
+        "ok": true
+      },
+      {
+        "after": "restart_2_stop_start",
+        "ok": true
+      }
+    ],
+    "all_same_token_calls_ok": true
+  }
+}

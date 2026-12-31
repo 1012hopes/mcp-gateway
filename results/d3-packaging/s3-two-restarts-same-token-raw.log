@@ -1,0 +1,42 @@
+$ mcpctl restart  (rc=0)
+STDOUT:
+正在重启 MCP Gateway...
+MCP Gateway 已停止（PID 37228, 5444），端口 127.0.0.1:8782 已释放。
+MCP Gateway 已启动
+  PID: 16848 (listener 35580) | 地址: http://127.0.0.1:8782/mcp
+  配置: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d3-selftest\allowed
+  令牌: 沿用已有持久令牌 E:\mcp-gateway\var\d3-selftest\token\.d3-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 同令牌继续可用，无需重建。
+  日志目录: E:\mcp-gateway\var\d3-selftest\state\logs
+CHECK PASS restart #1 rc=0 :: rc=0
+CHECK PASS restart #1 token unchanged
+CHECK PASS restart #1 reuses token (output)
+CHECK PASS restart #1 new server pid :: pid 37228 -> 16848
+MCP CALL [after-restart-1-read] tool=fs.read_text_file args_keys=['path'] is_error=False text_len=25
+TEXT: D3 持久令牌跨重启读取成功 hello-d3
+
+CHECK PASS same token call succeeds after restart #1 (connector not rebuilt)
+$ mcpctl stop  (rc=0)
+STDOUT:
+MCP Gateway 已停止（PID 16848, 35580），端口 127.0.0.1:8782 已释放。
+CHECK PASS stop rc=0 :: rc=0
+CHECK PASS stop output says 已停止
+CHECK PASS port released after stop
+CHECK PASS state file removed after stop
+$ mcpctl start  (rc=0)
+STDOUT:
+MCP Gateway 已启动
+  PID: 28360 (listener 9296) | 地址: http://127.0.0.1:8782/mcp
+  配置: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d3-selftest\allowed
+  令牌: 沿用已有持久令牌 E:\mcp-gateway\var\d3-selftest\token\.d3-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 同令牌继续可用，无需重建。
+  日志目录: E:\mcp-gateway\var\d3-selftest\state\logs
+CHECK PASS start after stop rc=0 :: rc=0
+CHECK PASS restart #2 (stop->start) token unchanged
+CHECK PASS restart #2 new server pid :: pid 16848 -> 28360
+MCP CALL [after-restart-2-read] tool=fs.read_text_file args_keys=['path'] is_error=False text_len=25
+TEXT: D3 持久令牌跨重启读取成功 hello-d3
+
+CHECK PASS same token call succeeds after restart #2

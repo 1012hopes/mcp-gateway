@@ -1,0 +1,48 @@
+
+=== 2026-12-31T20:57:47+08:00 mcpctl start ===
+INFO:     Started server process [5444]
+INFO:     Waiting for application startup.
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\var\\d3-selftest\\allowed' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8782 (Press CTRL+C to quit)
+
+=== 2026-12-31T20:58:00+08:00 mcpctl start ===
+INFO:     Started server process [35580]
+INFO:     Waiting for application startup.
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\var\\d3-selftest\\allowed' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8782 (Press CTRL+C to quit)
+
+=== 2026-12-31T20:58:14+08:00 mcpctl start ===
+INFO:     Started server process [9296]
+INFO:     Waiting for application startup.
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\var\\d3-selftest\\allowed' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8782 (Press CTRL+C to quit)
+
+=== 2026-12-31T20:58:53+08:00 mcpctl start ===
+INFO:     Started server process [24332]
+INFO:     Waiting for application startup.
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+Client does not support MCP Roots, using allowed directories set from server args: [ 'E:\\mcp-gateway\\var\\d3-selftest\\allowed' ]
+Effective allowed directories (from the command line):
+  E:\mcp-gateway\var\d3-selftest\allowed
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8782 (Press CTRL+C to quit)

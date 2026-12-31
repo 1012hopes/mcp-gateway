@@ -1,0 +1,30 @@
+$ mcpctl status  (rc=0)
+STDOUT:
+MCP Gateway 日常状态（D3）
+运行状态: 运行中（mcpctl 托管） | pid=28360 listen_pid=9296 | 地址 http://127.0.0.1:8782/mcp | 启动于 2026-12-31T20:58:18+08:00
+          健康检查: 通过（端口可连）
+配置: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json | 治理模式: enforce | 规则: R1=on, R2=on, R3=on, R5=on
+允许目录: E:\mcp-gateway\var\d3-selftest\allowed
+令牌: 持久化文件 E:\mcp-gateway\var\d3-selftest\token\.d3-token | 存在 | 权限: 已收紧（仅当前用户，1 条 ACE） | 修改时间: 2026-12-31T20:57:47+08:00（重启复用不换，值不显示）
+规则命中: R1=0 R2=0 R3=0 | 动作计数: forward=1 cache=0 block=0 | 快照: 2026-12-31T20:58:19+08:00 (enforce)
+待审批: 0 条 | 审批队列计数: pending=0 approved=0 denied=0 consumed=0 expired=0 total=0
+轨迹校验: 最新代理轨迹 proxy-20261231T125817Z-b0649b48.jsonl PASS (records=1) | 审批链 尚无审批链 | 轨迹目录: E:\mcp-gateway\var\d3-selftest\traces
+开机自启: 未注册（任务 MCPGatewayDaily；默认不自动开启，仅显式运行 mcpctl autostart install 才注册）
+日志: E:\mcp-gateway\var\d3-selftest\state\logs（mcpctl logs 查看 stdout/stderr/autostart 日志）
+CHECK PASS status rc=0 :: rc=0
+CHECK PASS status contains running :: '运行状态: 运行中'
+CHECK PASS status contains health :: '健康检查: 通过'
+CHECK PASS status contains mode :: '治理模式: enforce'
+CHECK PASS status contains rules :: '规则: R1=on, R2=on, R3=on, R5=on'
+CHECK PASS status contains rule_hits :: '规则命中: R1='
+CHECK PASS status contains pending :: '待审批:'
+CHECK PASS status contains allowed :: '允许目录: E:\\mcp-gateway\\var\\d3-selftest\\allowed'
+CHECK PASS status contains token :: '令牌: 持久化文件'
+CHECK PASS status contains token_persist :: '重启复用不换'
+CHECK PASS status contains trace_verify :: '轨迹校验: 最新代理轨迹'
+CHECK PASS status contains chain_verify :: '审批链'
+CHECK PASS status contains autostart :: '开机自启: 未注册'
+CHECK PASS status contains logs :: '日志:'
+CHECK PASS status shows trace PASS
+CHECK PASS token value not in status output
+CHECK PASS one-screen output <= 30 lines :: lines=11

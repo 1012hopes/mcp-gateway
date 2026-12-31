@@ -1,0 +1,23 @@
+$ mcpctl start  (rc=0)
+STDOUT:
+MCP Gateway 已启动
+  PID: 37228 (listener 5444) | 地址: http://127.0.0.1:8782/mcp
+  配置: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d3-selftest\allowed
+  令牌: 首次生成并保存到 E:\mcp-gateway\var\d3-selftest\token\.d3-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 只需创建一次（URL + Authorization: Bearer <令牌>），以后重启无需重建。
+  复制到剪贴板: Set-Clipboard -Value "Bearer $((Get-Content -Raw 'E:\mcp-gateway\var\d3-selftest\token\.d3-token').Trim())"
+  日志目录: E:\mcp-gateway\var\d3-selftest\state\logs
+CHECK PASS first start rc=0 :: rc=0
+CHECK PASS first start reports token created
+CHECK PASS first start reports tightened permissions
+CHECK PASS persistent token file exists with >=32 chars
+CHECK PASS token value not in start output
+CHECK PASS token value not in stderr
+CHECK PASS token file permission tightened :: 已收紧（仅当前用户，1 条 ACE）
+CHECK PASS port is open after start
+CHECK PASS state file has pid/listen_pid
+MCP CALL [first-call-read] tool=fs.read_text_file args_keys=['path'] is_error=False text_len=25
+TEXT: D3 持久令牌跨重启读取成功 hello-d3
+
+CHECK PASS same-token MCP read succeeds after first start

@@ -1,0 +1,588 @@
+{
+  "all_passed": true,
+  "port": 8782,
+  "scenarios": [
+    {
+      "scenario": "s0-config-wizard",
+      "title": "配置向导：首次交互生成，示例配置一致，已有配置不覆盖",
+      "pass": true,
+      "checks": [
+        {
+          "check": "wizard rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "wizard created local config",
+          "pass": true
+        },
+        {
+          "check": "wizard document equals example config shape",
+          "pass": true
+        },
+        {
+          "check": "wizard config passes load_proxy_config",
+          "pass": true
+        },
+        {
+          "check": "second wizard rc=0 and does not overwrite",
+          "pass": true
+        },
+        {
+          "check": "second wizard output says 不覆盖",
+          "pass": true
+        }
+      ],
+      "data": {
+        "config_path": "E:\\mcp-gateway\\var\\d3-selftest\\config\\local.d1-proxy.json",
+        "matches_example_shape": true,
+        "not_overwritten_sha_equal": true
+      }
+    },
+    {
+      "scenario": "s1-first-start-persistent-token",
+      "title": "首次启动：生成持久令牌并收紧权限，同令牌首次调用成功",
+      "pass": true,
+      "checks": [
+        {
+          "check": "first start rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "first start reports token created",
+          "pass": true
+        },
+        {
+          "check": "first start reports tightened permissions",
+          "pass": true
+        },
+        {
+          "check": "persistent token file exists with >=32 chars",
+          "pass": true
+        },
+        {
+          "check": "token value not in start output",
+          "pass": true
+        },
+        {
+          "check": "token value not in stderr",
+          "pass": true
+        },
+        {
+          "check": "token file permission tightened",
+          "pass": true,
+          "detail": "已收紧（仅当前用户，1 条 ACE）"
+        },
+        {
+          "check": "port is open after start",
+          "pass": true
+        },
+        {
+          "check": "state file has pid/listen_pid",
+          "pass": true
+        },
+        {
+          "check": "same-token MCP read succeeds after first start",
+          "pass": true
+        }
+      ],
+      "data": {
+        "token_length": 43,
+        "token_created": true,
+        "permission_summary": "已收紧（仅当前用户，1 条 ACE）",
+        "state_pid": 37228,
+        "state_listen_pid": 5444,
+        "first_call_ok": true,
+        "connector_created_once": true
+      }
+    },
+    {
+      "scenario": "s2-start-idempotent",
+      "title": "start 幂等：已运行不重复起",
+      "pass": true,
+      "checks": [
+        {
+          "check": "second start rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "second start says already running",
+          "pass": true
+        },
+        {
+          "check": "second start says no duplicate launch",
+          "pass": true
+        },
+        {
+          "check": "pid and listen_pid unchanged (no second process)",
+          "pass": true,
+          "detail": "pid=37228 listen_pid=5444"
+        },
+        {
+          "check": "port still answered",
+          "pass": true
+        }
+      ],
+      "data": {
+        "pid_before": 37228,
+        "pid_after": 37228,
+        "listen_pid_before": 5444,
+        "listen_pid_after": 5444,
+        "same_instance": true
+      }
+    },
+    {
+      "scenario": "s3-two-restarts-same-token",
+      "title": "重启两次令牌不变：同令牌同连接器继续调用成功；stop 后端口释放",
+      "pass": true,
+      "checks": [
+        {
+          "check": "restart #1 rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "restart #1 token unchanged",
+          "pass": true
+        },
+        {
+          "check": "restart #1 reuses token (output)",
+          "pass": true
+        },
+        {
+          "check": "restart #1 new server pid",
+          "pass": true,
+          "detail": "pid 37228 -> 16848"
+        },
+        {
+          "check": "same token call succeeds after restart #1 (connector not rebuilt)",
+          "pass": true
+        },
+        {
+          "check": "stop rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "stop output says 已停止",
+          "pass": true
+        },
+        {
+          "check": "port released after stop",
+          "pass": true
+        },
+        {
+          "check": "state file removed after stop",
+          "pass": true
+        },
+        {
+          "check": "start after stop rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "restart #2 (stop->start) token unchanged",
+          "pass": true
+        },
+        {
+          "check": "restart #2 new server pid",
+          "pass": true,
+          "detail": "pid 16848 -> 28360"
+        },
+        {
+          "check": "same token call succeeds after restart #2",
+          "pass": true
+        }
+      ],
+      "data": {
+        "port_released_after_stop": true,
+        "restarts": 2,
+        "token_length": 43,
+        "token_unchanged_across_two_restarts": true,
+        "connector_rebuilt": false,
+        "connector_header_unchanged": true,
+        "same_token_calls": [
+          {
+            "after": "restart_1",
+            "ok": true
+          },
+          {
+            "after": "restart_2_stop_start",
+            "ok": true
+          }
+        ],
+        "all_same_token_calls_ok": true
+      }
+    },
+    {
+      "scenario": "s4-status-complete",
+      "title": "status 一屏完整：运行/模式/规则命中/待审批/允许目录/轨迹校验",
+      "pass": true,
+      "checks": [
+        {
+          "check": "status rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "status contains running",
+          "pass": true,
+          "detail": "'运行状态: 运行中'"
+        },
+        {
+          "check": "status contains health",
+          "pass": true,
+          "detail": "'健康检查: 通过'"
+        },
+        {
+          "check": "status contains mode",
+          "pass": true,
+          "detail": "'治理模式: enforce'"
+        },
+        {
+          "check": "status contains rules",
+          "pass": true,
+          "detail": "'规则: R1=on, R2=on, R3=on, R5=on'"
+        },
+        {
+          "check": "status contains rule_hits",
+          "pass": true,
+          "detail": "'规则命中: R1='"
+        },
+        {
+          "check": "status contains pending",
+          "pass": true,
+          "detail": "'待审批:'"
+        },
+        {
+          "check": "status contains allowed",
+          "pass": true,
+          "detail": "'允许目录: E:\\\\mcp-gateway\\\\var\\\\d3-selftest\\\\allowed'"
+        },
+        {
+          "check": "status contains token",
+          "pass": true,
+          "detail": "'令牌: 持久化文件'"
+        },
+        {
+          "check": "status contains token_persist",
+          "pass": true,
+          "detail": "'重启复用不换'"
+        },
+        {
+          "check": "status contains trace_verify",
+          "pass": true,
+          "detail": "'轨迹校验: 最新代理轨迹'"
+        },
+        {
+          "check": "status contains chain_verify",
+          "pass": true,
+          "detail": "'审批链'"
+        },
+        {
+          "check": "status contains autostart",
+          "pass": true,
+          "detail": "'开机自启: 未注册'"
+        },
+        {
+          "check": "status contains logs",
+          "pass": true,
+          "detail": "'日志:'"
+        },
+        {
+          "check": "status shows trace PASS",
+          "pass": true
+        },
+        {
+          "check": "token value not in status output",
+          "pass": true
+        },
+        {
+          "check": "one-screen output <= 30 lines",
+          "pass": true,
+          "detail": "lines=11"
+        }
+      ],
+      "data": {
+        "line_count": 11,
+        "sections_present": [
+          "running",
+          "health",
+          "mode",
+          "rules",
+          "rule_hits",
+          "pending",
+          "allowed",
+          "token",
+          "token_persist",
+          "trace_verify",
+          "chain_verify",
+          "autostart",
+          "logs"
+        ]
+      }
+    },
+    {
+      "scenario": "s5-port-conflict-diagnosis",
+      "title": "端口占用：可读诊断，不启动新实例、不改令牌",
+      "pass": true,
+      "checks": [
+        {
+          "check": "port conflict start rc!=0",
+          "pass": true,
+          "detail": "rc=1"
+        },
+        {
+          "check": "diagnosis mentions 端口占用 and port",
+          "pass": true
+        },
+        {
+          "check": "diagnosis says not started",
+          "pass": true
+        },
+        {
+          "check": "diagnosis gives readable next steps",
+          "pass": true
+        },
+        {
+          "check": "conflict did not write state",
+          "pass": true
+        },
+        {
+          "check": "conflict did not touch token",
+          "pass": true
+        }
+      ],
+      "data": {
+        "conflict_port": 63307,
+        "rc": 1
+      }
+    },
+    {
+      "scenario": "s6-approval-cli-verify-logs",
+      "title": "统一入口审批：list/status/approve/deny/verify/logs 全链路",
+      "pass": true,
+      "checks": [
+        {
+          "check": "write #1 awaits approval",
+          "pass": true
+        },
+        {
+          "check": "write #1 not executed",
+          "pass": true
+        },
+        {
+          "check": "mcpctl list rc=0",
+          "pass": true
+        },
+        {
+          "check": "list shows pending approval id",
+          "pass": true
+        },
+        {
+          "check": "status shows 1 pending approval",
+          "pass": true
+        },
+        {
+          "check": "mcpctl approve rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "approved resend executes and writes file",
+          "pass": true
+        },
+        {
+          "check": "write #2 awaits approval",
+          "pass": true
+        },
+        {
+          "check": "write #2 gets a different approval id",
+          "pass": true
+        },
+        {
+          "check": "mcpctl deny rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "denied resend stays denied and writes nothing",
+          "pass": true
+        },
+        {
+          "check": "mcpctl verify rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "verify passes approval chain and proxy trace",
+          "pass": true
+        },
+        {
+          "check": "mcpctl logs rc=0",
+          "pass": true
+        },
+        {
+          "check": "logs shows server stdout/stderr and autostart sections",
+          "pass": true
+        },
+        {
+          "check": "logs output has no token value",
+          "pass": true
+        },
+        {
+          "check": "final status shows approvals, chain PASS and trace PASS",
+          "pass": true
+        }
+      ],
+      "data": {
+        "approve_id": "apr-e640e611e2",
+        "deny_id": "apr-f9ee323909",
+        "approved_file_written": true,
+        "denied_file_absent": true,
+        "verify_rc": 0,
+        "logs_rc": 0
+      }
+    },
+    {
+      "scenario": "s7-rotate-token-rejects-old",
+      "title": "令牌轮换：旧令牌被拒 401、新令牌可用、打印豆包连接器重建提醒且不泄露令牌",
+      "pass": true,
+      "checks": [
+        {
+          "check": "rotate-token rc=0",
+          "pass": true,
+          "detail": "rc=0"
+        },
+        {
+          "check": "token value changed",
+          "pass": true
+        },
+        {
+          "check": "output has connector rebuild reminder",
+          "pass": true
+        },
+        {
+          "check": "output explains old token invalid and new header",
+          "pass": true
+        },
+        {
+          "check": "output never contains old token",
+          "pass": true
+        },
+        {
+          "check": "output never contains new token",
+          "pass": true
+        },
+        {
+          "check": "token permissions still tightened",
+          "pass": true
+        },
+        {
+          "check": "old token rejected with HTTP 401",
+          "pass": true,
+          "detail": "http_status=401"
+        },
+        {
+          "check": "new token works immediately via MCP",
+          "pass": true
+        },
+        {
+          "check": "server restarted with new pid after rotation",
+          "pass": true,
+          "detail": "pid 28360 -> 2356"
+        },
+        {
+          "check": "port open after rotation restart",
+          "pass": true
+        }
+      ],
+      "data": {
+        "old_token_http_status": 401,
+        "new_token_mcp_ok": true,
+        "token_changed": true,
+        "reminder_printed": true,
+        "old_pid": 28360,
+        "new_pid": 2356
+      }
+    },
+    {
+      "scenario": "s8-autostart-opt-in-and-failure-log",
+      "title": "开机自启默认关闭（未注册），自启失败有日志可查",
+      "pass": true,
+      "checks": [
+        {
+          "check": "autostart status rc=0",
+          "pass": true
+        },
+        {
+          "check": "autostart is not registered by default",
+          "pass": true
+        },
+        {
+          "check": "autostart status mentions explicit install only",
+          "pass": true
+        },
+        {
+          "check": "autostart uninstall when absent is idempotent",
+          "pass": true
+        },
+        {
+          "check": "autostart-run returns nonzero on failure",
+          "pass": true,
+          "detail": "rc=2"
+        },
+        {
+          "check": "autostart failure log exists",
+          "pass": true
+        },
+        {
+          "check": "autostart-run log records failure output and exit code",
+          "pass": true
+        },
+        {
+          "check": "mcpctl logs exposes autostart failure log",
+          "pass": true
+        },
+        {
+          "check": "autostart install was never invoked (task list untouched)",
+          "pass": true
+        }
+      ],
+      "data": {
+        "registered_by_default": false,
+        "failure_log_path": "E:\\mcp-gateway\\var\\d3-selftest\\state-autostart\\logs\\autostart-run.log",
+        "failure_log_exit": 2
+      }
+    },
+    {
+      "scenario": "s9-token-non-leak-scan",
+      "title": "令牌值不进入日志、轨迹、状态与回报证据",
+      "pass": true,
+      "checks": [
+        {
+          "check": "selftest tracked two distinct tokens (initial + rotated)",
+          "pass": true,
+          "detail": "count=2"
+        },
+        {
+          "check": "token value absent from work logs/traces/state",
+          "pass": true,
+          "detail": "hits=[]"
+        },
+        {
+          "check": "token value absent from results/d3-packaging evidence",
+          "pass": true,
+          "detail": "hits=[]"
+        }
+      ],
+      "data": {
+        "tokens_tracked": 2,
+        "work_dir_hits": 0,
+        "results_hits": 0
+      }
+    }
+  ]
+}

@@ -3,7 +3,9 @@
 Scope stays isolated from the task-bound termination-control gateway:
 
 * one local Streamable HTTP endpoint (``127.0.0.1:8765/mcp``) with the same
-  per-startup Bearer token / Origin / Host checks as the D1 probe;
+  persistent Bearer token (D3: generated once into a gitignored file and
+  reused across restarts; rotate explicitly with ``mcpctl rotate-token``) /
+  Origin / Host checks as the D1 probe;
 * upstream servers are declared in a local JSON config; the filesystem upstream
   is the official ``@modelcontextprotocol/server-filesystem@2.6.0`` (without
   ``--read-only`` since D2.2: write tools are governed by R5 instead of hidden);
@@ -27,6 +29,7 @@ import json
 import os
 import re
 import secrets
+import subprocess
 import sys
 import time
 import uuid
@@ -80,8 +83,13 @@ __all__ = [
     "create_app",
     "filter_tools",
     "generate_token",
+    "load_or_create_token",
     "load_proxy_config",
+    "read_token",
     "resolve_exposed_name",
+    "tighten_token_permissions",
+    "token_file_permission_summary",
+    "write_token",
 ]
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -548,15 +556,144 @@ class ProxyTraceWriter:
 # ---------------------------------------------------------------------------
 
 
-def generate_token(token_file: Path = DEFAULT_TOKEN_FILE) -> str:
-    """Generate a fresh random token on every startup; never print it."""
-    token = secrets.token_urlsafe(32)
-    token_file.parent.mkdir(parents=True, exist_ok=True)
-    token_file.write_text(token + "\n", encoding="utf-8")
+TOKEN_MIN_LENGTH = 32
+
+
+def _token_user_account() -> str:
+    domain = os.environ.get("USERDOMAIN", "").strip()
+    user = os.environ.get("USERNAME", "").strip()
+    if user and domain:
+        return f"{domain}\\{user}"
+    if user:
+        return user
     try:
-        os.chmod(token_file, 0o600)
+        return os.getlogin()
+    except OSError:
+        return ""
+
+
+def tighten_token_permissions(token_file: Path) -> bool:
+    """Restrict the token file to the current user.
+
+    POSIX: mode 0600. Windows: replace inherited ACLs with one grant for the
+    current user (``icacls /inheritance:r /grant:r``). Returns True only when
+    the platform-specific check confirms the file is restricted.
+    """
+    path = Path(token_file)
+    try:
+        os.chmod(path, 0o600)
     except OSError:
         pass
+    if os.name == "nt":
+        account = _token_user_account()
+        if not account:
+            return False
+        try:
+            proc = subprocess.run(
+                [
+                    "icacls",
+                    str(path),
+                    "/inheritance:r",
+                    "/grant:r",
+                    f"{account}:F",
+                ],
+                capture_output=True,
+                text=True,
+                errors="replace",
+                timeout=15,
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return False
+        return proc.returncode == 0
+    try:
+        return (os.stat(path).st_mode & 0o077) == 0
+    except OSError:
+        return False
+
+
+def token_file_permission_summary(token_file: Path) -> str:
+    """Human-readable permission status; never reads or prints the token value."""
+    path = Path(token_file)
+    if not path.exists():
+        return "缺失"
+    if os.name == "nt":
+        try:
+            proc = subprocess.run(
+                ["icacls", str(path)],
+                capture_output=True,
+                text=True,
+                errors="replace",
+                timeout=15,
+                check=False,
+            )
+            aces = (proc.stdout or "").count(":(")
+            if proc.returncode == 0 and aces == 1:
+                return "已收紧（仅当前用户，1 条 ACE）"
+            if proc.returncode == 0 and aces > 1:
+                return f"偏宽松（{aces} 条 ACE，含继承/其他用户）"
+        except (OSError, subprocess.SubprocessError):
+            pass
+        return "权限未知（无法查询 ACL）"
+    try:
+        mode = os.stat(path).st_mode & 0o777
+    except OSError:
+        return "权限未知"
+    if (mode & 0o077) == 0:
+        return "0600 已收紧"
+    return f"{oct(mode)} 偏宽松"
+
+
+def read_token(token_file: Path) -> Optional[str]:
+    """Return the persisted token, or None if missing/too short/unreadable."""
+    try:
+        token = Path(token_file).read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    if len(token) < TOKEN_MIN_LENGTH:
+        return None
+    return token
+
+
+def write_token(token_file: Path, token: str) -> None:
+    """Atomically write a token with restricted permissions; never logs the value."""
+    path = Path(token_file)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    try:
+        temp.unlink()
+    except OSError:
+        pass
+    if os.name != "nt":
+        fd = os.open(str(temp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(token + "\n")
+    else:
+        temp.write_text(token + "\n", encoding="utf-8", newline="\n")
+    tighten_token_permissions(temp)
+    os.replace(temp, path)
+    tighten_token_permissions(path)
+
+
+def load_or_create_token(token_file: Path = DEFAULT_TOKEN_FILE) -> Tuple[str, bool]:
+    """Reuse the persisted token across restarts; generate only when missing/invalid.
+
+    Returns ``(token, created)``. The token value is never printed or logged.
+    """
+    path = Path(token_file)
+    token = read_token(path)
+    if token is not None:
+        tighten_token_permissions(path)
+        return token, False
+    token = secrets.token_urlsafe(32)
+    write_token(path, token)
+    return token, True
+
+
+def generate_token(token_file: Path = DEFAULT_TOKEN_FILE) -> str:
+    """Explicitly rotate the persisted token (fresh random value); never print it."""
+    token = secrets.token_urlsafe(32)
+    write_token(token_file, token)
     return token
 
 
@@ -1179,7 +1316,9 @@ def create_app(
     on_startup: Optional[Any] = None,
 ) -> Tuple[Any, ProxyRuntime]:
     """Build the authenticated stateless HTTP app and its runtime."""
-    active_token = token if token is not None else generate_token(token_file)
+    active_token = (
+        token if token is not None else load_or_create_token(token_file)[0]
+    )
     runtime = ProxyRuntime(config, trace_dir=trace_dir, run_id=run_id)
 
     @asynccontextmanager

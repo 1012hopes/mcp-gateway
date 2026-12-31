@@ -1,0 +1,27 @@
+{
+  "scenario": "s9-token-non-leak-scan",
+  "title": "令牌值不进入日志、轨迹、状态与回报证据",
+  "pass": true,
+  "checks": [
+    {
+      "check": "selftest tracked two distinct tokens (initial + rotated)",
+      "pass": true,
+      "detail": "count=2"
+    },
+    {
+      "check": "token value absent from work logs/traces/state",
+      "pass": true,
+      "detail": "hits=[]"
+    },
+    {
+      "check": "token value absent from results/d3-packaging evidence",
+      "pass": true,
+      "detail": "hits=[]"
+    }
+  ],
+  "data": {
+    "tokens_tracked": 2,
+    "work_dir_hits": 0,
+    "results_hits": 0
+  }
+}

@@ -1,0 +1,19 @@
+$ mcpctl setup  (rc=0)
+STDOUT:
+MCP Gateway 本地配置向导（D3）
+目标配置文件: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json
+允许目录（读写范围，必须存在） [var/d1-proxy-allowed]: 治理模式 enforce / observe-only / off [enforce]: 写分级确认：低风险写工具 create_directory/copy_file 是否收紧为需本机确认(confirm)? [y/N] [n]: 已生成本地配置: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json
+  允许目录: E:\mcp-gateway\var\d3-selftest\allowed
+  治理模式: enforce
+  写分级: 默认（低风险 allow / 中风险 confirm / 高风险 deny）
+CHECK PASS wizard rc=0 :: rc=0
+CHECK PASS wizard created local config
+CHECK PASS wizard document equals example config shape
+CHECK PASS wizard config passes load_proxy_config
+$ mcpctl setup  (rc=0)
+STDOUT:
+MCP Gateway 本地配置向导（D3）
+目标配置文件: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json
+本地配置已存在，不覆盖（如需重建，请先手动备份并删除该文件后重新运行 setup）。
+CHECK PASS second wizard rc=0 and does not overwrite
+CHECK PASS second wizard output says 不覆盖

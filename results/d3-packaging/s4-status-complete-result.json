@@ -1,0 +1,108 @@
+{
+  "scenario": "s4-status-complete",
+  "title": "status 一屏完整：运行/模式/规则命中/待审批/允许目录/轨迹校验",
+  "pass": true,
+  "checks": [
+    {
+      "check": "status rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "status contains running",
+      "pass": true,
+      "detail": "'运行状态: 运行中'"
+    },
+    {
+      "check": "status contains health",
+      "pass": true,
+      "detail": "'健康检查: 通过'"
+    },
+    {
+      "check": "status contains mode",
+      "pass": true,
+      "detail": "'治理模式: enforce'"
+    },
+    {
+      "check": "status contains rules",
+      "pass": true,
+      "detail": "'规则: R1=on, R2=on, R3=on, R5=on'"
+    },
+    {
+      "check": "status contains rule_hits",
+      "pass": true,
+      "detail": "'规则命中: R1='"
+    },
+    {
+      "check": "status contains pending",
+      "pass": true,
+      "detail": "'待审批:'"
+    },
+    {
+      "check": "status contains allowed",
+      "pass": true,
+      "detail": "'允许目录: E:\\\\mcp-gateway\\\\var\\\\d3-selftest\\\\allowed'"
+    },
+    {
+      "check": "status contains token",
+      "pass": true,
+      "detail": "'令牌: 持久化文件'"
+    },
+    {
+      "check": "status contains token_persist",
+      "pass": true,
+      "detail": "'重启复用不换'"
+    },
+    {
+      "check": "status contains trace_verify",
+      "pass": true,
+      "detail": "'轨迹校验: 最新代理轨迹'"
+    },
+    {
+      "check": "status contains chain_verify",
+      "pass": true,
+      "detail": "'审批链'"
+    },
+    {
+      "check": "status contains autostart",
+      "pass": true,
+      "detail": "'开机自启: 未注册'"
+    },
+    {
+      "check": "status contains logs",
+      "pass": true,
+      "detail": "'日志:'"
+    },
+    {
+      "check": "status shows trace PASS",
+      "pass": true
+    },
+    {
+      "check": "token value not in status output",
+      "pass": true
+    },
+    {
+      "check": "one-screen output <= 30 lines",
+      "pass": true,
+      "detail": "lines=11"
+    }
+  ],
+  "data": {
+    "line_count": 11,
+    "sections_present": [
+      "running",
+      "health",
+      "mode",
+      "rules",
+      "rule_hits",
+      "pending",
+      "allowed",
+      "token",
+      "token_persist",
+      "trace_verify",
+      "chain_verify",
+      "autostart",
+      "logs"
+    ]
+  }
+}

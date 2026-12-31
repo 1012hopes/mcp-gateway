@@ -5,9 +5,11 @@ Usage:
     .venv\\Scripts\\python.exe scripts\\d1_proxy_server.py --config config/local.d1-proxy.json
 
 The endpoint is the same local MCP endpoint as the D1 probe:
-``http://127.0.0.1:8765/mcp`` with a per-startup Bearer token written to the
-gitignored ``.d1-probe-token`` file. Only read-only tools from the configured
-upstream are exposed; every tools/call is written to a hash-chained trace.
+``http://127.0.0.1:8765/mcp`` with a persistent Bearer token stored in the
+gitignored ``.d1-probe-token`` file (D3: generated on first run and reused
+across restarts; rotate explicitly with ``mcpctl rotate-token``). Only
+read-only tools from the configured upstream are exposed; every tools/call is
+written to a hash-chained trace.
 """
 from __future__ import annotations
 
@@ -28,7 +30,7 @@ from gateway.proxy import (  # noqa: E402
     PROXY_PATH,
     PROXY_PORT,
     create_app,
-    generate_token,
+    load_or_create_token,
     load_proxy_config,
 )
 
@@ -46,7 +48,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--token-file",
         default=str(DEFAULT_TOKEN_FILE),
-        help="local gitignored file for the per-startup token",
+        help="local gitignored persistent token file (reused across restarts)",
     )
     parser.add_argument("--trace-dir", default=None, help="override trace directory")
     return parser
@@ -66,7 +68,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     token_file = Path(args.token_file)
     if not token_file.is_absolute():
         token_file = ROOT / token_file
-    token = generate_token(token_file)
+    token, token_created = load_or_create_token(token_file)
     trace_dir = Path(args.trace_dir) if args.trace_dir else None
     if trace_dir is not None and not trace_dir.is_absolute():
         trace_dir = ROOT / trace_dir
@@ -83,6 +85,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             "auth": {
                 "scheme": "Authorization: Bearer <token>",
                 "token_file": str(token_file),
+                "token_persistence": "persistent (D3: reused across restarts)",
+                "token_state": "created" if token_created else "reused",
             },
             "dns_rebinding_protection": {
                 "enabled": True,

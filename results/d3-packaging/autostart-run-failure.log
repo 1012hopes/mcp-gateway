@@ -1,0 +1,8 @@
+=== 2026-12-31T20:59:09+08:00 autostart-run begin ===
+[2026-12-31T20:59:09+08:00] mcpctl autostart-run start
+未找到本地配置，首次运行进入配置向导...
+MCP Gateway 本地配置向导（D3）
+目标配置文件: E:\mcp-gateway\var\d3-selftest\missing-config.json
+允许目录（读写范围，必须存在） [var/d1-proxy-allowed]: 输入已结束，配置未写入。
+[2026-12-31T20:59:09+08:00] mcpctl autostart-run exit=2
+

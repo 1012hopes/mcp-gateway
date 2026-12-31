@@ -1,0 +1,33 @@
+$ mcpctl autostart status  (rc=0)
+STDOUT:
+开机自启状态: 未注册（任务 MCPGatewayDaily；默认不自动开启，仅显式运行 mcpctl autostart install 才注册）
+CHECK PASS autostart status rc=0
+CHECK PASS autostart is not registered by default
+CHECK PASS autostart status mentions explicit install only
+$ mcpctl autostart uninstall  (rc=0)
+STDOUT:
+开机自启任务 MCPGatewayDaily 未注册（无需注销）。
+CHECK PASS autostart uninstall when absent is idempotent
+$ mcpctl autostart-run (simulated missing config failure)  (rc=2)
+CHECK PASS autostart-run returns nonzero on failure :: rc=2
+CHECK PASS autostart failure log exists
+CHECK PASS autostart-run log records failure output and exit code
+$ mcpctl --state-dir state-autostart logs (failure log visible)  (rc=0)
+STDOUT:
+日志目录: E:\mcp-gateway\var\d3-selftest\state-autostart\logs
+--- server-stdout.log: E:\mcp-gateway\var\d3-selftest\state-autostart\logs\server-stdout.log（最后 20 行）---
+(暂无日志)
+--- server-stderr.log: E:\mcp-gateway\var\d3-selftest\state-autostart\logs\server-stderr.log（最后 20 行）---
+(暂无日志)
+--- autostart-install.log: E:\mcp-gateway\var\d3-selftest\state-autostart\logs\autostart-install.log（最后 20 行）---
+(暂无日志)
+--- autostart-run.log: E:\mcp-gateway\var\d3-selftest\state-autostart\logs\autostart-run.log（最后 20 行）---
+=== 2026-12-31T20:59:09+08:00 autostart-run begin ===
+[2026-12-31T20:59:09+08:00] mcpctl autostart-run start
+未找到本地配置，首次运行进入配置向导...
+MCP Gateway 本地配置向导（D3）
+目标配置文件: E:\mcp-gateway\var\d3-selftest\missing-config.json
+允许目录（读写范围，必须存在） [var/d1-proxy-allowed]: 输入已结束，配置未写入。
+[2026-12-31T20:59:09+08:00] mcpctl autostart-run exit=2
+CHECK PASS mcpctl logs exposes autostart failure log
+CHECK PASS autostart install was never invoked (task list untouched)

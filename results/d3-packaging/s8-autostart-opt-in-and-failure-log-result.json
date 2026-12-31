@@ -1,0 +1,49 @@
+{
+  "scenario": "s8-autostart-opt-in-and-failure-log",
+  "title": "开机自启默认关闭（未注册），自启失败有日志可查",
+  "pass": true,
+  "checks": [
+    {
+      "check": "autostart status rc=0",
+      "pass": true
+    },
+    {
+      "check": "autostart is not registered by default",
+      "pass": true
+    },
+    {
+      "check": "autostart status mentions explicit install only",
+      "pass": true
+    },
+    {
+      "check": "autostart uninstall when absent is idempotent",
+      "pass": true
+    },
+    {
+      "check": "autostart-run returns nonzero on failure",
+      "pass": true,
+      "detail": "rc=2"
+    },
+    {
+      "check": "autostart failure log exists",
+      "pass": true
+    },
+    {
+      "check": "autostart-run log records failure output and exit code",
+      "pass": true
+    },
+    {
+      "check": "mcpctl logs exposes autostart failure log",
+      "pass": true
+    },
+    {
+      "check": "autostart install was never invoked (task list untouched)",
+      "pass": true
+    }
+  ],
+  "data": {
+    "registered_by_default": false,
+    "failure_log_path": "E:\\mcp-gateway\\var\\d3-selftest\\state-autostart\\logs\\autostart-run.log",
+    "failure_log_exit": 2
+  }
+}

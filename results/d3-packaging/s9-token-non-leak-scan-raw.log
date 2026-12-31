@@ -1,0 +1,3 @@
+CHECK PASS selftest tracked two distinct tokens (initial + rotated) :: count=2
+CHECK PASS token value absent from work logs/traces/state :: hits=[]
+CHECK PASS token value absent from results/d3-packaging evidence :: hits=[]

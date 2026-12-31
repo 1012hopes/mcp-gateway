@@ -1,0 +1,62 @@
+{
+  "scenario": "s7-rotate-token-rejects-old",
+  "title": "令牌轮换：旧令牌被拒 401、新令牌可用、打印豆包连接器重建提醒且不泄露令牌",
+  "pass": true,
+  "checks": [
+    {
+      "check": "rotate-token rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "token value changed",
+      "pass": true
+    },
+    {
+      "check": "output has connector rebuild reminder",
+      "pass": true
+    },
+    {
+      "check": "output explains old token invalid and new header",
+      "pass": true
+    },
+    {
+      "check": "output never contains old token",
+      "pass": true
+    },
+    {
+      "check": "output never contains new token",
+      "pass": true
+    },
+    {
+      "check": "token permissions still tightened",
+      "pass": true
+    },
+    {
+      "check": "old token rejected with HTTP 401",
+      "pass": true,
+      "detail": "http_status=401"
+    },
+    {
+      "check": "new token works immediately via MCP",
+      "pass": true
+    },
+    {
+      "check": "server restarted with new pid after rotation",
+      "pass": true,
+      "detail": "pid 28360 -> 2356"
+    },
+    {
+      "check": "port open after rotation restart",
+      "pass": true
+    }
+  ],
+  "data": {
+    "old_token_http_status": 401,
+    "new_token_mcp_ok": true,
+    "token_changed": true,
+    "reminder_printed": true,
+    "old_pid": 28360,
+    "new_pid": 2356
+  }
+}

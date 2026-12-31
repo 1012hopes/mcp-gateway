@@ -1,0 +1,58 @@
+{
+  "scenario": "s1-first-start-persistent-token",
+  "title": "首次启动：生成持久令牌并收紧权限，同令牌首次调用成功",
+  "pass": true,
+  "checks": [
+    {
+      "check": "first start rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "first start reports token created",
+      "pass": true
+    },
+    {
+      "check": "first start reports tightened permissions",
+      "pass": true
+    },
+    {
+      "check": "persistent token file exists with >=32 chars",
+      "pass": true
+    },
+    {
+      "check": "token value not in start output",
+      "pass": true
+    },
+    {
+      "check": "token value not in stderr",
+      "pass": true
+    },
+    {
+      "check": "token file permission tightened",
+      "pass": true,
+      "detail": "已收紧（仅当前用户，1 条 ACE）"
+    },
+    {
+      "check": "port is open after start",
+      "pass": true
+    },
+    {
+      "check": "state file has pid/listen_pid",
+      "pass": true
+    },
+    {
+      "check": "same-token MCP read succeeds after first start",
+      "pass": true
+    }
+  ],
+  "data": {
+    "token_length": 43,
+    "token_created": true,
+    "permission_summary": "已收紧（仅当前用户，1 条 ACE）",
+    "state_pid": 37228,
+    "state_listen_pid": 5444,
+    "first_call_ok": true,
+    "connector_created_once": true
+  }
+}

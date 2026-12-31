@@ -1,0 +1,15 @@
+$ mcpctl --port 63307 start (occupied by dummy listener)  (rc=1)
+STDOUT:
+端口占用：127.0.0.1:63307 已被其他进程占用，未启动新实例。
+  占用进程 PID: 33516
+  命令行: "C:\Users\k'k\AppData\Local\Programs\Python\Python312\python.exe" scripts\d3_packaging_selftest.py
+  处理方式:
+    1) 若占用者是本仓库旧版代理（scripts/d1_proxy_server.py）: 先运行 mcpctl stop，再 mcpctl start
+    2) 若是其他程序: 关闭占用进程，或换端口: mcpctl --port <其它端口> start
+  可运行 mcpctl status 查看端口占用诊断。
+CHECK PASS port conflict start rc!=0 :: rc=1
+CHECK PASS diagnosis mentions 端口占用 and port
+CHECK PASS diagnosis says not started
+CHECK PASS diagnosis gives readable next steps
+CHECK PASS conflict did not write state
+CHECK PASS conflict did not touch token

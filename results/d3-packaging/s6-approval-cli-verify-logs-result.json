@@ -1,0 +1,86 @@
+{
+  "scenario": "s6-approval-cli-verify-logs",
+  "title": "统一入口审批：list/status/approve/deny/verify/logs 全链路",
+  "pass": true,
+  "checks": [
+    {
+      "check": "write #1 awaits approval",
+      "pass": true
+    },
+    {
+      "check": "write #1 not executed",
+      "pass": true
+    },
+    {
+      "check": "mcpctl list rc=0",
+      "pass": true
+    },
+    {
+      "check": "list shows pending approval id",
+      "pass": true
+    },
+    {
+      "check": "status shows 1 pending approval",
+      "pass": true
+    },
+    {
+      "check": "mcpctl approve rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "approved resend executes and writes file",
+      "pass": true
+    },
+    {
+      "check": "write #2 awaits approval",
+      "pass": true
+    },
+    {
+      "check": "write #2 gets a different approval id",
+      "pass": true
+    },
+    {
+      "check": "mcpctl deny rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "denied resend stays denied and writes nothing",
+      "pass": true
+    },
+    {
+      "check": "mcpctl verify rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "verify passes approval chain and proxy trace",
+      "pass": true
+    },
+    {
+      "check": "mcpctl logs rc=0",
+      "pass": true
+    },
+    {
+      "check": "logs shows server stdout/stderr and autostart sections",
+      "pass": true
+    },
+    {
+      "check": "logs output has no token value",
+      "pass": true
+    },
+    {
+      "check": "final status shows approvals, chain PASS and trace PASS",
+      "pass": true
+    }
+  ],
+  "data": {
+    "approve_id": "apr-e640e611e2",
+    "deny_id": "apr-f9ee323909",
+    "approved_file_written": true,
+    "denied_file_absent": true,
+    "verify_rc": 0,
+    "logs_rc": 0
+  }
+}

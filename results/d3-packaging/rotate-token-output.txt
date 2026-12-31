@@ -1,0 +1,23 @@
+MCP Gateway 已停止（PID 28360, 9296），端口 127.0.0.1:8782 已释放。
+令牌已轮换并写入: E:\mcp-gateway\var\d3-selftest\token\.d3-token（权限: 已收紧（仅当前用户，1 条 ACE）；值不显示）
+==============================================================
+豆包连接器重建提醒
+令牌已轮换：旧令牌立即失效（旧连接器会收到 401 unauthorized）。
+豆包连接器没有“编辑 Header”入口，旧连接器无法原地改令牌：
+  1) 在豆包中删除旧连接器
+  2) 用下面固定参数重新创建一个连接器:
+       URL: http://127.0.0.1:8782/mcp
+       传输: Streamable HTTP
+       Header: Authorization: Bearer <新令牌>
+  新令牌只保存在本机文件: E:\mcp-gateway\var\d3-selftest\token\.d3-token（不会显示在屏幕/日志/轨迹里）
+  复制到剪贴板（PowerShell）:
+       Set-Clipboard -Value "Bearer $((Get-Content -Raw 'E:\mcp-gateway\var\d3-selftest\token\.d3-token').Trim())"
+保存后新开或回到「本地电脑」环境的对话再测试；旧对话绑定不会自动恢复。
+==============================================================
+MCP Gateway 已启动
+  PID: 2356 (listener 24332) | 地址: http://127.0.0.1:8782/mcp
+  配置: E:\mcp-gateway\var\d3-selftest\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d3-selftest\allowed
+  令牌: 沿用已有持久令牌 E:\mcp-gateway\var\d3-selftest\token\.d3-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 同令牌继续可用，无需重建。
+  日志目录: E:\mcp-gateway\var\d3-selftest\state\logs

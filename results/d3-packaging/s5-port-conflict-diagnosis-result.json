@@ -1,0 +1,36 @@
+{
+  "scenario": "s5-port-conflict-diagnosis",
+  "title": "端口占用：可读诊断，不启动新实例、不改令牌",
+  "pass": true,
+  "checks": [
+    {
+      "check": "port conflict start rc!=0",
+      "pass": true,
+      "detail": "rc=1"
+    },
+    {
+      "check": "diagnosis mentions 端口占用 and port",
+      "pass": true
+    },
+    {
+      "check": "diagnosis says not started",
+      "pass": true
+    },
+    {
+      "check": "diagnosis gives readable next steps",
+      "pass": true
+    },
+    {
+      "check": "conflict did not write state",
+      "pass": true
+    },
+    {
+      "check": "conflict did not touch token",
+      "pass": true
+    }
+  ],
+  "data": {
+    "conflict_port": 63307,
+    "rc": 1
+  }
+}

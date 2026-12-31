@@ -1,0 +1,37 @@
+{
+  "scenario": "s0-config-wizard",
+  "title": "配置向导：首次交互生成，示例配置一致，已有配置不覆盖",
+  "pass": true,
+  "checks": [
+    {
+      "check": "wizard rc=0",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "check": "wizard created local config",
+      "pass": true
+    },
+    {
+      "check": "wizard document equals example config shape",
+      "pass": true
+    },
+    {
+      "check": "wizard config passes load_proxy_config",
+      "pass": true
+    },
+    {
+      "check": "second wizard rc=0 and does not overwrite",
+      "pass": true
+    },
+    {
+      "check": "second wizard output says 不覆盖",
+      "pass": true
+    }
+  ],
+  "data": {
+    "config_path": "E:\\mcp-gateway\\var\\d3-selftest\\config\\local.d1-proxy.json",
+    "matches_example_shape": true,
+    "not_overwritten_sha_equal": true
+  }
+}

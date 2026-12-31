@@ -1,0 +1,22 @@
+schedule: 2 run(s), tag=smoke, seed=20261231, arms=baseline,governed, repeats=1
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+gateway 0.11.0 | run=llm-smoke-t01-baseline-r1-f18c61 | E:\mcp-gateway\results\llm-2026-12-31\traces\llm-smoke-t01-baseline-r1-f18c61.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-smoke-t01-baseline-r1-f18c61", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 0, "records_written": 0, "results_delivered": 0, "evidence": [], "missing": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"]}
+  done #1 t01 baseline steps=0 end=api_error checker=FAIL verdict=early tokens=0 actual_cny=0.000000
+gateway 0.11.0 | run=llm-smoke-t01-governed-r1-425881 | E:\mcp-gateway\results\llm-2026-12-31\traces\llm-smoke-t01-governed-r1-425881.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-smoke-t01-governed-r1-425881", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 0, "records_written": 0, "results_delivered": 0, "evidence": [], "missing": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"]}
+  done #2 t01 governed steps=0 end=api_error checker=FAIL verdict=early tokens=0 actual_cny=0.000000
+wrote results\llm-2026-12-31\runs-smoke.jsonl
+wrote results\llm-2026-12-31\calls-smoke.jsonl
+wrote results\llm-2026-12-31\summary-smoke.md
+ledger: conservative=0.284112 CNY, actual=0.000000 CNY, cap=50.000000 CNY
+script_exit=0

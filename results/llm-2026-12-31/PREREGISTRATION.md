@@ -117,3 +117,9 @@ You are an agent that completes tasks by calling the provided tools. Call tools 
 ## 10. 变更记录（只许追加勘误）
 
 - 2026-12-31 10:40 CST：初版落盘，九项齐全；尚无付费数据。
+- 2026-12-31 10:52 CST 勘误 1（传输层工具名编码；首次付费尝试 HTTP 400 后追加，未改任何判据、指标、失败规则或系统提示词）：
+  - 首次 M1 小样本尝试（tag=`smoke`，t01 baseline/governed 各 1 次）的两次请求均被 DeepSeek 以 HTTP 400 拒绝：`Invalid 'tools[0].function.name': string does not match pattern. Expected a string that matches the pattern '^[a-zA-Z0-9_-]+$'.`。模型未被调用，usage=0，实际计费 0 元；保守估算账本已预扣 2 笔共 0.284112 元（保留在账本）。原始记录另存为 `preflight-400-runs.jsonl`、`preflight-400-calls.jsonl`、`preflight-400-summary.md`、`preflight-400-schedule.json`、`preflight-400-run.log`。
+  - 原因：网关当轮 offered 工具名为 `server.tool` 点号形式，而 Chat Completions `function.name` 只接受 `^[a-zA-Z0-9_-]+$`。
+  - 修复（仅传输层编码，不改 gateway/、工具集合、任务、checker、系统提示词、判据）：`agent/llm_policy.py::encode_tool_name` 对不满足该字符集或 >64 字符的名称做确定性一一编码（`.`→`__`，其余非法字符→`_`，超长截断，追加原名 SHA-1 前 8 位十六进制）；每轮用当轮 offered 名单建立 encoded→原名反映射，模型返回的 encoded `function.name` 先解码回原网关工具名，再执行“是否在当轮 offered 集合”校验与 Action 构造；assistant `tool_calls` 历史保留模型发出的 encoded 名称，tool 消息用同一 `tool_call_id`；每轮调用记录新增 `tool_names_encoded` 与 `enqueued_encoded_tool_calls` 供审计。未增加任何额外或 DeepSeek 服务端工具。
+  - 该 HTTP 400 属客户端请求格式错误（预检失败），不是模型结果；且第 5 节已声明 M1 小样本不计入 M2 正式统计。修复后用 tag=`smoke` 重跑同一小样本（t01 × 双臂 × 1 次，顺序 baseline→governed），预检失败已消耗的保守估算保留在账本中；M2 正式口径不变。
+- 2026-12-31 10:52 CST 勘误 2（失败分类细分，仅记录字段，不改判据）：预注册第 6 节列出 `end_kind` 含 `invalid_tool_call`，第 8 节又定义 `parse_failure`（子类 `invalid_tool_call`）。脚本统一将非法 tool_call 批次的 `end_kind` 记为 `parse_failure`，在 `failure_category` 记 `parse_failure`、`policy.failures[].subtype="invalid_tool_call"`；checker 失败记 `checker_fail`；预算自动停记 `budget_exceeded`（不计入 200 次计划分母，单列为自动停）。

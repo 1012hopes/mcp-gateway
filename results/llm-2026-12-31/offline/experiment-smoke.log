@@ -1,0 +1,31 @@
+measuring 2 task(s): baseline then governed, checker on both
+gateway 0.11.0 | run=exp-t01-baseline-5fd6 | E:\mcp-gateway\traces\runs\exp-t01-baseline-5fd6.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "exp-t01-baseline-5fd6", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 9, "records_written": 9, "results_delivered": 9, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+gateway 0.11.0 | run=exp-t01-governed-0a26 | E:\mcp-gateway\traces\runs\exp-t01-governed-0a26.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "exp-t01-governed-0a26", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+  t01  optimal=3  band=[2,4]  baseline=9   governed=4   R4 answer=ok    right
+gateway 0.11.0 | run=exp-t02-baseline-34f9 | E:\mcp-gateway\traces\runs\exp-t02-baseline-34f9.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "exp-t02-baseline-34f9", "task_id": "t02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 11, "records_written": 11, "results_delivered": 11, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+gateway 0.11.0 | run=exp-t02-governed-154d | E:\mcp-gateway\traces\runs\exp-t02-governed-154d.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "exp-t02-governed-154d", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+  t02  optimal=1  band=[2,4]  baseline=11  governed=3   R2 answer=ok    right
+
+wrote results\llm-2026-12-31\offline\experiment-smoke.md
+misstop 0/2 (0.0%) | right 2/2 | late 0/2 | calls 20 -> 7 (65.0% saved)
+PASS: 2/2 stopped correctly, 0 misstops, 65.0% of the calls saved

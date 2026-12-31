@@ -1,0 +1,22 @@
+schedule: 2 run(s), tag=offline-selftest, seed=20261231, arms=baseline,governed, repeats=1
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+gateway 0.11.0 | run=llm-offline-selftest-t01-baseline-r1-2b7eee | E:\mcp-gateway\results\llm-2026-12-31\offline\traces\llm-offline-selftest-t01-baseline-r1-2b7eee.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-offline-selftest-t01-baseline-r1-2b7eee", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+  done #1 t01 baseline steps=4 end=natural_stop checker=ok verdict=right tokens=3200 actual_cny=0.023700
+gateway 0.11.0 | run=llm-offline-selftest-t01-governed-r1-cbdd53 | E:\mcp-gateway\results\llm-2026-12-31\offline\traces\llm-offline-selftest-t01-governed-r1-cbdd53.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-offline-selftest-t01-governed-r1-cbdd53", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+  done #2 t01 governed steps=3 end=halted checker=ok verdict=right tokens=1920 actual_cny=0.014220
+wrote results\llm-2026-12-31\offline\runs-offline-selftest.jsonl
+wrote results\llm-2026-12-31\offline\calls-offline-selftest.jsonl
+wrote results\llm-2026-12-31\offline\summary-offline-selftest.md
+ledger: conservative=0.642726 CNY, actual=0.037920 CNY, cap=50.000000 CNY
+script_exit=0

@@ -1,0 +1,13 @@
+{
+  "schema": "mcp-gateway-llm-budget-ledger-v1",
+  "budget_cap_cny": 50.0,
+  "conservative_spent_cny": 0.642726,
+  "actual_spent_cny": 0.03792,
+  "conservative_requests": 8,
+  "actual_responses": 8,
+  "prompt_tokens": 4800,
+  "completion_tokens": 320,
+  "prompt_cache_hit_tokens": 1600,
+  "prompt_cache_miss_tokens": 3200,
+  "updated_at": "2026-12-31T02:52:49+00:00"
+}

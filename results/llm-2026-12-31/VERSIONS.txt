@@ -1,0 +1,14 @@
+M1 execution environment (2026-12-31, Asia/Shanghai, Windows)
+python: 3.12.1 (E:\mcp-gateway\.venv\Scripts\python.exe)
+mcp: 2.3.0
+httpx2: 2.16.0
+gateway: 0.11.0
+preregistration commit: 06e4e6b (2026-12-31 10:40:42 +0800)
+paid smoke runs: 2026-12-31 10:50 CST (peak hours)
+endpoint: POST https://api.deepseek.com/chat/completions
+model requested/returned: deepseek-v4-pro
+thinking: disabled
+temperature: 0.5
+tool_choice: auto
+max_tokens: 1024
+stream: false

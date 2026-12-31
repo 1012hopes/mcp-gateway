@@ -1,0 +1,90 @@
+=== D3 live acceptance (real 8765, real token, no connector rebuild) ===
+token_file: E:\mcp-gateway\.d1-probe-token | exists=True | length=43 (value hidden)
+
+=== mcpctl stop ===
+$ .venv\Scripts\python.exe scripts\mcpctl.py stop
+已停止旧方式启动的代理（PID 38120），端口 127.0.0.1:8765 已释放；令牌文件未改动。
+[exit=0]
+port 8765 open after stop: False
+
+=== mcpctl start ===
+$ .venv\Scripts\python.exe scripts\mcpctl.py start
+MCP Gateway 已启动
+  PID: 34492 (listener 1104) | 地址: http://127.0.0.1:8765/mcp
+  配置: E:\mcp-gateway\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d1-proxy-allowed
+  令牌: 沿用已有持久令牌 E:\mcp-gateway\.d1-probe-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 同令牌继续可用，无需重建。
+  日志目录: E:\mcp-gateway\var\mcpctl\logs
+[exit=0]
+port 8765 open after start: True
+token file unchanged after start: True
+
+=== read #1: old connector token (captured before stop) -> fs.read_text_file hello.txt ===
+is_error=False | server=
+content:
+D1.1 豆包真实读文件测试成功。
+
+
+=== mcpctl restart ===
+$ .venv\Scripts\python.exe scripts\mcpctl.py restart
+正在重启 MCP Gateway...
+MCP Gateway 已停止（PID 34492, 1104），端口 127.0.0.1:8765 已释放。
+MCP Gateway 已启动
+  PID: 12960 (listener 32664) | 地址: http://127.0.0.1:8765/mcp
+  配置: E:\mcp-gateway\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d1-proxy-allowed
+  令牌: 沿用已有持久令牌 E:\mcp-gateway\.d1-probe-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 同令牌继续可用，无需重建。
+  日志目录: E:\mcp-gateway\var\mcpctl\logs
+[exit=0]
+port 8765 open after restart: True
+token file unchanged after restart: True
+
+=== read #2: same old connector token after restart -> fs.read_text_file hello.txt ===
+is_error=False | server=
+content:
+D1.1 豆包真实读文件测试成功。
+
+
+=== final mcpctl status ===
+$ .venv\Scripts\python.exe scripts\mcpctl.py status
+MCP Gateway 日常状态（D3）
+运行状态: 运行中（mcpctl 托管） | pid=12960 listen_pid=32664 | 地址 http://127.0.0.1:8765/mcp | 启动于 2026-12-31T21:25:51+08:00
+          健康检查: 通过（端口可连）
+配置: E:\mcp-gateway\config\local.d1-proxy.json | 治理模式: enforce | 规则: R1=on, R2=on, R3=on, R5=on
+允许目录: E:\mcp-gateway\var\d1-proxy-allowed
+令牌: 持久化文件 E:\mcp-gateway\.d1-probe-token | 存在 | 权限: 已收紧（仅当前用户，1 条 ACE） | 修改时间: 2026-12-31T19:20:37+08:00（重启复用不换，值不显示）
+规则命中: R1=0 R2=0 R3=0 | 动作计数: forward=1 cache=0 block=0 | 快照: 2026-12-31T21:25:52+08:00 (enforce)
+待审批: 0 条 | 审批队列计数: pending=0 approved=0 denied=0 consumed=1 expired=3 total=4
+轨迹校验: 最新代理轨迹 proxy-20261231T132549Z-7f58fa22.jsonl PASS (records=1) | 审批链 r5-approval-chain.jsonl PASS (records=11) | 轨迹目录: E:\mcp-gateway\traces\d1-proxy
+开机自启: 未注册（任务 MCPGatewayDaily；默认不自动开启，仅显式运行 mcpctl autostart install 才注册）
+日志: E:\mcp-gateway\var\mcpctl\logs（mcpctl logs 查看 stdout/stderr/autostart 日志）
+[exit=0]
+
+=== final mcpctl verify ===
+$ .venv\Scripts\python.exe scripts\mcpctl.py verify
+审批链校验通过: E:\mcp-gateway\traces\d1-proxy\r5-approval-chain.jsonl records=11
+代理轨迹校验通过: E:\mcp-gateway\traces\d1-proxy\proxy-20261231T132549Z-7f58fa22.jsonl records=1
+全部校验通过。
+[exit=0]
+
+token permission: 已收紧（仅当前用户，1 条 ACE） | mtime_changed=False
+
+=== 检查汇总 ===
+PASS token_present_before_stop
+PASS stop_rc0
+PASS port_released_after_stop
+PASS token_unchanged_after_stop
+PASS start_rc0
+PASS port_open_after_start
+PASS token_unchanged_after_start
+PASS read1_ok
+PASS restart_rc0
+PASS port_open_after_restart
+PASS token_unchanged_after_restart
+PASS read2_ok
+PASS status_rc0
+PASS verify_rc0
+
+LIVE ACCEPTANCE PASS

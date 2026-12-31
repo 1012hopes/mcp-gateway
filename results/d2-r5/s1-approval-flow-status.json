@@ -1,0 +1,336 @@
+{
+  "schema": "d2-governance-status-v1",
+  "generated_at": "2026-12-31T18:57:20+08:00",
+  "mode": "enforce",
+  "rules": {
+    "R1": {
+      "enabled": true,
+      "window_size": 16,
+      "ttl_s": 300
+    },
+    "R2": {
+      "enabled": true,
+      "window": 4
+    },
+    "R3": {
+      "enabled": true,
+      "max_calls_per_minute": 120,
+      "max_calls_per_hour": 1800
+    },
+    "R5": {
+      "enabled": true,
+      "request_ttl_s": 300,
+      "approval_ttl_s": 120,
+      "denial_ttl_s": 600,
+      "max_pending": 20,
+      "tools": {},
+      "approval_db": null,
+      "chain_file": null
+    }
+  },
+  "rule_hits": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0
+  },
+  "action_counts": {
+    "forward": 0,
+    "cache": 0,
+    "block": 0
+  },
+  "current_window": {
+    "size": 0,
+    "max_size": 16,
+    "ttl_s": 300,
+    "entries": [],
+    "r2": {
+      "window": 4,
+      "consecutive_unchanged": 0,
+      "tripped": false,
+      "state_hash": null,
+      "explored_tools": [],
+      "seen_result_count": 0
+    },
+    "r3": {
+      "max_calls_per_minute": 120,
+      "max_calls_per_hour": 1800,
+      "minute_calls": 0,
+      "hour_calls": 0,
+      "minute_wait_s": 0,
+      "hour_wait_s": 0
+    }
+  },
+  "recent_interceptions": [],
+  "recent_blocks": [],
+  "r5": {
+    "schema": "d2.2-r5-status-v1",
+    "generated_at": "2026-12-31T18:57:20+08:00",
+    "enabled": true,
+    "mode": "enforce",
+    "config": {
+      "enabled": true,
+      "request_ttl_s": 300,
+      "approval_ttl_s": 120,
+      "denial_ttl_s": 600,
+      "max_pending": 20,
+      "tools": {},
+      "approval_db": null,
+      "chain_file": null
+    },
+    "approval_db": "E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s1-approval-flow\\trace\\r5-approvals.sqlite3",
+    "chain_file": "E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s1-approval-flow\\trace\\r5-approval-chain.jsonl",
+    "policy_file": "E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s1-approval-flow\\trace\\r5-write-policy.json",
+    "policy_table": [
+      {
+        "tool": "create_directory",
+        "tier": "low",
+        "tier_label": "低风险",
+        "default_action": "allow",
+        "action": "allow",
+        "overridden": false,
+        "requires_confirmation": false,
+        "rationale": "只在允许目录内创建一个空目录：不写入任何文件内容、不覆盖既有文件、不删除文件。默认直接放行但每次调用都写轨迹与审批链；可在本地配置 governance.rules.R5.tools 里把它设为 confirm 或 deny 收紧。"
+      },
+      {
+        "tool": "copy_file",
+        "tier": "low",
+        "tier_label": "低风险",
+        "default_action": "allow",
+        "action": "allow",
+        "overridden": false,
+        "requires_confirmation": false,
+        "rationale": "只在允许目录内把已存在的源文件复制到目标路径：内容来自用户允许目录里本来就有的文件，模型不能指定任意新内容，也不删除源文件。残余风险是可用已有文件覆盖另一个允许路径的文件内容，如需收紧在本地配置设为 confirm 或 deny。"
+      },
+      {
+        "tool": "write_file",
+        "tier": "medium",
+        "tier_label": "中风险",
+        "default_action": "confirm",
+        "action": "confirm",
+        "overridden": false,
+        "requires_confirmation": true,
+        "rationale": "把模型给出的任意内容整体写入/覆盖目标文件，内容完全由调用方指定，属于典型的模型可控写盘，默认必须本机带外确认；批准凭据绑定工具名、参数哈希（含内容 SHA-256）与有效期，一次性使用。"
+      },
+      {
+        "tool": "append_file",
+        "tier": "medium",
+        "tier_label": "中风险",
+        "default_action": "confirm",
+        "action": "confirm",
+        "overridden": false,
+        "requires_confirmation": true,
+        "rationale": "在文件尾部追加模型给出的任意内容，写入能力与 write_file 同级（可分多次追加任意字节），默认必须本机带外确认，且与 write_file 的批准互不通用。"
+      },
+      {
+        "tool": "edit_file",
+        "tier": "medium",
+        "tier_label": "中风险",
+        "default_action": "confirm",
+        "action": "confirm",
+        "overridden": false,
+        "requires_confirmation": true,
+        "rationale": "按模型给出的 oldText/newText 替换把已有文件改写成任意内容（编辑即写入），默认必须本机带外确认。"
+      },
+      {
+        "tool": "move_file",
+        "tier": "medium",
+        "tier_label": "中风险",
+        "default_action": "confirm",
+        "action": "confirm",
+        "overridden": false,
+        "requires_confirmation": true,
+        "rationale": "移动/改名会让文件从原路径消失，并可能覆盖目标路径上的既有文件，属于破坏原目录布局的写操作，默认必须本机带外确认。"
+      },
+      {
+        "tool": "delete_file",
+        "tier": "high",
+        "tier_label": "高风险",
+        "default_action": "deny",
+        "action": "deny",
+        "overridden": false,
+        "requires_confirmation": false,
+        "rationale": "不可逆删除文件，没有任何自动恢复手段：默认直接拒绝，不生成审批编号。本地配置可以把它显式改为 confirm（仍需本机带外审批，且 filesystem 上游默认还会二次要求删除确认）；配置为 allow 会在加载配置时被拒绝。"
+      },
+      {
+        "tool": "delete_directory",
+        "tier": "high",
+        "tier_label": "高风险",
+        "default_action": "deny",
+        "action": "deny",
+        "overridden": false,
+        "requires_confirmation": false,
+        "rationale": "不可逆删除目录（上游只删空目录，不递归，但目录本身不可恢复）：默认直接拒绝；与 delete_file 同级，本地配置只能显式改为 confirm，不能直接放行。"
+      }
+    ],
+    "counts": {
+      "pending": 2,
+      "approved": 0,
+      "denied": 1,
+      "consumed": 2,
+      "expired": 0,
+      "total": 5
+    },
+    "pending": [
+      {
+        "approval_id": "apr-f2cee8a448",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "10651a36a3e5b58c8c7c55eeb8d081a4918ac621ac5afb89db7460bdf41ee3e9",
+        "summary": {
+          "content_len": 24,
+          "content_sha256": "96536ef213312f8a9950b880c063f86e257c4af0078418a6b0298159b5335442",
+          "extra_argument_names": [],
+          "path": "note.txt",
+          "tool": "write_file"
+        },
+        "summary_line": "path=note.txt | content_len=24 | content_sha256=96536ef213312f8a",
+        "created_at": "2026-12-31T18:57:20+08:00",
+        "expires_at": "2026-12-31T19:02:20+08:00",
+        "expires_in_s": 299.7,
+        "expired": false,
+        "resend_count": 0
+      },
+      {
+        "approval_id": "apr-41e4f6aba9",
+        "tool": "fs.append_file",
+        "tier": "medium",
+        "args_hash": "afe120547891f7afde9219db37e246323db73385face615f6c5e2831b3003628",
+        "summary": {
+          "content_len": 30,
+          "content_sha256": "e96e1f60d38dd745d401c72fe9afddf8d943016043f905c8cee447e035b6784d",
+          "extra_argument_names": [],
+          "path": "note.txt",
+          "tool": "append_file"
+        },
+        "summary_line": "path=note.txt | content_len=30 | content_sha256=e96e1f60d38dd745",
+        "created_at": "2026-12-31T18:57:20+08:00",
+        "expires_at": "2026-12-31T19:02:20+08:00",
+        "expires_in_s": 299.8,
+        "expired": false,
+        "resend_count": 1
+      }
+    ],
+    "approved_awaiting_resend": [],
+    "write_calls": {
+      "policy_allow_forward": 0,
+      "pending": 5,
+      "pending_resent": 2,
+      "denied_policy": 0,
+      "denied_local": 1,
+      "queue_full": 0,
+      "expired": 0,
+      "executed": 2,
+      "would": 0
+    },
+    "chain_records": 13,
+    "recent_events": [
+      {
+        "time": "2026-12-31T18:57:09+08:00",
+        "event": "pending",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "60e21b7772cacafb848d39d089d932213d3de704e9977b631df17bcbf8bb559c",
+        "approval_id": "apr-0b66bdf366",
+        "reissued": false
+      },
+      {
+        "time": "2026-12-31T18:57:09+08:00",
+        "event": "pending_resent",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "60e21b7772cacafb848d39d089d932213d3de704e9977b631df17bcbf8bb559c",
+        "approval_id": "apr-0b66bdf366"
+      },
+      {
+        "time": "2026-12-31T18:57:14+08:00",
+        "event": "approved_consumed",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "60e21b7772cacafb848d39d089d932213d3de704e9977b631df17bcbf8bb559c",
+        "approval_id": "apr-0b66bdf366"
+      },
+      {
+        "time": "2026-12-31T18:57:14+08:00",
+        "event": "executed",
+        "source": "approval",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "60e21b7772cacafb848d39d089d932213d3de704e9977b631df17bcbf8bb559c",
+        "approval_id": "apr-0b66bdf366",
+        "outcome": "success"
+      },
+      {
+        "time": "2026-12-31T18:57:14+08:00",
+        "event": "pending",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "60e21b7772cacafb848d39d089d932213d3de704e9977b631df17bcbf8bb559c",
+        "approval_id": "apr-b11fb832d0",
+        "reissued": false
+      },
+      {
+        "time": "2026-12-31T18:57:17+08:00",
+        "event": "denied",
+        "source": "local",
+        "attempt": "resend",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "60e21b7772cacafb848d39d089d932213d3de704e9977b631df17bcbf8bb559c",
+        "approval_id": "apr-b11fb832d0"
+      },
+      {
+        "time": "2026-12-31T18:57:17+08:00",
+        "event": "pending",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "934e6a537cfc3b37cd88dd4bdbda0d19e29710f03ca9292fb56a1901d0f9ee45",
+        "approval_id": "apr-c495d9e684",
+        "reissued": false
+      },
+      {
+        "time": "2026-12-31T18:57:20+08:00",
+        "event": "pending",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "10651a36a3e5b58c8c7c55eeb8d081a4918ac621ac5afb89db7460bdf41ee3e9",
+        "approval_id": "apr-f2cee8a448",
+        "reissued": false
+      },
+      {
+        "time": "2026-12-31T18:57:20+08:00",
+        "event": "pending",
+        "tool": "fs.append_file",
+        "tier": "medium",
+        "args_hash": "afe120547891f7afde9219db37e246323db73385face615f6c5e2831b3003628",
+        "approval_id": "apr-41e4f6aba9",
+        "reissued": false
+      },
+      {
+        "time": "2026-12-31T18:57:20+08:00",
+        "event": "approved_consumed",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "934e6a537cfc3b37cd88dd4bdbda0d19e29710f03ca9292fb56a1901d0f9ee45",
+        "approval_id": "apr-c495d9e684"
+      },
+      {
+        "time": "2026-12-31T18:57:20+08:00",
+        "event": "executed",
+        "source": "approval",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "args_hash": "934e6a537cfc3b37cd88dd4bdbda0d19e29710f03ca9292fb56a1901d0f9ee45",
+        "approval_id": "apr-c495d9e684",
+        "outcome": "success"
+      },
+      {
+        "time": "2026-12-31T18:57:20+08:00",
+        "event": "pending_resent",
+        "tool": "fs.append_file",
+        "tier": "medium",
+        "args_hash": "afe120547891f7afde9219db37e246323db73385face615f6c5e2831b3003628",
+        "approval_id": "apr-41e4f6aba9"
+      }
+    ]
+  }
+}

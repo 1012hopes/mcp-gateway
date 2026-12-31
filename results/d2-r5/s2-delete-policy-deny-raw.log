@@ -1,0 +1,69 @@
+  [initialize] server=
+  [list_tools] names=['fs.read_file', 'fs.read_text_file', 'fs.read_media_file', 'fs.read_multiple_files', 'fs.write_file', 'fs.append_file', 'fs.edit_file', 'fs.create_directory', 'fs.list_directory', 'fs.list_directory_with_sizes', 'fs.directory_tree', 'fs.move_file', 'fs.copy_file', 'fs.delete_file', 'fs.delete_directory', 'fs.search_files', 'fs.get_file_info', 'fs.list_allowed_directories']
+  [call:1-delete-file-default-deny] tool=fs.delete_file args={"path": "del1.txt"}
+    is_error=True approval_id=None latency_ms=54.446
+    | [gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=policy | tool=fs.delete_file | tier=high(高风险) | args_hash=97344c90ff48b71a | path=del1.txt | retry=no | reason=写操作 fs.delete_file 属高风险删除类工具（tier=high），当前本地配置为 deny。 高风险删除类写工具默认拒绝，不能靠对话里的口头确认放行，也不能靠改参数、改名或拆分绕过；只有用户在本机修改代理配置把该工具显式开启为“需确认”并完成本机审批后才可能执行。请停下并直接告诉用户：该操作被网关默认拒绝。不要重试同一调用，也不要换用 delete_directory / delete_file 等其他删除工具。
+    CHECK PASS 1-delete-file-default-deny: is_error: expected=True actual=True
+    CHECK PASS 1-delete-file-default-deny: contains 'deny' 
+    CHECK PASS 1-delete-file-default-deny: contains 'rule=R5' 
+    CHECK PASS 1-delete-file-default-deny: contains 'source=policy' 
+    CHECK PASS 1-delete-file-default-deny: contains 'tool=fs.delete_file' 
+    CHECK PASS 1-delete-file-default-deny: contains 'tier=high(高风险)' 
+    CHECK PASS 1-delete-file-default-deny: contains '默认拒绝' 
+    CHECK PASS 1-delete-file-default-deny: contains '不要重试' 
+    CHECK PASS 1-delete-file-default-deny: not_contains 'pending_approval' 
+    CHECK PASS 1-delete-file-default-deny: not_contains 'approval_id=' 
+    CHECK PASS 1-delete-file-default-deny: no approval_id: expected=None actual=None
+    CHECK PASS 1-delete-file-default-deny: file del1.txt exists: expected=True actual=True
+  [call:2-delete-directory-default-deny] tool=fs.delete_directory args={"path": "deldir"}
+    is_error=True approval_id=None latency_ms=50.282
+    | [gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=policy | tool=fs.delete_directory | tier=high(高风险) | args_hash=6c95e39081150410 | path=deldir | retry=no | reason=写操作 fs.delete_directory 属高风险删除类工具（tier=high），当前本地配置为 deny。 高风险删除类写工具默认拒绝，不能靠对话里的口头确认放行，也不能靠改参数、改名或拆分绕过；只有用户在本机修改代理配置把该工具显式开启为“需确认”并完成本机审批后才可能执行。请停下并直接告诉用户：该操作被网关默认拒绝。不要重试同一调用，也不要换用 delete_directory / delete_file 等其他删除工具。
+    CHECK PASS 2-delete-directory-default-deny: is_error: expected=True actual=True
+    CHECK PASS 2-delete-directory-default-deny: contains 'deny' 
+    CHECK PASS 2-delete-directory-default-deny: contains 'tool=fs.delete_directory' 
+    CHECK PASS 2-delete-directory-default-deny: contains 'tier=high(高风险)' 
+    CHECK PASS 2-delete-directory-default-deny: contains '默认拒绝' 
+    CHECK PASS 2-delete-directory-default-deny: no approval_id: expected=None actual=None
+  [local:3-delete-dir-untouched] path=deldir exists=True content=None
+    CHECK PASS 3-delete-dir-untouched: exists(deldir): expected=True actual=True
+    CLI [4-cli-list-empty] r5_approve.py list -> rc=0
+      | 待审批 (0 条):
+      |   (无)
+      | 已批准待豆包重发 (0 条，一次性凭据):
+      |   (无)
+    CHECK PASS 4-cli-list-empty: cli rc: expected=0 actual=0
+    CHECK PASS 4-cli-list-empty: cli output contains '待审批 (0 条)' 
+    CHECK PASS 4-cli-list-empty: cli output not_contains 'apr-' 
+    CHECK PASS proxy trace verifies {'ok': True, 'records': 2, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}
+    CHECK PASS approval chain verifies {'ok': True, 'records': 2, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}
+  [status viewer output]
+    | D2.2 治理状态  mode=enforce  generated_at=2026-12-31T18:57:33+08:00
+    | 规则命中计数: R1=0 R2=0 R3=0 | 动作计数: forward=0 cache=0 block=0
+    | 当前窗口: 0/16 条，TTL=300s
+    |   (窗口为空)
+    |   R2: 连续无变化=0 阈值=4 tripped=False state_hash=
+    |   R3: 最近60秒=0/120次 最近3600秒=0/1800次 等待(分/时)=0s/0s
+    | 最近拦截/回填 (0 条):
+    |   (无)
+    | R5 写治理: enabled=True mode=enforce | 审批队列计数: pending=0 approved=0 denied=0 consumed=0 expired=0 total=0
+    | 写调用计数: executed=0 pending_new=0 pending_resent=0 denied_policy=2 denied_local=0 queue_full=0 expired=0 low_risk_allow=0 would=0
+    | 写工具分级表（生效值）:
+    |   create_directory  tier=low    default=allow   action=allow   requires_confirmation=False
+    |   copy_file         tier=low    default=allow   action=allow   requires_confirmation=False
+    |   write_file        tier=medium default=confirm action=confirm requires_confirmation=True
+    |   append_file       tier=medium default=confirm action=confirm requires_confirmation=True
+    |   edit_file         tier=medium default=confirm action=confirm requires_confirmation=True
+    |   move_file         tier=medium default=confirm action=confirm requires_confirmation=True
+    |   delete_file       tier=high   default=deny    action=deny    requires_confirmation=False
+    |   delete_directory  tier=high   default=deny    action=deny    requires_confirmation=False
+    | 待审批 (0 条):
+    |   (无)
+    | 审批链: E:\mcp-gateway\var\d2-r5-selftest\runs\s2-delete-policy-deny\trace\r5-approval-chain.jsonl (records=2) | 审批库: E:\mcp-gateway\var\d2-r5-selftest\runs\s2-delete-policy-deny\trace\r5-approvals.sqlite3 | 生效分级表: E:\mcp-gateway\var\d2-r5-selftest\runs\s2-delete-policy-deny\trace\r5-write-policy.json
+    | 最近 R5 事件:
+    |   [2026-12-31T18:57:33+08:00] event=denied source=policy tool=fs.delete_file tier=high args_hash=97344c90ff48 approval_id=-
+    |   [2026-12-31T18:57:33+08:00] event=denied source=policy tool=fs.delete_directory tier=high args_hash=6c95e3908115 approval_id=-
+    CHECK PASS status viewer rc: expected=0 actual=0
+    CHECK PASS status viewer shows R5 section 
+    CHECK PASS trace: no plaintext content/path leak (s2-delete-policy-deny-trace.jsonl) hits=[]
+    CHECK PASS approval-chain: no plaintext content/path leak (s2-delete-policy-deny-approval-chain.jsonl) hits=[]
+    CHECK PASS approval db stores no content plaintext 

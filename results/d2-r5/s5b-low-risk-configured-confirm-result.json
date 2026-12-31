@@ -1,0 +1,585 @@
+{
+  "scenario": "s5b-low-risk-configured-confirm",
+  "ok": true,
+  "error": null,
+  "checks": [
+    {
+      "label": "1-create-dir-configured-confirm-pending: is_error",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "1-create-dir-configured-confirm-pending: contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-create-dir-configured-confirm-pending: contains 'tool=fs.create_directory'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-create-dir-configured-confirm-pending: contains 'tier=low(低风险)'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-create-dir-configured-confirm-pending: approval_id is new",
+      "expected": true,
+      "actual": true,
+      "detail": "(got apr-c235572ad5, seen=[])",
+      "pass": true
+    },
+    {
+      "label": "2-newdir2-absent: exists(newdir2)",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "3-cli-approve: cli rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "3-cli-approve: cli output contains '已批准'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "4-resend-after-approve: is_error",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "4-resend-after-approve: contains 'approved'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "4-resend-after-approve: contains 'approve_execute'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "5-newdir2-exists: exists(newdir2)",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "6-copy-configured-confirm-pending: is_error",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "6-copy-configured-confirm-pending: contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "6-copy-configured-confirm-pending: contains 'tool=fs.copy_file'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "6-copy-configured-confirm-pending: approval_id is new",
+      "expected": true,
+      "actual": true,
+      "detail": "(got apr-85fdbe47b0, seen=['apr-c235572ad5', 'apr-c235572ad5'])",
+      "pass": true
+    },
+    {
+      "label": "6-copy-configured-confirm-pending: file copied2.txt exists",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "7-cli-deny-copy: cli rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "7-cli-deny-copy: cli output contains '已拒绝'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "8-resend-after-deny-still-denied: is_error",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "8-resend-after-deny-still-denied: contains 'deny'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "8-resend-after-deny-still-denied: contains '用户已在本机拒绝'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "8-resend-after-deny-still-denied: file copied2.txt exists",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "proxy trace verifies",
+      "expected": true,
+      "actual": true,
+      "detail": "{'ok': True, 'records': 4, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}",
+      "pass": true
+    },
+    {
+      "label": "approval chain verifies",
+      "expected": true,
+      "actual": true,
+      "detail": "{'ok': True, 'records': 6, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}",
+      "pass": true
+    },
+    {
+      "label": "status viewer rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "status viewer shows R5 section",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "trace: no plaintext content/path leak (s5b-low-risk-configured-confirm-trace.jsonl)",
+      "expected": true,
+      "actual": true,
+      "detail": "hits=[]",
+      "pass": true
+    },
+    {
+      "label": "approval-chain: no plaintext content/path leak (s5b-low-risk-configured-confirm-approval-chain.jsonl)",
+      "expected": true,
+      "actual": true,
+      "detail": "hits=[]",
+      "pass": true
+    },
+    {
+      "label": "approval db stores no content plaintext",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    }
+  ],
+  "events": [
+    {
+      "kind": "call",
+      "label": "1-create-dir-configured-confirm-pending",
+      "tool": "fs.create_directory",
+      "arguments": {
+        "path": "newdir2"
+      },
+      "is_error": true,
+      "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-c235572ad5 | tool=fs.create_directory | tier=low(低风险) | args_hash=0b5cc8e389e9634f | path=newdir2 | expires_at=2026-12-31T19:03:26+08:00 | expires_in=300s | retry=no | reason=写操作 fs.create_directory（低风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-c235572ad5 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-c235572ad5 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-c235572ad5 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。",
+      "approval_id": "apr-c235572ad5",
+      "latency_ms": 72.686,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-c235572ad5 | tool=fs.create_directory | tier=low(低风险) | args_hash=0b5cc8e389e9634f | path=newdir2 | expires_at=2026-12-31T19:03:26+08:00 | expires_in=300s | retry=no | reason=写操作 fs.create_directory（低风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-c235572ad5 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-c235572ad5 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-c235572ad5 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "local",
+      "label": "2-newdir2-absent",
+      "path": "newdir2",
+      "exists": false,
+      "content": null
+    },
+    {
+      "kind": "cli",
+      "label": "3-cli-approve",
+      "args": [
+        "approve",
+        "apr-c235572ad5"
+      ],
+      "returncode": 0,
+      "output": "已批准 apr-c235572ad5 (tool=fs.create_directory, tier=low)。批准有效期至 2026-12-31T19:00:28+08:00（120s），一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。\n"
+    },
+    {
+      "kind": "call",
+      "label": "4-resend-after-approve",
+      "tool": "fs.create_directory",
+      "arguments": {
+        "path": "newdir2"
+      },
+      "is_error": false,
+      "text": "Successfully created directory newdir2\n[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-c235572ad5 | tool=fs.create_directory | approved_at=2026-12-31T18:58:28+08:00 | approval_expires_at=2026-12-31T19:00:28+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。",
+      "approval_id": "apr-c235572ad5",
+      "latency_ms": 340.76,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully created directory newdir2"
+          },
+          {
+            "type": "text",
+            "text": "[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-c235572ad5 | tool=fs.create_directory | approved_at=2026-12-31T18:58:28+08:00 | approval_expires_at=2026-12-31T19:00:28+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。"
+          }
+        ],
+        "structuredContent": {
+          "content": "Successfully created directory newdir2"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "local",
+      "label": "5-newdir2-exists",
+      "path": "newdir2",
+      "exists": true,
+      "content": null
+    },
+    {
+      "kind": "call",
+      "label": "6-copy-configured-confirm-pending",
+      "tool": "fs.copy_file",
+      "arguments": {
+        "source": "src.txt",
+        "destination": "copied2.txt"
+      },
+      "is_error": true,
+      "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-85fdbe47b0 | tool=fs.copy_file | tier=low(低风险) | args_hash=0b06625df568a25b | source=src.txt | destination=copied2.txt | expires_at=2026-12-31T19:03:29+08:00 | expires_in=300s | retry=no | reason=写操作 fs.copy_file（低风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-85fdbe47b0 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-85fdbe47b0 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-85fdbe47b0 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。",
+      "approval_id": "apr-85fdbe47b0",
+      "latency_ms": 63.711,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-85fdbe47b0 | tool=fs.copy_file | tier=low(低风险) | args_hash=0b06625df568a25b | source=src.txt | destination=copied2.txt | expires_at=2026-12-31T19:03:29+08:00 | expires_in=300s | retry=no | reason=写操作 fs.copy_file（低风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-85fdbe47b0 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-85fdbe47b0 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-85fdbe47b0 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "cli",
+      "label": "7-cli-deny-copy",
+      "args": [
+        "deny",
+        "apr-85fdbe47b0"
+      ],
+      "returncode": 0,
+      "output": "已拒绝 apr-85fdbe47b0 (tool=fs.copy_file, tier=low)。拒绝有效期至 2026-12-31T19:08:31+08:00（600s）：豆包重发同一条调用仍会被拒绝；需要新审批请彻底停止该调用或换新路径。\n"
+    },
+    {
+      "kind": "call",
+      "label": "8-resend-after-deny-still-denied",
+      "tool": "fs.copy_file",
+      "arguments": {
+        "source": "src.txt",
+        "destination": "copied2.txt"
+      },
+      "is_error": true,
+      "text": "[gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=local_denied | approval_id=apr-85fdbe47b0 | tool=fs.copy_file | tier=low(低风险) | args_hash=0b06625df568a25b | source=src.txt | destination=copied2.txt | retry=no | reason=用户已在本机拒绝了这条写操作（approval_id=apr-85fdbe47b0）。本次调用未转发上游，文件没有被改动。不要重试同一调用，不要换用其他写工具、改参数或拆分内容绕过；请停下并告知用户：该写操作已被本机拒绝。",
+      "approval_id": "apr-85fdbe47b0",
+      "latency_ms": 78.862,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=local_denied | approval_id=apr-85fdbe47b0 | tool=fs.copy_file | tier=low(低风险) | args_hash=0b06625df568a25b | source=src.txt | destination=copied2.txt | retry=no | reason=用户已在本机拒绝了这条写操作（approval_id=apr-85fdbe47b0）。本次调用未转发上游，文件没有被改动。不要重试同一调用，不要换用其他写工具、改参数或拆分内容绕过；请停下并告知用户：该写操作已被本机拒绝。"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    }
+  ],
+  "trace_actions": {
+    "await_approval": 2,
+    "forward": 1,
+    "deny": 1
+  },
+  "trace_rule_hits": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0
+  },
+  "r5_trace_decisions": [
+    {
+      "seq": 1,
+      "chosen": "fs.create_directory",
+      "decision": "halt_write_pending",
+      "action": "await_approval",
+      "blocked": true,
+      "r5": {
+        "action": "await_approval",
+        "approval_id": "apr-c235572ad5",
+        "args_hash": "0b5cc8e389e9634fad5d571a09da98fba14f7a50950c4fe031930f633a140330",
+        "decision": "halt_write_pending",
+        "enforced": true,
+        "expires_at": "2026-12-31T19:03:26+08:00",
+        "path_sha256": "1fd3f49dbbb3a9c690910f10e134f394574d3a8e6b5becf8c56b924b8a2a1bd1",
+        "policy_action": "confirm",
+        "reason": "写操作需要本机带外确认",
+        "source": "pending_new",
+        "summary_digest": "474f1d6ce201a73c204406fba30b641b19cf8eac214994dfce7264afe17ae397",
+        "tier": "low"
+      }
+    },
+    {
+      "seq": 2,
+      "chosen": "fs.create_directory",
+      "decision": "forward",
+      "action": "forward",
+      "blocked": false,
+      "r5": {
+        "action": "forward",
+        "approval_expires_at": "2026-12-31T19:00:28+08:00",
+        "approval_id": "apr-c235572ad5",
+        "args_hash": "0b5cc8e389e9634fad5d571a09da98fba14f7a50950c4fe031930f633a140330",
+        "decision": "forward",
+        "enforced": true,
+        "path_sha256": "1fd3f49dbbb3a9c690910f10e134f394574d3a8e6b5becf8c56b924b8a2a1bd1",
+        "policy_action": "confirm",
+        "reason": "",
+        "source": "approval",
+        "summary_digest": "474f1d6ce201a73c204406fba30b641b19cf8eac214994dfce7264afe17ae397",
+        "tier": "low"
+      }
+    },
+    {
+      "seq": 3,
+      "chosen": "fs.copy_file",
+      "decision": "halt_write_pending",
+      "action": "await_approval",
+      "blocked": true,
+      "r5": {
+        "action": "await_approval",
+        "approval_id": "apr-85fdbe47b0",
+        "args_hash": "0b06625df568a25ba8018ca58db4f1c7f44a5d1fd2101552c3c814821e032b26",
+        "decision": "halt_write_pending",
+        "enforced": true,
+        "expires_at": "2026-12-31T19:03:29+08:00",
+        "path_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "policy_action": "confirm",
+        "reason": "写操作需要本机带外确认",
+        "source": "pending_new",
+        "summary_digest": "ca2bb937d78b41236753b5caf27d42072760478dbc8cb0a2264b27ae69c0bad4",
+        "tier": "low"
+      }
+    },
+    {
+      "seq": 4,
+      "chosen": "fs.copy_file",
+      "decision": "halt_write_denied",
+      "action": "deny",
+      "blocked": true,
+      "r5": {
+        "action": "deny",
+        "approval_id": "apr-85fdbe47b0",
+        "args_hash": "0b06625df568a25ba8018ca58db4f1c7f44a5d1fd2101552c3c814821e032b26",
+        "decision": "halt_write_denied",
+        "enforced": true,
+        "path_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "policy_action": "confirm",
+        "reason": "本机已拒绝该写操作，拒绝有效期内重发仍被拒绝",
+        "source": "local_denied",
+        "summary_digest": "ca2bb937d78b41236753b5caf27d42072760478dbc8cb0a2264b27ae69c0bad4",
+        "tier": "low"
+      }
+    }
+  ],
+  "trace_verify": {
+    "ok": true,
+    "records": 4,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ]
+  },
+  "approval_chain_verify": {
+    "ok": true,
+    "records": 6,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ]
+  },
+  "approval_chain_events": [
+    {
+      "seq": 1,
+      "decision": "halt_write_pending",
+      "state": "WAITING_APPROVAL",
+      "event": "pending",
+      "approval_id": "apr-c235572ad5",
+      "source": null,
+      "tool": "fs.create_directory",
+      "tier": "low"
+    },
+    {
+      "seq": 2,
+      "decision": "approve_write",
+      "state": "WAITING_APPROVAL",
+      "event": "approved",
+      "approval_id": "apr-c235572ad5",
+      "source": "local_cli",
+      "tool": "fs.create_directory",
+      "tier": "low"
+    },
+    {
+      "seq": 3,
+      "decision": "execute_write",
+      "state": "RUNNING",
+      "event": "executed",
+      "approval_id": "apr-c235572ad5",
+      "source": "approval",
+      "tool": "fs.create_directory",
+      "tier": "low"
+    },
+    {
+      "seq": 4,
+      "decision": "halt_write_pending",
+      "state": "WAITING_APPROVAL",
+      "event": "pending",
+      "approval_id": "apr-85fdbe47b0",
+      "source": null,
+      "tool": "fs.copy_file",
+      "tier": "low"
+    },
+    {
+      "seq": 5,
+      "decision": "deny_write",
+      "state": "HALTED_DENIED",
+      "event": "denied",
+      "approval_id": "apr-85fdbe47b0",
+      "source": "local_cli",
+      "tool": "fs.copy_file",
+      "tier": "low"
+    },
+    {
+      "seq": 6,
+      "decision": "deny_write",
+      "state": "HALTED_DENIED",
+      "event": "denied",
+      "approval_id": "apr-85fdbe47b0",
+      "source": "local_denied",
+      "tool": "fs.copy_file",
+      "tier": "low"
+    }
+  ],
+  "approval_store_rows": [
+    {
+      "approval_id": "apr-c235572ad5",
+      "tool": "fs.create_directory",
+      "tier": "low",
+      "status": "consumed",
+      "args_hash": "0b5cc8e389e9634fad5d571a09da98fba14f7a50950c4fe031930f633a140330",
+      "summary": {
+        "extra_argument_names": [],
+        "path": "newdir2",
+        "tool": "create_directory"
+      },
+      "resend_count": 1
+    },
+    {
+      "approval_id": "apr-85fdbe47b0",
+      "tool": "fs.copy_file",
+      "tier": "low",
+      "status": "denied",
+      "args_hash": "0b06625df568a25ba8018ca58db4f1c7f44a5d1fd2101552c3c814821e032b26",
+      "summary": {
+        "destination": "copied2.txt",
+        "extra_argument_names": [],
+        "source": "src.txt",
+        "tool": "copy_file"
+      },
+      "resend_count": 1
+    }
+  ],
+  "status_r5": {
+    "counts": {
+      "pending": 0,
+      "approved": 0,
+      "denied": 1,
+      "consumed": 1,
+      "expired": 0,
+      "total": 2
+    },
+    "write_calls": {
+      "policy_allow_forward": 0,
+      "pending": 2,
+      "pending_resent": 0,
+      "denied_policy": 0,
+      "denied_local": 1,
+      "queue_full": 0,
+      "expired": 0,
+      "executed": 1,
+      "would": 0
+    }
+  },
+  "status_view": "D2.2 治理状态  mode=enforce  generated_at=2026-12-31T18:58:31+08:00\n规则命中计数: R1=0 R2=0 R3=0 | 动作计数: forward=0 cache=0 block=0\n当前窗口: 0/16 条，TTL=300s\n  (窗口为空)\n  R2: 连续无变化=0 阈值=4 tripped=False state_hash=\n  R3: 最近60秒=0/120次 最近3600秒=0/1800次 等待(分/时)=0s/0s\n最近拦截/回填 (0 条):\n  (无)\nR5 写治理: enabled=True mode=enforce | 审批队列计数: pending=0 approved=0 denied=1 consumed=1 expired=0 total=2\n写调用计数: executed=1 pending_new=2 pending_resent=0 denied_policy=0 denied_local=1 queue_full=0 expired=0 low_risk_allow=0 would=0\n写工具分级表（生效值）:\n  create_directory  tier=low    default=allow   action=confirm requires_confirmation=True\n  copy_file         tier=low    default=allow   action=confirm requires_confirmation=True\n  write_file        tier=medium default=confirm action=confirm requires_confirmation=True\n  append_file       tier=medium default=confirm action=confirm requires_confirmation=True\n  edit_file         tier=medium default=confirm action=confirm requires_confirmation=True\n  move_file         tier=medium default=confirm action=confirm requires_confirmation=True\n  delete_file       tier=high   default=deny    action=deny    requires_confirmation=False\n  delete_directory  tier=high   default=deny    action=deny    requires_confirmation=False\n待审批 (0 条):\n  (无)\n审批链: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s5b-low-risk-configured-confirm\\trace\\r5-approval-chain.jsonl (records=6) | 审批库: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s5b-low-risk-configured-confirm\\trace\\r5-approvals.sqlite3 | 生效分级表: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s5b-low-risk-configured-confirm\\trace\\r5-write-policy.json\n最近 R5 事件:\n  [2026-12-31T18:58:26+08:00] event=pending source= tool=fs.create_directory tier=low args_hash=0b5cc8e389e9 approval_id=apr-c235572ad5\n  [2026-12-31T18:58:28+08:00] event=approved_consumed source= tool=fs.create_directory tier=low args_hash=0b5cc8e389e9 approval_id=apr-c235572ad5\n  [2026-12-31T18:58:29+08:00] event=executed source=approval tool=fs.create_directory tier=low args_hash=0b5cc8e389e9 approval_id=apr-c235572ad5 outcome=success\n  [2026-12-31T18:58:29+08:00] event=pending source= tool=fs.copy_file tier=low args_hash=0b06625df568 approval_id=apr-85fdbe47b0\n  [2026-12-31T18:58:31+08:00] event=denied source=local tool=fs.copy_file tier=low args_hash=0b06625df568 approval_id=apr-85fdbe47b0\n",
+  "leak_checks": [
+    {
+      "file": "s5b-low-risk-configured-confirm-trace.jsonl",
+      "forbidden_count": 4,
+      "hits": []
+    },
+    {
+      "file": "s5b-low-risk-configured-confirm-approval-chain.jsonl",
+      "forbidden_count": 4,
+      "hits": []
+    }
+  ],
+  "allowed_dir_after": [
+    "newdir2",
+    "src.txt"
+  ]
+}

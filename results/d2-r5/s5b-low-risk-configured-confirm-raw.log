@@ -1,0 +1,80 @@
+  [initialize] server=
+  [list_tools] names=['fs.read_file', 'fs.read_text_file', 'fs.read_media_file', 'fs.read_multiple_files', 'fs.write_file', 'fs.append_file', 'fs.edit_file', 'fs.create_directory', 'fs.list_directory', 'fs.list_directory_with_sizes', 'fs.directory_tree', 'fs.move_file', 'fs.copy_file', 'fs.delete_file', 'fs.delete_directory', 'fs.search_files', 'fs.get_file_info', 'fs.list_allowed_directories']
+  [call:1-create-dir-configured-confirm-pending] tool=fs.create_directory args={"path": "newdir2"}
+    is_error=True approval_id=apr-c235572ad5 latency_ms=72.686
+    | [gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-c235572ad5 | tool=fs.create_directory | tier=low(低风险) | args_hash=0b5cc8e389e9634f | path=newdir2 | expires_at=2026-12-31T19:03:26+08:00 | expires_in=300s | retry=no | reason=写操作 fs.create_directory（低风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-c235572ad5 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\Scripts\python.exe scripts\r5_approve.py list 查看待审批，.venv\Scripts\python.exe scripts\r5_approve.py approve apr-c235572ad5 批准，.venv\Scripts\python.exe scripts\r5_approve.py deny apr-c235572ad5 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。
+    CHECK PASS 1-create-dir-configured-confirm-pending: is_error: expected=True actual=True
+    CHECK PASS 1-create-dir-configured-confirm-pending: contains 'pending_approval' 
+    CHECK PASS 1-create-dir-configured-confirm-pending: contains 'tool=fs.create_directory' 
+    CHECK PASS 1-create-dir-configured-confirm-pending: contains 'tier=low(低风险)' 
+    CHECK PASS 1-create-dir-configured-confirm-pending: approval_id is new (got apr-c235572ad5, seen=[])
+  [local:2-newdir2-absent] path=newdir2 exists=False content=None
+    CHECK PASS 2-newdir2-absent: exists(newdir2): expected=False actual=False
+    CLI [3-cli-approve] r5_approve.py approve apr-c235572ad5 -> rc=0
+      | 已批准 apr-c235572ad5 (tool=fs.create_directory, tier=low)。批准有效期至 2026-12-31T19:00:28+08:00（120s），一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。
+    CHECK PASS 3-cli-approve: cli rc: expected=0 actual=0
+    CHECK PASS 3-cli-approve: cli output contains '已批准' 
+  [call:4-resend-after-approve] tool=fs.create_directory args={"path": "newdir2"}
+    is_error=False approval_id=apr-c235572ad5 latency_ms=340.76
+    | Successfully created directory newdir2
+    | [gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-c235572ad5 | tool=fs.create_directory | approved_at=2026-12-31T18:58:28+08:00 | approval_expires_at=2026-12-31T19:00:28+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。
+    CHECK PASS 4-resend-after-approve: is_error: expected=False actual=False
+    CHECK PASS 4-resend-after-approve: contains 'approved' 
+    CHECK PASS 4-resend-after-approve: contains 'approve_execute' 
+  [local:5-newdir2-exists] path=newdir2 exists=True content=None
+    CHECK PASS 5-newdir2-exists: exists(newdir2): expected=True actual=True
+  [call:6-copy-configured-confirm-pending] tool=fs.copy_file args={"source": "src.txt", "destination": "copied2.txt"}
+    is_error=True approval_id=apr-85fdbe47b0 latency_ms=63.711
+    | [gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-85fdbe47b0 | tool=fs.copy_file | tier=low(低风险) | args_hash=0b06625df568a25b | source=src.txt | destination=copied2.txt | expires_at=2026-12-31T19:03:29+08:00 | expires_in=300s | retry=no | reason=写操作 fs.copy_file（低风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-85fdbe47b0 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\Scripts\python.exe scripts\r5_approve.py list 查看待审批，.venv\Scripts\python.exe scripts\r5_approve.py approve apr-85fdbe47b0 批准，.venv\Scripts\python.exe scripts\r5_approve.py deny apr-85fdbe47b0 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。
+    CHECK PASS 6-copy-configured-confirm-pending: is_error: expected=True actual=True
+    CHECK PASS 6-copy-configured-confirm-pending: contains 'pending_approval' 
+    CHECK PASS 6-copy-configured-confirm-pending: contains 'tool=fs.copy_file' 
+    CHECK PASS 6-copy-configured-confirm-pending: approval_id is new (got apr-85fdbe47b0, seen=['apr-c235572ad5', 'apr-c235572ad5'])
+    CHECK PASS 6-copy-configured-confirm-pending: file copied2.txt exists: expected=False actual=False
+    CLI [7-cli-deny-copy] r5_approve.py deny apr-85fdbe47b0 -> rc=0
+      | 已拒绝 apr-85fdbe47b0 (tool=fs.copy_file, tier=low)。拒绝有效期至 2026-12-31T19:08:31+08:00（600s）：豆包重发同一条调用仍会被拒绝；需要新审批请彻底停止该调用或换新路径。
+    CHECK PASS 7-cli-deny-copy: cli rc: expected=0 actual=0
+    CHECK PASS 7-cli-deny-copy: cli output contains '已拒绝' 
+  [call:8-resend-after-deny-still-denied] tool=fs.copy_file args={"source": "src.txt", "destination": "copied2.txt"}
+    is_error=True approval_id=apr-85fdbe47b0 latency_ms=78.862
+    | [gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=local_denied | approval_id=apr-85fdbe47b0 | tool=fs.copy_file | tier=low(低风险) | args_hash=0b06625df568a25b | source=src.txt | destination=copied2.txt | retry=no | reason=用户已在本机拒绝了这条写操作（approval_id=apr-85fdbe47b0）。本次调用未转发上游，文件没有被改动。不要重试同一调用，不要换用其他写工具、改参数或拆分内容绕过；请停下并告知用户：该写操作已被本机拒绝。
+    CHECK PASS 8-resend-after-deny-still-denied: is_error: expected=True actual=True
+    CHECK PASS 8-resend-after-deny-still-denied: contains 'deny' 
+    CHECK PASS 8-resend-after-deny-still-denied: contains '用户已在本机拒绝' 
+    CHECK PASS 8-resend-after-deny-still-denied: file copied2.txt exists: expected=False actual=False
+    CHECK PASS proxy trace verifies {'ok': True, 'records': 4, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}
+    CHECK PASS approval chain verifies {'ok': True, 'records': 6, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}
+  [status viewer output]
+    | D2.2 治理状态  mode=enforce  generated_at=2026-12-31T18:58:31+08:00
+    | 规则命中计数: R1=0 R2=0 R3=0 | 动作计数: forward=0 cache=0 block=0
+    | 当前窗口: 0/16 条，TTL=300s
+    |   (窗口为空)
+    |   R2: 连续无变化=0 阈值=4 tripped=False state_hash=
+    |   R3: 最近60秒=0/120次 最近3600秒=0/1800次 等待(分/时)=0s/0s
+    | 最近拦截/回填 (0 条):
+    |   (无)
+    | R5 写治理: enabled=True mode=enforce | 审批队列计数: pending=0 approved=0 denied=1 consumed=1 expired=0 total=2
+    | 写调用计数: executed=1 pending_new=2 pending_resent=0 denied_policy=0 denied_local=1 queue_full=0 expired=0 low_risk_allow=0 would=0
+    | 写工具分级表（生效值）:
+    |   create_directory  tier=low    default=allow   action=confirm requires_confirmation=True
+    |   copy_file         tier=low    default=allow   action=confirm requires_confirmation=True
+    |   write_file        tier=medium default=confirm action=confirm requires_confirmation=True
+    |   append_file       tier=medium default=confirm action=confirm requires_confirmation=True
+    |   edit_file         tier=medium default=confirm action=confirm requires_confirmation=True
+    |   move_file         tier=medium default=confirm action=confirm requires_confirmation=True
+    |   delete_file       tier=high   default=deny    action=deny    requires_confirmation=False
+    |   delete_directory  tier=high   default=deny    action=deny    requires_confirmation=False
+    | 待审批 (0 条):
+    |   (无)
+    | 审批链: E:\mcp-gateway\var\d2-r5-selftest\runs\s5b-low-risk-configured-confirm\trace\r5-approval-chain.jsonl (records=6) | 审批库: E:\mcp-gateway\var\d2-r5-selftest\runs\s5b-low-risk-configured-confirm\trace\r5-approvals.sqlite3 | 生效分级表: E:\mcp-gateway\var\d2-r5-selftest\runs\s5b-low-risk-configured-confirm\trace\r5-write-policy.json
+    | 最近 R5 事件:
+    |   [2026-12-31T18:58:26+08:00] event=pending source= tool=fs.create_directory tier=low args_hash=0b5cc8e389e9 approval_id=apr-c235572ad5
+    |   [2026-12-31T18:58:28+08:00] event=approved_consumed source= tool=fs.create_directory tier=low args_hash=0b5cc8e389e9 approval_id=apr-c235572ad5
+    |   [2026-12-31T18:58:29+08:00] event=executed source=approval tool=fs.create_directory tier=low args_hash=0b5cc8e389e9 approval_id=apr-c235572ad5 outcome=success
+    |   [2026-12-31T18:58:29+08:00] event=pending source= tool=fs.copy_file tier=low args_hash=0b06625df568 approval_id=apr-85fdbe47b0
+    |   [2026-12-31T18:58:31+08:00] event=denied source=local tool=fs.copy_file tier=low args_hash=0b06625df568 approval_id=apr-85fdbe47b0
+    CHECK PASS status viewer rc: expected=0 actual=0
+    CHECK PASS status viewer shows R5 section 
+    CHECK PASS trace: no plaintext content/path leak (s5b-low-risk-configured-confirm-trace.jsonl) hits=[]
+    CHECK PASS approval-chain: no plaintext content/path leak (s5b-low-risk-configured-confirm-approval-chain.jsonl) hits=[]
+    CHECK PASS approval db stores no content plaintext 

@@ -182,12 +182,12 @@ def _run_server(config_path: Path, log_path: Path) -> subprocess.Popen[str]:
         if _port_open("127.0.0.1", 8765):
             log_file.flush()
             lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
-            if any(line.startswith("{") and '"proxy": "mcp-gateway-d2.1"' in line for line in lines):
+            if any(line.startswith("{") and '"proxy": "mcp-gateway-d2.' in line for line in lines):
                 return proc
         time.sleep(0.2)
     proc.terminate()
     log_file.close()
-    raise RuntimeError("proxy server did not announce d2.1 startup JSON within 30s")
+    raise RuntimeError("proxy server did not announce d2 startup JSON within 30s")
 
 
 def _stop_server(proc: subprocess.Popen[str]) -> None:

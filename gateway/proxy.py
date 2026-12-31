@@ -1,18 +1,25 @@
-"""D2.1 read-only HTTP proxy for a real stdio MCP upstream with generic governance.
+"""D2.2 HTTP proxy for a real stdio MCP upstream with generic governance (R1/R2/R3/R5).
 
 Scope stays isolated from the task-bound termination-control gateway:
 
 * one local Streamable HTTP endpoint (``127.0.0.1:8765/mcp``) with the same
   per-startup Bearer token / Origin / Host checks as the D1 probe;
-* upstream servers are declared in a local JSON config; the example only uses
-  the official ``@modelcontextprotocol/server-filesystem@2.6.0`` read-only mode;
-* the gateway layer independently filters write tools and exposes read-only
-  tools under ``<upstream>.<tool>`` names;
+* upstream servers are declared in a local JSON config; the filesystem upstream
+  is the official ``@modelcontextprotocol/server-filesystem@2.6.0`` (without
+  ``--read-only`` since D2.2: write tools are governed by R5 instead of hidden);
+* read-only tools are exposed under ``<upstream>.<tool>`` names; when R5 is
+  active the write tools are exposed too and classified into tiers
+  (low ``allow`` / medium ``confirm`` / high ``deny``) by
+  :class:`gateway.write_governance.WritePolicy`;
 * every ``tools/call`` appends to a hash-chained trace (hashes, latency,
   action/rule/window summary and outcome only -- never argument/result bytes);
 * R1 duplicate replay, R2 no-progress plateau and R3 per-minute/hour budget
   are enforced through :class:`gateway.governance.GovernanceEngine` (default
-  ``enforce``, configurable to ``observe-only`` or ``off`` per rule).
+  ``enforce``, configurable to ``observe-only`` or ``off`` per rule);
+* R5 write calls never reach R1/R2/R3: they go through
+  :class:`gateway.write_governance.WriteGovernanceEngine` (pending approval
+  queue + local CLI decisions + single-use credentials bound to tool and exact
+  arguments; lifecycle events go to a separate hash-chained approval log).
 """
 from __future__ import annotations
 
@@ -24,7 +31,7 @@ import sys
 import time
 import uuid
 from contextlib import AsyncExitStack, asynccontextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
@@ -45,6 +52,12 @@ from .trace.record import StopCheck, TraceRecord
 from .trace.sink import JsonlSink
 from .upstream import StdioUpstream, UpstreamFailure, tail_of_exception
 from .version import GATEWAY_VERSION
+from .write_governance import (
+    WriteGovernanceEngine,
+    WritePolicy,
+    summary_trace_extra,
+    write_args_digest,
+)
 
 __all__ = [
     "DEFAULT_PROXY_CONFIG",
@@ -234,6 +247,14 @@ def load_proxy_config(path: Optional[str | Path] = None) -> ProxyConfig:
     if raw_governance is None:
         raw_governance = gateway.get("governance")
     governance = GovernanceConfig.from_dict(raw_governance)
+    # R5 approval store / chain paths may be given as repo-relative paths.
+    r5 = governance.r5
+    r5_db = str(_resolve_path(r5.approval_db)) if r5.approval_db else None
+    r5_chain = str(_resolve_path(r5.chain_file)) if r5.chain_file else None
+    if r5_db != r5.approval_db or r5_chain != r5.chain_file:
+        governance = replace(
+            governance, r5=replace(r5, approval_db=r5_db, chain_file=r5_chain)
+        )
     return ProxyConfig(
         name=name,
         mode=mode,
@@ -272,6 +293,9 @@ class ExposedTool:
     annotations: Any = None
     output_schema: Any = None
     title: Optional[str] = None
+    #: D2.2 R5: set for write tools exposed under tiered governance.
+    write_tier: Optional[str] = None
+    write_policy: Optional[str] = None
 
     def to_mcp(self) -> types.Tool:
         return types.Tool(
@@ -323,19 +347,54 @@ def _is_read_only(tool: Any) -> bool:
 
 
 def filter_tools(
-    upstream: str, tools: Sequence[Any]
+    upstream: str,
+    tools: Sequence[Any],
+    *,
+    write_policy: Optional[WritePolicy] = None,
 ) -> Tuple[List[ExposedTool], List[FilteredTool]]:
-    """Gateway-side fail-closed read-only filter.
+    """Gateway-side fail-closed tool filter with D2.2 R5 tiered write exposure.
 
-    Order matters: the explicit write denylist wins even if a broken upstream
-    sets ``readOnlyHint=true`` on a write tool.
+    Without ``write_policy`` the D1.1 behaviour is kept: every write tool is
+    filtered out (``write_tool_denylist``). With a :class:`WritePolicy` the
+    write tools are exposed too, each annotated with its tier and current
+    policy in the description; enforcement happens per call in
+    :class:`ProxyRuntime`, so exposure never means "allowed".
+
+    Order matters for read tools: the explicit write denylist wins even if a
+    broken upstream sets ``readOnlyHint=true`` on a write tool.
     """
     exposed: List[ExposedTool] = []
     filtered: List[FilteredTool] = []
     for tool in tools:
         original_name = str(tool.name)
         if original_name in WRITE_TOOL_DENYLIST:
-            filtered.append(FilteredTool(upstream, original_name, "write_tool_denylist"))
+            if write_policy is None:
+                filtered.append(FilteredTool(upstream, original_name, "write_tool_denylist"))
+                continue
+            exposed_name = resolve_exposed_name(upstream, original_name)
+            if len(exposed_name) > 64:
+                filtered.append(FilteredTool(upstream, original_name, "exposed_name_too_long"))
+                continue
+            entry = write_policy.entry_for(original_name)
+            annotations = getattr(tool, "annotations", None)
+            if annotations is not None:
+                # A write tool must never advertise itself as read-only.
+                annotations = annotations.model_copy(update={"read_only_hint": False})
+            exposed.append(
+                ExposedTool(
+                    upstream=upstream,
+                    upstream_name=original_name,
+                    exposed_name=exposed_name,
+                    description=str(getattr(tool, "description", "") or "")
+                    + write_policy.description_suffix(original_name),
+                    input_schema=dict(getattr(tool, "input_schema", {}) or {}),
+                    annotations=annotations,
+                    output_schema=getattr(tool, "output_schema", None),
+                    title=getattr(tool, "title", None),
+                    write_tier=(entry.tier if entry is not None else "unknown"),
+                    write_policy=(entry.action if entry is not None else "deny"),
+                )
+            )
             continue
         if original_name not in FILESYSTEM_READ_ONLY_TOOLS and not _is_read_only(tool):
             filtered.append(FilteredTool(upstream, original_name, "not_read_only"))
@@ -366,9 +425,12 @@ def filter_tools(
 
 
 def build_catalog(
-    upstream: str, tools: Sequence[Any]
+    upstream: str,
+    tools: Sequence[Any],
+    *,
+    write_policy: Optional[WritePolicy] = None,
 ) -> ProxyCatalog:
-    exposed, filtered = filter_tools(upstream, tools)
+    exposed, filtered = filter_tools(upstream, tools, write_policy=write_policy)
     return ProxyCatalog(tools=tuple(exposed), filtered=tuple(filtered))
 
 
@@ -423,6 +485,7 @@ class ProxyTraceWriter:
         attempted: Optional[Sequence[str]] = None,
         args_hash: Optional[str] = None,
         rules_version: str = "observe-only",
+        r5: Optional[Mapping[str, Any]] = None,
     ) -> TraceRecord:
         seq, prev_hash = self.sink.expected_next()
         if args_hash is None:
@@ -440,8 +503,12 @@ class ProxyTraceWriter:
             extra["would_action"] = would_action
         if blocked:
             extra["blocked"] = True
+        if r5 is not None:
+            extra["r5"] = dict(r5)
         summary = dict(window_summary or {})
-        stop_hit = rule is not None and (action in {"cache", "block"} or not enforced)
+        stop_hit = rule is not None and (
+            action in {"cache", "block", "await_approval", "deny"} or not enforced
+        )
         stop_check = StopCheck(
             rule=rule,
             hit=bool(stop_hit),
@@ -570,20 +637,57 @@ class ProxyRuntime:
         self._lock = anyio.Lock()
         self._trace_broken = False
         self.governance: Optional[GovernanceEngine] = None
+        self.write_governance: Optional[WriteGovernanceEngine] = None
         self.status_file = self.trace.path.parent / "governance-status.json"
+
+    # -- governance engines -------------------------------------------------
+
+    def _write_governance_active(self) -> bool:
+        return (
+            bool(self.config.governance.r5.enabled)
+            and self.config.governance.mode != "off"
+        )
+
+    def _write_policy(self) -> Optional[WritePolicy]:
+        if not self._write_governance_active():
+            return None
+        return WritePolicy(self.config.governance.r5)
+
+    def _ensure_write_governance(self) -> WriteGovernanceEngine:
+        if self.write_governance is None:
+            catalog = self.catalog or ProxyCatalog((), ())
+            write_tools = [
+                tool.exposed_name for tool in catalog.tools if self._is_write_tool(tool)
+            ]
+            self.write_governance = WriteGovernanceEngine(
+                self.config.governance.r5,
+                mode=self.config.governance.mode,
+                trace_dir=self.trace.path.parent,
+                write_tools=write_tools,
+            )
+        return self.write_governance
+
+    def _is_write_tool(self, entry: ExposedTool) -> bool:
+        return entry.upstream_name in WRITE_TOOL_DENYLIST or (
+            entry.write_tier is not None and entry.write_tier != ""
+        )
 
     def _ensure_governance(self) -> GovernanceEngine:
         if self.governance is None:
             catalog = self.catalog or ProxyCatalog((), ())
+            r5_status = None
+            if self._write_governance_active():
+                r5_status = lambda: self._ensure_write_governance().status_payload()  # noqa: E731
             self.governance = GovernanceEngine(
                 self.config.governance,
                 [tool.exposed_name for tool in catalog.tools],
                 status_file=self.status_file,
+                r5_status=r5_status,
             )
         return self.governance
 
     def _rules_version(self) -> str:
-        return f"d2.1-governance({self.config.governance.mode})"
+        return f"d2.2-governance({self.config.governance.mode})"
 
     async def start(self) -> None:
         stack = AsyncExitStack()
@@ -592,9 +696,12 @@ class ProxyRuntime:
                 await stack.enter_async_context(upstream)
             exposed_all: List[ExposedTool] = []
             filtered_all: List[FilteredTool] = []
+            write_policy = self._write_policy()
             for upstream in self.upstreams:
                 listed = await upstream.session.list_tools()
-                exposed, filtered = filter_tools(upstream.name, listed.tools)
+                exposed, filtered = filter_tools(
+                    upstream.name, listed.tools, write_policy=write_policy
+                )
                 exposed_all.extend(exposed)
                 filtered_all.extend(filtered)
                 cap = upstream.session.server_capabilities
@@ -613,6 +720,9 @@ class ProxyRuntime:
                 tools=tuple(exposed_all), filtered=tuple(filtered_all)
             )
             self.governance = None
+            self.write_governance = None
+            if self._write_governance_active():
+                self._ensure_write_governance()
             self._ensure_governance()
             self._stack = stack
         except BaseException:
@@ -628,12 +738,24 @@ class ProxyRuntime:
     def startup_payload(self) -> Dict[str, Any]:
         catalog = self.catalog or ProxyCatalog((), ())
         governance = self._ensure_governance()
+        r5_payload: Optional[Dict[str, Any]] = None
+        if self._write_governance_active():
+            r5 = self._ensure_write_governance()
+            r5_payload = {
+                "enabled": True,
+                "mode": self.config.governance.mode,
+                "policy_table": r5.policy.table(),
+                "policy_file": str(r5.policy_file),
+                "approval_db": str(r5.db_path),
+                "chain_file": str(r5.chain_path),
+            }
         payload = {
-            "proxy": "mcp-gateway-d2.1",
+            "proxy": "mcp-gateway-d2.2",
             "mode": self.config.mode,
             "governance_mode": self.config.governance.mode,
             "governance": self.config.governance.to_dict(),
             "governance_status_file": str(self.status_file),
+            "r5": r5_payload,
             "upstreams": [
                 {
                     "name": spec.name,
@@ -660,7 +782,15 @@ class ProxyRuntime:
             "trace_file": str(self.trace.path),
             "trace_dir": str(self.trace.path.parent),
             "run_id": self.trace.run_id,
-            "rules": f"governance mode={self.config.governance.mode}: R1/R2/R3 generic rules; R4/R5/R6 not enabled",
+            "rules": (
+                f"governance mode={self.config.governance.mode}: R1/R2/R3 generic read rules; "
+                + (
+                    "R5 write governance enabled (tiered exposure + local out-of-band approval); "
+                    if self._write_governance_active()
+                    else "R5 write governance disabled (write tools filtered); "
+                )
+                + "R4/R6 task-bound rules not enabled"
+            ),
         }
         # Keep the governance engine status snapshot fresh on startup.
         governance.refresh_status()
@@ -693,11 +823,16 @@ class ProxyRuntime:
                     resolve_exposed_name(item.upstream, item.upstream_name): item.reason
                     for item in catalog.filtered
                 }
-                reason = filtered_reasons.get(exposed_name, "not_in_read_only_catalog")
+                reason = filtered_reasons.get(exposed_name, "not_in_exposed_catalog")
+                if self._write_governance_active():
+                    scope_text = (
+                        "写工具已纳入 R5 分级治理，但只暴露已登记的文件系统工具；该名称不在工具清单内。"
+                    )
+                else:
+                    scope_text = "R5 写治理未开启，本代理只暴露只读工具。"
                 result = _proxy_error_result(
                     f"[gateway] tool {exposed_name!r} is not exposed "
-                    f"({reason}); this proxy only serves read-only tools. "
-                    f"请停下，不要重试同一调用或尝试写工具。"
+                    f"({reason}); {scope_text}请停下，不要重试同一调用或换个名字绕过。"
                 )
                 await self._record_or_fail(
                     offered=offered,
@@ -718,6 +853,15 @@ class ProxyRuntime:
                     rules_version=self._rules_version(),
                 )
                 return result
+
+            if self._is_write_tool(entry):
+                return await self._handle_write_call(
+                    entry=entry,
+                    exposed_name=exposed_name,
+                    arguments=arguments,
+                    offered=offered,
+                    start=start,
+                )
 
             plan = governance.pre_call(exposed_name, args_hash)
             if plan.action in {"cache", "block"} and plan.result is not None:
@@ -810,6 +954,136 @@ class ProxyRuntime:
             )
             return result
 
+    async def _handle_write_call(
+        self,
+        *,
+        entry: ExposedTool,
+        exposed_name: str,
+        arguments: Mapping[str, Any],
+        offered: Sequence[str],
+        start: float,
+    ) -> types.CallToolResult:
+        """D2.2 R5: write calls go through tiered policy + out-of-band approval.
+
+        R1/R2/R3 are read-path rules and are not consulted here: a write result
+        must never be cached/replayed, and a pending/denied write must never be
+        forwarded.  Every decision lands in the proxy trace (rule=R5) and, for
+        approval lifecycle events, in the hash-chained approval log.
+        """
+        governance = self._ensure_governance()
+        r5 = self._ensure_write_governance()
+        # Exact binding digest (tool + raw arguments), NOT the redact+normalize
+        # read identity: approvals bind the exact bytes the user approved.
+        args_hash = write_args_digest(exposed_name, arguments)
+        decision = r5.evaluate_write(
+            exposed_name, entry.upstream_name, arguments, args_hash
+        )
+        r5_payload = decision.trace_payload()
+        if decision.action in {"await_approval", "deny"}:
+            result = _proxy_error_result(
+                decision.text or "[gateway] R5 写操作未放行；请停下并告知用户。"
+            )
+            await self._record_or_fail(
+                offered=offered,
+                chosen=exposed_name,
+                arguments=arguments,
+                result=result,
+                latency_ms=int(round((time.monotonic() - start) * 1000)),
+                decision=decision.decision,
+                outcome="error",
+                upstream=entry.upstream,
+                upstream_tool=entry.upstream_name,
+                blocked=True,
+                action=decision.action,
+                rule="R5",
+                window_summary=governance.window_summary(),
+                enforced=decision.enforced,
+                would_action=decision.would_action,
+                attempted=["R5"],
+                args_hash=args_hash,
+                rules_version=self._rules_version(),
+                r5=r5_payload,
+            )
+            governance.refresh_status()
+            return result
+
+        upstream = self._by_name.get(entry.upstream)
+        if upstream is None:
+            result = _proxy_error_result(
+                f"[gateway] upstream {entry.upstream!r} is not running; "
+                f"请停止调用并向用户汇报网关上游未启动。"
+            )
+            r5.finish_write(
+                decision,
+                result_payload=_tool_result_payload(result),
+                is_error=True,
+            )
+            await self._record_or_fail(
+                offered=offered,
+                chosen=exposed_name,
+                arguments=arguments,
+                result=result,
+                latency_ms=int(round((time.monotonic() - start) * 1000)),
+                decision="forward",
+                outcome="error",
+                upstream=entry.upstream,
+                upstream_tool=entry.upstream_name,
+                blocked=False,
+                action="forward",
+                rule="R5",
+                window_summary=governance.window_summary(),
+                enforced=decision.enforced,
+                would_action=decision.would_action,
+                attempted=["R5"],
+                args_hash=args_hash,
+                rules_version=self._rules_version(),
+                r5=r5_payload,
+            )
+            governance.refresh_status()
+            return result
+
+        try:
+            result = await upstream.call_tool(entry.upstream_name, arguments)
+        except UpstreamFailure as exc:
+            result = _proxy_error_result(
+                f"[gateway] upstream {entry.upstream}.{entry.upstream_name} failed: "
+                f"{tail_of_exception(exc)}"
+            )
+        r5.finish_write(
+            decision,
+            result_payload=_tool_result_payload(result),
+            is_error=result.is_error,
+        )
+        notice = decision.forward_notice()
+        if notice:
+            result.content = list(result.content) + [
+                types.TextContent(type="text", text=notice)
+            ]
+        latency_ms = int(round((time.monotonic() - start) * 1000))
+        await self._record_or_fail(
+            offered=offered,
+            chosen=exposed_name,
+            arguments=arguments,
+            result=result,
+            latency_ms=latency_ms,
+            decision="forward",
+            outcome="error" if result.is_error else "success",
+            upstream=entry.upstream,
+            upstream_tool=entry.upstream_name,
+            blocked=False,
+            action="forward",
+            rule="R5",
+            window_summary=governance.window_summary(),
+            enforced=decision.enforced,
+            would_action=decision.would_action,
+            attempted=["R5"],
+            args_hash=args_hash,
+            rules_version=self._rules_version(),
+            r5=r5_payload,
+        )
+        governance.refresh_status()
+        return result
+
     async def _record_or_fail(
         self,
         *,
@@ -832,6 +1106,7 @@ class ProxyRuntime:
         args_hash: Optional[str] = None,
         rules_version: Optional[str] = None,
         trace_payload: Optional[Mapping[str, Any]] = None,
+        r5: Optional[Mapping[str, Any]] = None,
     ) -> None:
         try:
             self.trace.record(
@@ -857,6 +1132,7 @@ class ProxyRuntime:
                 attempted=attempted,
                 args_hash=args_hash,
                 rules_version=rules_version or self._rules_version(),
+                r5=r5,
             )
         except Exception as exc:  # noqa: BLE001 - fail closed on any trace failure
             self._trace_broken = True
@@ -920,9 +1196,11 @@ def create_app(
         config.name,
         version=GATEWAY_VERSION,
         instructions=(
-            "D2.1 read-only filesystem proxy with generic governance: namespaced "
-            "read-only tools, hash-chained trace, R1 duplicate cache replay, "
-            "R2 no-progress plateau block, R3 per-minute/per-hour budget block."
+            "D2.2 local filesystem proxy with generic governance: namespaced "
+            "read-only tools, tiered write tools under R5 (low allow / medium "
+            "confirm with local out-of-band approval / high deny), hash-chained "
+            "trace, R1 duplicate cache replay, R2 no-progress plateau block, "
+            "R3 per-minute/per-hour budget block."
         ),
         lifespan=_lifespan,
         on_list_tools=runtime.handle_list_tools,

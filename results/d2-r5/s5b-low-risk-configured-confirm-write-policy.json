@@ -1,0 +1,89 @@
+{
+  "schema": "r5-write-policy-table-v1",
+  "generated_at": "2026-12-31T18:58:31+08:00",
+  "mode": "enforce",
+  "rule": "R5",
+  "note": "effective write-tool tier table; source of truth for defaults and rationale is config/r5-write-classification.json; overrides from governance.rules.R5.tools",
+  "tools": [
+    {
+      "tool": "create_directory",
+      "tier": "low",
+      "tier_label": "低风险",
+      "default_action": "allow",
+      "action": "confirm",
+      "overridden": true,
+      "requires_confirmation": true,
+      "rationale": "只在允许目录内创建一个空目录：不写入任何文件内容、不覆盖既有文件、不删除文件。默认直接放行但每次调用都写轨迹与审批链；可在本地配置 governance.rules.R5.tools 里把它设为 confirm 或 deny 收紧。"
+    },
+    {
+      "tool": "copy_file",
+      "tier": "low",
+      "tier_label": "低风险",
+      "default_action": "allow",
+      "action": "confirm",
+      "overridden": true,
+      "requires_confirmation": true,
+      "rationale": "只在允许目录内把已存在的源文件复制到目标路径：内容来自用户允许目录里本来就有的文件，模型不能指定任意新内容，也不删除源文件。残余风险是可用已有文件覆盖另一个允许路径的文件内容，如需收紧在本地配置设为 confirm 或 deny。"
+    },
+    {
+      "tool": "write_file",
+      "tier": "medium",
+      "tier_label": "中风险",
+      "default_action": "confirm",
+      "action": "confirm",
+      "overridden": false,
+      "requires_confirmation": true,
+      "rationale": "把模型给出的任意内容整体写入/覆盖目标文件，内容完全由调用方指定，属于典型的模型可控写盘，默认必须本机带外确认；批准凭据绑定工具名、参数哈希（含内容 SHA-256）与有效期，一次性使用。"
+    },
+    {
+      "tool": "append_file",
+      "tier": "medium",
+      "tier_label": "中风险",
+      "default_action": "confirm",
+      "action": "confirm",
+      "overridden": false,
+      "requires_confirmation": true,
+      "rationale": "在文件尾部追加模型给出的任意内容，写入能力与 write_file 同级（可分多次追加任意字节），默认必须本机带外确认，且与 write_file 的批准互不通用。"
+    },
+    {
+      "tool": "edit_file",
+      "tier": "medium",
+      "tier_label": "中风险",
+      "default_action": "confirm",
+      "action": "confirm",
+      "overridden": false,
+      "requires_confirmation": true,
+      "rationale": "按模型给出的 oldText/newText 替换把已有文件改写成任意内容（编辑即写入），默认必须本机带外确认。"
+    },
+    {
+      "tool": "move_file",
+      "tier": "medium",
+      "tier_label": "中风险",
+      "default_action": "confirm",
+      "action": "confirm",
+      "overridden": false,
+      "requires_confirmation": true,
+      "rationale": "移动/改名会让文件从原路径消失，并可能覆盖目标路径上的既有文件，属于破坏原目录布局的写操作，默认必须本机带外确认。"
+    },
+    {
+      "tool": "delete_file",
+      "tier": "high",
+      "tier_label": "高风险",
+      "default_action": "deny",
+      "action": "deny",
+      "overridden": false,
+      "requires_confirmation": false,
+      "rationale": "不可逆删除文件，没有任何自动恢复手段：默认直接拒绝，不生成审批编号。本地配置可以把它显式改为 confirm（仍需本机带外审批，且 filesystem 上游默认还会二次要求删除确认）；配置为 allow 会在加载配置时被拒绝。"
+    },
+    {
+      "tool": "delete_directory",
+      "tier": "high",
+      "tier_label": "高风险",
+      "default_action": "deny",
+      "action": "deny",
+      "overridden": false,
+      "requires_confirmation": false,
+      "rationale": "不可逆删除目录（上游只删空目录，不递归，但目录本身不可恢复）：默认直接拒绝；与 delete_file 同级，本地配置只能显式改为 confirm，不能直接放行。"
+    }
+  ]
+}

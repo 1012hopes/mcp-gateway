@@ -1,0 +1,51 @@
+[
+  {
+    "approval_id": "apr-c235572ad5",
+    "tool": "fs.create_directory",
+    "upstream_tool": "create_directory",
+    "tier": "low",
+    "policy_action": "confirm",
+    "args_hash": "0b5cc8e389e9634fad5d571a09da98fba14f7a50950c4fe031930f633a140330",
+    "status": "consumed",
+    "created_at": 1798714706.1312265,
+    "expires_at": 1798715006.1312265,
+    "decided_at": 1798714708.5400643,
+    "decision_note": "",
+    "decided_by": "local-user",
+    "approval_expires_at": 1798714828.5400643,
+    "consumed_at": 1798714708.7782414,
+    "deny_until": null,
+    "last_resend_at": 1798714708.7782414,
+    "resend_count": 1,
+    "summary": {
+      "extra_argument_names": [],
+      "path": "newdir2",
+      "tool": "create_directory"
+    }
+  },
+  {
+    "approval_id": "apr-85fdbe47b0",
+    "tool": "fs.copy_file",
+    "upstream_tool": "copy_file",
+    "tier": "low",
+    "policy_action": "confirm",
+    "args_hash": "0b06625df568a25ba8018ca58db4f1c7f44a5d1fd2101552c3c814821e032b26",
+    "status": "denied",
+    "created_at": 1798714709.1175704,
+    "expires_at": 1798715009.1175704,
+    "decided_at": 1798714711.409361,
+    "decision_note": "",
+    "decided_by": "local-user",
+    "approval_expires_at": null,
+    "consumed_at": null,
+    "deny_until": 1798715311.409361,
+    "last_resend_at": 1798714711.650059,
+    "resend_count": 1,
+    "summary": {
+      "destination": "copied2.txt",
+      "extra_argument_names": [],
+      "source": "src.txt",
+      "tool": "copy_file"
+    }
+  }
+]

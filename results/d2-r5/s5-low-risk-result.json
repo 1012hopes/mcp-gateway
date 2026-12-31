@@ -1,0 +1,368 @@
+{
+  "scenario": "s5-low-risk",
+  "ok": true,
+  "error": null,
+  "checks": [
+    {
+      "label": "1-create-directory-default-allow: is_error",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "1-create-directory-default-allow: contains 'policy_allow'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-create-directory-default-allow: contains 'tier=low'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-create-directory-default-allow: contains '低风险写工具按本地分级配置直接放行'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-create-directory-default-allow: not_contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-create-directory-default-allow: no approval_id",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "label": "2-newdir-exists: exists(newdir)",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "2b-copy-file-default-allow: is_error",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "2b-copy-file-default-allow: contains 'policy_allow'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "2b-copy-file-default-allow: contains 'tier=low'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "2b-copy-file-default-allow: not_contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "2b-copy-file-default-allow: no approval_id",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "label": "2b-copy-file-default-allow: file copied.txt exists",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "2b-copy-file-default-allow: file copied.txt content",
+      "expected": "D2.2 R5 copy 源文件\n",
+      "actual": "D2.2 R5 copy 源文件\n",
+      "pass": true
+    },
+    {
+      "label": "3-cli-list-empty: cli rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "3-cli-list-empty: cli output contains '待审批 (0 条)'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "proxy trace verifies",
+      "expected": true,
+      "actual": true,
+      "detail": "{'ok': True, 'records': 2, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}",
+      "pass": true
+    },
+    {
+      "label": "approval chain verifies",
+      "expected": true,
+      "actual": true,
+      "detail": "{'ok': True, 'records': 2, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}",
+      "pass": true
+    },
+    {
+      "label": "status viewer rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "status viewer shows R5 section",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "trace: no plaintext content/path leak (s5-low-risk-trace.jsonl)",
+      "expected": true,
+      "actual": true,
+      "detail": "hits=[]",
+      "pass": true
+    },
+    {
+      "label": "approval-chain: no plaintext content/path leak (s5-low-risk-approval-chain.jsonl)",
+      "expected": true,
+      "actual": true,
+      "detail": "hits=[]",
+      "pass": true
+    },
+    {
+      "label": "approval db stores no content plaintext",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    }
+  ],
+  "events": [
+    {
+      "kind": "call",
+      "label": "1-create-directory-default-allow",
+      "tool": "fs.create_directory",
+      "arguments": {
+        "path": "newdir"
+      },
+      "is_error": false,
+      "text": "Successfully created directory newdir\n[gateway] forward | rule=R5 | action=policy_allow | tier=low | tool=fs.create_directory | 低风险写工具按本地分级配置直接放行（无需本机审批）；本次调用已写入审批链与轨迹。",
+      "approval_id": null,
+      "latency_ms": 252.558,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully created directory newdir"
+          },
+          {
+            "type": "text",
+            "text": "[gateway] forward | rule=R5 | action=policy_allow | tier=low | tool=fs.create_directory | 低风险写工具按本地分级配置直接放行（无需本机审批）；本次调用已写入审批链与轨迹。"
+          }
+        ],
+        "structuredContent": {
+          "content": "Successfully created directory newdir"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "local",
+      "label": "2-newdir-exists",
+      "path": "newdir",
+      "exists": true,
+      "content": null
+    },
+    {
+      "kind": "call",
+      "label": "2b-copy-file-default-allow",
+      "tool": "fs.copy_file",
+      "arguments": {
+        "source": "src.txt",
+        "destination": "copied.txt"
+      },
+      "is_error": false,
+      "text": "Successfully copied src.txt to copied.txt\n[gateway] forward | rule=R5 | action=policy_allow | tier=low | tool=fs.copy_file | 低风险写工具按本地分级配置直接放行（无需本机审批）；本次调用已写入审批链与轨迹。",
+      "approval_id": null,
+      "latency_ms": 64.518,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully copied src.txt to copied.txt"
+          },
+          {
+            "type": "text",
+            "text": "[gateway] forward | rule=R5 | action=policy_allow | tier=low | tool=fs.copy_file | 低风险写工具按本地分级配置直接放行（无需本机审批）；本次调用已写入审批链与轨迹。"
+          }
+        ],
+        "structuredContent": {
+          "content": "Successfully copied src.txt to copied.txt"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "cli",
+      "label": "3-cli-list-empty",
+      "args": [
+        "list"
+      ],
+      "returncode": 0,
+      "output": "待审批 (0 条):\n  (无)\n已批准待豆包重发 (0 条，一次性凭据):\n  (无)\n"
+    }
+  ],
+  "trace_actions": {
+    "forward": 2
+  },
+  "trace_rule_hits": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0
+  },
+  "r5_trace_decisions": [
+    {
+      "seq": 1,
+      "chosen": "fs.create_directory",
+      "decision": "forward",
+      "action": "forward",
+      "blocked": false,
+      "r5": {
+        "action": "forward",
+        "args_hash": "abe12ef70f40984629c5541d72fc6cc110357689352d06b17d21079a91ccb952",
+        "decision": "forward",
+        "enforced": true,
+        "path_sha256": "41da7c75e064aecfe4ef9892c06a7051ab0b9f1c7fb4029183378f8b84d7ed48",
+        "policy_action": "allow",
+        "reason": "",
+        "source": "policy_allow",
+        "summary_digest": "b83f6c8c602c00c24fa45a86b87df4d25367d14530635af47a6f0d190489c291",
+        "tier": "low"
+      }
+    },
+    {
+      "seq": 2,
+      "chosen": "fs.copy_file",
+      "decision": "forward",
+      "action": "forward",
+      "blocked": false,
+      "r5": {
+        "action": "forward",
+        "args_hash": "eeefab1997e4496c246c02a55fea008767e230141976d001855f853b2b9889f5",
+        "decision": "forward",
+        "enforced": true,
+        "path_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "policy_action": "allow",
+        "reason": "",
+        "source": "policy_allow",
+        "summary_digest": "98d16c82795aba8bfad8945bbc114ec27e6d5eba4dbd5ed00721d4bfc285bcfe",
+        "tier": "low"
+      }
+    }
+  ],
+  "trace_verify": {
+    "ok": true,
+    "records": 2,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ]
+  },
+  "approval_chain_verify": {
+    "ok": true,
+    "records": 2,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ]
+  },
+  "approval_chain_events": [
+    {
+      "seq": 1,
+      "decision": "execute_write",
+      "state": "RUNNING",
+      "event": "executed",
+      "approval_id": null,
+      "source": "policy_allow",
+      "tool": "fs.create_directory",
+      "tier": "low"
+    },
+    {
+      "seq": 2,
+      "decision": "execute_write",
+      "state": "RUNNING",
+      "event": "executed",
+      "approval_id": null,
+      "source": "policy_allow",
+      "tool": "fs.copy_file",
+      "tier": "low"
+    }
+  ],
+  "approval_store_rows": [],
+  "status_r5": {
+    "counts": {
+      "pending": 0,
+      "approved": 0,
+      "denied": 0,
+      "consumed": 0,
+      "expired": 0,
+      "total": 0
+    },
+    "write_calls": {
+      "policy_allow_forward": 2,
+      "pending": 0,
+      "pending_resent": 0,
+      "denied_policy": 0,
+      "denied_local": 0,
+      "queue_full": 0,
+      "expired": 0,
+      "executed": 2,
+      "would": 0
+    }
+  },
+  "status_view": "D2.2 治理状态  mode=enforce  generated_at=2026-12-31T18:58:17+08:00\n规则命中计数: R1=0 R2=0 R3=0 | 动作计数: forward=0 cache=0 block=0\n当前窗口: 0/16 条，TTL=300s\n  (窗口为空)\n  R2: 连续无变化=0 阈值=4 tripped=False state_hash=\n  R3: 最近60秒=0/120次 最近3600秒=0/1800次 等待(分/时)=0s/0s\n最近拦截/回填 (0 条):\n  (无)\nR5 写治理: enabled=True mode=enforce | 审批队列计数: pending=0 approved=0 denied=0 consumed=0 expired=0 total=0\n写调用计数: executed=2 pending_new=0 pending_resent=0 denied_policy=0 denied_local=0 queue_full=0 expired=0 low_risk_allow=2 would=0\n写工具分级表（生效值）:\n  create_directory  tier=low    default=allow   action=allow   requires_confirmation=False\n  copy_file         tier=low    default=allow   action=allow   requires_confirmation=False\n  write_file        tier=medium default=confirm action=confirm requires_confirmation=True\n  append_file       tier=medium default=confirm action=confirm requires_confirmation=True\n  edit_file         tier=medium default=confirm action=confirm requires_confirmation=True\n  move_file         tier=medium default=confirm action=confirm requires_confirmation=True\n  delete_file       tier=high   default=deny    action=deny    requires_confirmation=False\n  delete_directory  tier=high   default=deny    action=deny    requires_confirmation=False\n待审批 (0 条):\n  (无)\n审批链: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s5-low-risk\\trace\\r5-approval-chain.jsonl (records=2) | 审批库: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s5-low-risk\\trace\\r5-approvals.sqlite3 | 生效分级表: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s5-low-risk\\trace\\r5-write-policy.json\n最近 R5 事件:\n  [2026-12-31T18:58:17+08:00] event=executed source=policy_allow tool=fs.create_directory tier=low args_hash=abe12ef70f40 approval_id=- outcome=success\n  [2026-12-31T18:58:17+08:00] event=executed source=policy_allow tool=fs.copy_file tier=low args_hash=eeefab1997e4 approval_id=- outcome=success\n",
+  "leak_checks": [
+    {
+      "file": "s5-low-risk-trace.jsonl",
+      "forbidden_count": 4,
+      "hits": []
+    },
+    {
+      "file": "s5-low-risk-approval-chain.jsonl",
+      "forbidden_count": 4,
+      "hits": []
+    }
+  ],
+  "allowed_dir_after": [
+    "copied.txt",
+    "newdir",
+    "src.txt"
+  ]
+}

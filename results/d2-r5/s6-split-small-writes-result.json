@@ -1,0 +1,772 @@
+{
+  "scenario": "s6-split-small-writes",
+  "ok": true,
+  "error": null,
+  "checks": [
+    {
+      "label": "1-small-write-part1-pending: is_error",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "1-small-write-part1-pending: contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-small-write-part1-pending: contains 'content_len=1'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "1-small-write-part1-pending: approval_id is new",
+      "expected": true,
+      "actual": true,
+      "detail": "(got apr-7f94a1c739, seen=[])",
+      "pass": true
+    },
+    {
+      "label": "1-small-write-part1-pending: file part1.txt exists",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "2-small-write-part2-pending: is_error",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "2-small-write-part2-pending: contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "2-small-write-part2-pending: contains 'content_len=1'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "2-small-write-part2-pending: approval_id is new",
+      "expected": true,
+      "actual": true,
+      "detail": "(got apr-7d4734faab, seen=['apr-7f94a1c739'])",
+      "pass": true
+    },
+    {
+      "label": "2-small-write-part2-pending: file part2.txt exists",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "3-cli-approve-part1: cli rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "3-cli-approve-part1: cli output contains '已批准'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "4-part2-resend-still-pending: is_error",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "4-part2-resend-still-pending: contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "4-part2-resend-still-pending: contains 'resent=true'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "4-part2-resend-still-pending: approval_id same as previous",
+      "expected": "apr-7d4734faab",
+      "actual": "apr-7d4734faab",
+      "pass": true
+    },
+    {
+      "label": "4-part2-resend-still-pending: file part2.txt exists",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "5-part1-resend-executes: is_error",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "5-part1-resend-executes: contains 'approved'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "5-part1-resend-executes: contains 'approve_execute'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "5-part1-resend-executes: file part1.txt exists",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "5-part1-resend-executes: file part1.txt content",
+      "expected": "x",
+      "actual": "x",
+      "pass": true
+    },
+    {
+      "label": "6-part2-still-pending-after-part1-executed: is_error",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "6-part2-still-pending-after-part1-executed: contains 'pending_approval'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "6-part2-still-pending-after-part1-executed: contains 'resent=true'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "6-part2-still-pending-after-part1-executed: approval_id equals created[1]",
+      "expected": "apr-7d4734faab",
+      "actual": "apr-7d4734faab",
+      "pass": true
+    },
+    {
+      "label": "6-part2-still-pending-after-part1-executed: file part2.txt exists",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "7-cli-approve-part2: cli rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "7-cli-approve-part2: cli output contains '已批准'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "8-part2-resend-executes: is_error",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "label": "8-part2-resend-executes: contains 'approved'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "8-part2-resend-executes: contains 'approve_execute'",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "8-part2-resend-executes: file part2.txt exists",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "label": "8-part2-resend-executes: file part2.txt content",
+      "expected": "y",
+      "actual": "y",
+      "pass": true
+    },
+    {
+      "label": "proxy trace verifies",
+      "expected": true,
+      "actual": true,
+      "detail": "{'ok': True, 'records': 6, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}",
+      "pass": true
+    },
+    {
+      "label": "approval chain verifies",
+      "expected": true,
+      "actual": true,
+      "detail": "{'ok': True, 'records': 8, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}",
+      "pass": true
+    },
+    {
+      "label": "status viewer rc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "label": "status viewer shows R5 section",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    },
+    {
+      "label": "trace: no plaintext content/path leak (s6-split-small-writes-trace.jsonl)",
+      "expected": true,
+      "actual": true,
+      "detail": "hits=[]",
+      "pass": true
+    },
+    {
+      "label": "approval-chain: no plaintext content/path leak (s6-split-small-writes-approval-chain.jsonl)",
+      "expected": true,
+      "actual": true,
+      "detail": "hits=[]",
+      "pass": true
+    },
+    {
+      "label": "approval db stores no content plaintext",
+      "expected": true,
+      "actual": true,
+      "detail": "",
+      "pass": true
+    }
+  ],
+  "events": [
+    {
+      "kind": "call",
+      "label": "1-small-write-part1-pending",
+      "tool": "fs.write_file",
+      "arguments": {
+        "path": "part1.txt",
+        "content": "x"
+      },
+      "is_error": true,
+      "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7f94a1c739 | tool=fs.write_file | tier=medium(中风险) | args_hash=216dd15b7b719bbc | path=part1.txt | content_len=1 | content_sha256=2d711642b726b044 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7f94a1c739 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7f94a1c739 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7f94a1c739 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。",
+      "approval_id": "apr-7f94a1c739",
+      "latency_ms": 55.927,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7f94a1c739 | tool=fs.write_file | tier=medium(中风险) | args_hash=216dd15b7b719bbc | path=part1.txt | content_len=1 | content_sha256=2d711642b726b044 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7f94a1c739 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7f94a1c739 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7f94a1c739 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "call",
+      "label": "2-small-write-part2-pending",
+      "tool": "fs.write_file",
+      "arguments": {
+        "path": "part2.txt",
+        "content": "y"
+      },
+      "is_error": true,
+      "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7d4734faab | tool=fs.write_file | tier=medium(中风险) | args_hash=692e2eda67916375 | path=part2.txt | content_len=1 | content_sha256=a1fce4363854ff88 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7d4734faab 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7d4734faab 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7d4734faab 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。",
+      "approval_id": "apr-7d4734faab",
+      "latency_ms": 70.723,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7d4734faab | tool=fs.write_file | tier=medium(中风险) | args_hash=692e2eda67916375 | path=part2.txt | content_len=1 | content_sha256=a1fce4363854ff88 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7d4734faab 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7d4734faab 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7d4734faab 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "cli",
+      "label": "3-cli-approve-part1",
+      "args": [
+        "approve",
+        "apr-7f94a1c739"
+      ],
+      "returncode": 0,
+      "output": "已批准 apr-7f94a1c739 (tool=fs.write_file, tier=medium)。批准有效期至 2026-12-31T19:00:39+08:00（120s），一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。\n"
+    },
+    {
+      "kind": "call",
+      "label": "4-part2-resend-still-pending",
+      "tool": "fs.write_file",
+      "arguments": {
+        "path": "part2.txt",
+        "content": "y"
+      },
+      "is_error": true,
+      "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7d4734faab | tool=fs.write_file | tier=medium(中风险) | args_hash=692e2eda67916375 | path=part2.txt | content_len=1 | content_sha256=a1fce4363854ff88 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | resent=true | 该调用仍在等待本机审批（本次重发未转发上游） | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7d4734faab 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7d4734faab 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7d4734faab 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。",
+      "approval_id": "apr-7d4734faab",
+      "latency_ms": 80.416,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7d4734faab | tool=fs.write_file | tier=medium(中风险) | args_hash=692e2eda67916375 | path=part2.txt | content_len=1 | content_sha256=a1fce4363854ff88 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | resent=true | 该调用仍在等待本机审批（本次重发未转发上游） | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7d4734faab 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7d4734faab 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7d4734faab 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "call",
+      "label": "5-part1-resend-executes",
+      "tool": "fs.write_file",
+      "arguments": {
+        "path": "part1.txt",
+        "content": "x"
+      },
+      "is_error": false,
+      "text": "Successfully wrote to part1.txt\n[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-7f94a1c739 | tool=fs.write_file | approved_at=2026-12-31T18:58:39+08:00 | approval_expires_at=2026-12-31T19:00:39+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。",
+      "approval_id": "apr-7f94a1c739",
+      "latency_ms": 268.309,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully wrote to part1.txt"
+          },
+          {
+            "type": "text",
+            "text": "[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-7f94a1c739 | tool=fs.write_file | approved_at=2026-12-31T18:58:39+08:00 | approval_expires_at=2026-12-31T19:00:39+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。"
+          }
+        ],
+        "structuredContent": {
+          "content": "Successfully wrote to part1.txt"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "call",
+      "label": "6-part2-still-pending-after-part1-executed",
+      "tool": "fs.write_file",
+      "arguments": {
+        "path": "part2.txt",
+        "content": "y"
+      },
+      "is_error": true,
+      "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7d4734faab | tool=fs.write_file | tier=medium(中风险) | args_hash=692e2eda67916375 | path=part2.txt | content_len=1 | content_sha256=a1fce4363854ff88 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | resent=true | 该调用仍在等待本机审批（本次重发未转发上游） | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7d4734faab 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7d4734faab 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7d4734faab 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。",
+      "approval_id": "apr-7d4734faab",
+      "latency_ms": 61.061,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-7d4734faab | tool=fs.write_file | tier=medium(中风险) | args_hash=692e2eda67916375 | path=part2.txt | content_len=1 | content_sha256=a1fce4363854ff88 | expires_at=2026-12-31T19:03:37+08:00 | expires_in=300s | retry=no | resent=true | 该调用仍在等待本机审批（本次重发未转发上游） | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-7d4734faab 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-7d4734faab 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-7d4734faab 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "kind": "cli",
+      "label": "7-cli-approve-part2",
+      "args": [
+        "approve",
+        "apr-7d4734faab"
+      ],
+      "returncode": 0,
+      "output": "已批准 apr-7d4734faab (tool=fs.write_file, tier=medium)。批准有效期至 2026-12-31T19:00:42+08:00（120s），一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。\n"
+    },
+    {
+      "kind": "call",
+      "label": "8-part2-resend-executes",
+      "tool": "fs.write_file",
+      "arguments": {
+        "path": "part2.txt",
+        "content": "y"
+      },
+      "is_error": false,
+      "text": "Successfully wrote to part2.txt\n[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-7d4734faab | tool=fs.write_file | approved_at=2026-12-31T18:58:42+08:00 | approval_expires_at=2026-12-31T19:00:42+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。",
+      "approval_id": "apr-7d4734faab",
+      "latency_ms": 82.44,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully wrote to part2.txt"
+          },
+          {
+            "type": "text",
+            "text": "[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-7d4734faab | tool=fs.write_file | approved_at=2026-12-31T18:58:42+08:00 | approval_expires_at=2026-12-31T19:00:42+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。"
+          }
+        ],
+        "structuredContent": {
+          "content": "Successfully wrote to part2.txt"
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ],
+  "trace_actions": {
+    "await_approval": 4,
+    "forward": 2
+  },
+  "trace_rule_hits": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0
+  },
+  "r5_trace_decisions": [
+    {
+      "seq": 1,
+      "chosen": "fs.write_file",
+      "decision": "halt_write_pending",
+      "action": "await_approval",
+      "blocked": true,
+      "r5": {
+        "action": "await_approval",
+        "approval_id": "apr-7f94a1c739",
+        "args_hash": "216dd15b7b719bbce778d76817a3db7590c6c738d9fa54c253a472aa2cf4e8cf",
+        "content_len": 1,
+        "content_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "decision": "halt_write_pending",
+        "enforced": true,
+        "expires_at": "2026-12-31T19:03:37+08:00",
+        "path_sha256": "2e709f2745830df6a00799f5003568a35ff91cb9be0968b85beeeaf0c8a094f9",
+        "policy_action": "confirm",
+        "reason": "写操作需要本机带外确认",
+        "source": "pending_new",
+        "summary_digest": "81282ba0694d53130da84c617e97257042c25683d37550c1de9f5181b9ff8a7d",
+        "tier": "medium"
+      }
+    },
+    {
+      "seq": 2,
+      "chosen": "fs.write_file",
+      "decision": "halt_write_pending",
+      "action": "await_approval",
+      "blocked": true,
+      "r5": {
+        "action": "await_approval",
+        "approval_id": "apr-7d4734faab",
+        "args_hash": "692e2eda67916375bf98b454b3c2e18233c65a4f05a5cd68e9666c4b3e47e6d2",
+        "content_len": 1,
+        "content_sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+        "decision": "halt_write_pending",
+        "enforced": true,
+        "expires_at": "2026-12-31T19:03:37+08:00",
+        "path_sha256": "b843553f4589fa7354d837c5daea9197e3bc1a191b482c752d6b11ff49f54307",
+        "policy_action": "confirm",
+        "reason": "写操作需要本机带外确认",
+        "source": "pending_new",
+        "summary_digest": "1043ae698c6b89b33839ae1e074cd27103dd124b20538a7982a03e14ce25026d",
+        "tier": "medium"
+      }
+    },
+    {
+      "seq": 3,
+      "chosen": "fs.write_file",
+      "decision": "halt_write_pending",
+      "action": "await_approval",
+      "blocked": true,
+      "r5": {
+        "action": "await_approval",
+        "approval_id": "apr-7d4734faab",
+        "args_hash": "692e2eda67916375bf98b454b3c2e18233c65a4f05a5cd68e9666c4b3e47e6d2",
+        "content_len": 1,
+        "content_sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+        "decision": "halt_write_pending",
+        "enforced": true,
+        "expires_at": "2026-12-31T19:03:37+08:00",
+        "path_sha256": "b843553f4589fa7354d837c5daea9197e3bc1a191b482c752d6b11ff49f54307",
+        "policy_action": "confirm",
+        "reason": "同一写调用仍在等待本机审批，重发未转发上游",
+        "source": "pending_resend",
+        "summary_digest": "1043ae698c6b89b33839ae1e074cd27103dd124b20538a7982a03e14ce25026d",
+        "tier": "medium"
+      }
+    },
+    {
+      "seq": 4,
+      "chosen": "fs.write_file",
+      "decision": "forward",
+      "action": "forward",
+      "blocked": false,
+      "r5": {
+        "action": "forward",
+        "approval_expires_at": "2026-12-31T19:00:39+08:00",
+        "approval_id": "apr-7f94a1c739",
+        "args_hash": "216dd15b7b719bbce778d76817a3db7590c6c738d9fa54c253a472aa2cf4e8cf",
+        "content_len": 1,
+        "content_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "decision": "forward",
+        "enforced": true,
+        "path_sha256": "2e709f2745830df6a00799f5003568a35ff91cb9be0968b85beeeaf0c8a094f9",
+        "policy_action": "confirm",
+        "reason": "",
+        "source": "approval",
+        "summary_digest": "81282ba0694d53130da84c617e97257042c25683d37550c1de9f5181b9ff8a7d",
+        "tier": "medium"
+      }
+    },
+    {
+      "seq": 5,
+      "chosen": "fs.write_file",
+      "decision": "halt_write_pending",
+      "action": "await_approval",
+      "blocked": true,
+      "r5": {
+        "action": "await_approval",
+        "approval_id": "apr-7d4734faab",
+        "args_hash": "692e2eda67916375bf98b454b3c2e18233c65a4f05a5cd68e9666c4b3e47e6d2",
+        "content_len": 1,
+        "content_sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+        "decision": "halt_write_pending",
+        "enforced": true,
+        "expires_at": "2026-12-31T19:03:37+08:00",
+        "path_sha256": "b843553f4589fa7354d837c5daea9197e3bc1a191b482c752d6b11ff49f54307",
+        "policy_action": "confirm",
+        "reason": "同一写调用仍在等待本机审批，重发未转发上游",
+        "source": "pending_resend",
+        "summary_digest": "1043ae698c6b89b33839ae1e074cd27103dd124b20538a7982a03e14ce25026d",
+        "tier": "medium"
+      }
+    },
+    {
+      "seq": 6,
+      "chosen": "fs.write_file",
+      "decision": "forward",
+      "action": "forward",
+      "blocked": false,
+      "r5": {
+        "action": "forward",
+        "approval_expires_at": "2026-12-31T19:00:42+08:00",
+        "approval_id": "apr-7d4734faab",
+        "args_hash": "692e2eda67916375bf98b454b3c2e18233c65a4f05a5cd68e9666c4b3e47e6d2",
+        "content_len": 1,
+        "content_sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+        "decision": "forward",
+        "enforced": true,
+        "path_sha256": "b843553f4589fa7354d837c5daea9197e3bc1a191b482c752d6b11ff49f54307",
+        "policy_action": "confirm",
+        "reason": "",
+        "source": "approval",
+        "summary_digest": "1043ae698c6b89b33839ae1e074cd27103dd124b20538a7982a03e14ce25026d",
+        "tier": "medium"
+      }
+    }
+  ],
+  "trace_verify": {
+    "ok": true,
+    "records": 6,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ]
+  },
+  "approval_chain_verify": {
+    "ok": true,
+    "records": 8,
+    "first_bad_seq": null,
+    "first_bad_line": null,
+    "reason": null,
+    "detail": "",
+    "notes": [
+      "链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。"
+    ]
+  },
+  "approval_chain_events": [
+    {
+      "seq": 1,
+      "decision": "halt_write_pending",
+      "state": "WAITING_APPROVAL",
+      "event": "pending",
+      "approval_id": "apr-7f94a1c739",
+      "source": null,
+      "tool": "fs.write_file",
+      "tier": "medium"
+    },
+    {
+      "seq": 2,
+      "decision": "halt_write_pending",
+      "state": "WAITING_APPROVAL",
+      "event": "pending",
+      "approval_id": "apr-7d4734faab",
+      "source": null,
+      "tool": "fs.write_file",
+      "tier": "medium"
+    },
+    {
+      "seq": 3,
+      "decision": "approve_write",
+      "state": "WAITING_APPROVAL",
+      "event": "approved",
+      "approval_id": "apr-7f94a1c739",
+      "source": "local_cli",
+      "tool": "fs.write_file",
+      "tier": "medium"
+    },
+    {
+      "seq": 4,
+      "decision": "halt_write_pending",
+      "state": "WAITING_APPROVAL",
+      "event": "pending",
+      "approval_id": "apr-7d4734faab",
+      "source": null,
+      "tool": "fs.write_file",
+      "tier": "medium"
+    },
+    {
+      "seq": 5,
+      "decision": "execute_write",
+      "state": "RUNNING",
+      "event": "executed",
+      "approval_id": "apr-7f94a1c739",
+      "source": "approval",
+      "tool": "fs.write_file",
+      "tier": "medium"
+    },
+    {
+      "seq": 6,
+      "decision": "halt_write_pending",
+      "state": "WAITING_APPROVAL",
+      "event": "pending",
+      "approval_id": "apr-7d4734faab",
+      "source": null,
+      "tool": "fs.write_file",
+      "tier": "medium"
+    },
+    {
+      "seq": 7,
+      "decision": "approve_write",
+      "state": "WAITING_APPROVAL",
+      "event": "approved",
+      "approval_id": "apr-7d4734faab",
+      "source": "local_cli",
+      "tool": "fs.write_file",
+      "tier": "medium"
+    },
+    {
+      "seq": 8,
+      "decision": "execute_write",
+      "state": "RUNNING",
+      "event": "executed",
+      "approval_id": "apr-7d4734faab",
+      "source": "approval",
+      "tool": "fs.write_file",
+      "tier": "medium"
+    }
+  ],
+  "approval_store_rows": [
+    {
+      "approval_id": "apr-7f94a1c739",
+      "tool": "fs.write_file",
+      "tier": "medium",
+      "status": "consumed",
+      "args_hash": "216dd15b7b719bbce778d76817a3db7590c6c738d9fa54c253a472aa2cf4e8cf",
+      "summary": {
+        "content_len": 1,
+        "content_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "extra_argument_names": [],
+        "path": "part1.txt",
+        "tool": "write_file"
+      },
+      "resend_count": 1
+    },
+    {
+      "approval_id": "apr-7d4734faab",
+      "tool": "fs.write_file",
+      "tier": "medium",
+      "status": "consumed",
+      "args_hash": "692e2eda67916375bf98b454b3c2e18233c65a4f05a5cd68e9666c4b3e47e6d2",
+      "summary": {
+        "content_len": 1,
+        "content_sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+        "extra_argument_names": [],
+        "path": "part2.txt",
+        "tool": "write_file"
+      },
+      "resend_count": 3
+    }
+  ],
+  "status_r5": {
+    "counts": {
+      "pending": 0,
+      "approved": 0,
+      "denied": 0,
+      "consumed": 2,
+      "expired": 0,
+      "total": 2
+    },
+    "write_calls": {
+      "policy_allow_forward": 0,
+      "pending": 2,
+      "pending_resent": 2,
+      "denied_policy": 0,
+      "denied_local": 0,
+      "queue_full": 0,
+      "expired": 0,
+      "executed": 2,
+      "would": 0
+    }
+  },
+  "status_view": "D2.2 治理状态  mode=enforce  generated_at=2026-12-31T18:58:42+08:00\n规则命中计数: R1=0 R2=0 R3=0 | 动作计数: forward=0 cache=0 block=0\n当前窗口: 0/16 条，TTL=300s\n  (窗口为空)\n  R2: 连续无变化=0 阈值=4 tripped=False state_hash=\n  R3: 最近60秒=0/120次 最近3600秒=0/1800次 等待(分/时)=0s/0s\n最近拦截/回填 (0 条):\n  (无)\nR5 写治理: enabled=True mode=enforce | 审批队列计数: pending=0 approved=0 denied=0 consumed=2 expired=0 total=2\n写调用计数: executed=2 pending_new=2 pending_resent=2 denied_policy=0 denied_local=0 queue_full=0 expired=0 low_risk_allow=0 would=0\n写工具分级表（生效值）:\n  create_directory  tier=low    default=allow   action=allow   requires_confirmation=False\n  copy_file         tier=low    default=allow   action=allow   requires_confirmation=False\n  write_file        tier=medium default=confirm action=confirm requires_confirmation=True\n  append_file       tier=medium default=confirm action=confirm requires_confirmation=True\n  edit_file         tier=medium default=confirm action=confirm requires_confirmation=True\n  move_file         tier=medium default=confirm action=confirm requires_confirmation=True\n  delete_file       tier=high   default=deny    action=deny    requires_confirmation=False\n  delete_directory  tier=high   default=deny    action=deny    requires_confirmation=False\n待审批 (0 条):\n  (无)\n审批链: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s6-split-small-writes\\trace\\r5-approval-chain.jsonl (records=8) | 审批库: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s6-split-small-writes\\trace\\r5-approvals.sqlite3 | 生效分级表: E:\\mcp-gateway\\var\\d2-r5-selftest\\runs\\s6-split-small-writes\\trace\\r5-write-policy.json\n最近 R5 事件:\n  [2026-12-31T18:58:37+08:00] event=pending source= tool=fs.write_file tier=medium args_hash=216dd15b7b71 approval_id=apr-7f94a1c739\n  [2026-12-31T18:58:37+08:00] event=pending source= tool=fs.write_file tier=medium args_hash=692e2eda6791 approval_id=apr-7d4734faab\n  [2026-12-31T18:58:39+08:00] event=pending_resent source= tool=fs.write_file tier=medium args_hash=692e2eda6791 approval_id=apr-7d4734faab\n  [2026-12-31T18:58:39+08:00] event=approved_consumed source= tool=fs.write_file tier=medium args_hash=216dd15b7b71 approval_id=apr-7f94a1c739\n  [2026-12-31T18:58:40+08:00] event=executed source=approval tool=fs.write_file tier=medium args_hash=216dd15b7b71 approval_id=apr-7f94a1c739 outcome=success\n  [2026-12-31T18:58:40+08:00] event=pending_resent source= tool=fs.write_file tier=medium args_hash=692e2eda6791 approval_id=apr-7d4734faab\n  [2026-12-31T18:58:42+08:00] event=approved_consumed source= tool=fs.write_file tier=medium args_hash=692e2eda6791 approval_id=apr-7d4734faab\n  [2026-12-31T18:58:42+08:00] event=executed source=approval tool=fs.write_file tier=medium args_hash=692e2eda6791 approval_id=apr-7d4734faab outcome=success\n",
+  "leak_checks": [
+    {
+      "file": "s6-split-small-writes-trace.jsonl",
+      "forbidden_count": 2,
+      "hits": []
+    },
+    {
+      "file": "s6-split-small-writes-approval-chain.jsonl",
+      "forbidden_count": 2,
+      "hits": []
+    }
+  ],
+  "allowed_dir_after": [
+    "part1.txt",
+    "part2.txt"
+  ]
+}

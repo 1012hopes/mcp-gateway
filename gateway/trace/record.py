@@ -89,6 +89,9 @@ RUN_STATES = frozenset(
         "HALTED_BUDGET",
         "WAITING_APPROVAL",
         "DEGRADED",
+        # D2.2 R5 write-governance lifecycle states (approval chain + proxy trace).
+        "HALTED_DENIED",
+        "HALTED_EXPIRED",
     }
 )
 
@@ -119,6 +122,14 @@ DECISION_SOURCES = {
     "block_declaration": "transport: unusable _meta.gateway.task",
     "block_unknown_tool": "transport: name is not in the current window",
     "block_schema_drift": "transport: the tool is frozen by a contract change",
+    # D2.2 R5 write governance (gateway/write_governance.py + proxy write path)
+    "halt_write_pending": "R5: write call awaits local out-of-band approval; not forwarded",
+    "halt_write_denied": "R5: write call denied by tier policy, local denial or unknown tier; not forwarded",
+    "halt_write_queue_full": "R5: pending-approval queue is full; not forwarded",
+    "approve_write": "R5 approval chain: local CLI approved a pending write call",
+    "deny_write": "R5 approval chain: local CLI denied a pending write call (or denial re-asserted on resend)",
+    "execute_write": "R5 approval chain: write call forwarded after approval or low-risk policy allow",
+    "expire_write": "R5 approval chain: pending request or granted approval expired before use",
 }
 
 DECISIONS = frozenset(DECISION_SOURCES)

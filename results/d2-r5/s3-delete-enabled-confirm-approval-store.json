@@ -1,0 +1,50 @@
+[
+  {
+    "approval_id": "apr-d681b995c6",
+    "tool": "fs.delete_file",
+    "upstream_tool": "delete_file",
+    "tier": "high",
+    "policy_action": "confirm",
+    "args_hash": "019a144f5cdae6b0e3ae2896f54cf5d2ec35f0e72135569c4f2f4656f131a4af",
+    "status": "consumed",
+    "created_at": 1798714662.9380586,
+    "expires_at": 1798714962.9380586,
+    "decided_at": 1798714665.3464408,
+    "decision_note": "",
+    "decided_by": "local-user",
+    "approval_expires_at": 1798714785.3464408,
+    "consumed_at": 1798714665.576847,
+    "deny_until": null,
+    "last_resend_at": 1798714665.576847,
+    "resend_count": 1,
+    "summary": {
+      "extra_argument_names": [],
+      "path": "del2.txt",
+      "tool": "delete_file"
+    }
+  },
+  {
+    "approval_id": "apr-104f82c73a",
+    "tool": "fs.delete_file",
+    "upstream_tool": "delete_file",
+    "tier": "high",
+    "policy_action": "confirm",
+    "args_hash": "019a144f5cdae6b0e3ae2896f54cf5d2ec35f0e72135569c4f2f4656f131a4af",
+    "status": "pending",
+    "created_at": 1798714666.0367184,
+    "expires_at": 1798714966.0367184,
+    "decided_at": null,
+    "decision_note": "",
+    "decided_by": "",
+    "approval_expires_at": null,
+    "consumed_at": null,
+    "deny_until": null,
+    "last_resend_at": null,
+    "resend_count": 0,
+    "summary": {
+      "extra_argument_names": [],
+      "path": "del2.txt",
+      "tool": "delete_file"
+    }
+  }
+]

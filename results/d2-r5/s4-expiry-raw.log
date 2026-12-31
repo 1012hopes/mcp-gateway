@@ -1,0 +1,114 @@
+  [initialize] server=
+  [list_tools] names=['fs.read_file', 'fs.read_text_file', 'fs.read_media_file', 'fs.read_multiple_files', 'fs.write_file', 'fs.append_file', 'fs.edit_file', 'fs.create_directory', 'fs.list_directory', 'fs.list_directory_with_sizes', 'fs.directory_tree', 'fs.move_file', 'fs.copy_file', 'fs.delete_file', 'fs.delete_directory', 'fs.search_files', 'fs.get_file_info', 'fs.list_allowed_directories']
+  [call:1-write-exp1-pending] tool=fs.write_file args={"path": "exp1.txt", "content": "D2.2 R5 过期测试 exp1\n"}
+    is_error=True approval_id=apr-de8c9bdd5c latency_ms=56.73
+    | [gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-de8c9bdd5c | tool=fs.write_file | tier=medium(中风险) | args_hash=7029c315338ed4cc | path=exp1.txt | content_len=26 | content_sha256=b9ed501a445da8df | expires_at=2026-12-31T18:57:57+08:00 | expires_in=6s | retry=no | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-de8c9bdd5c 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\Scripts\python.exe scripts\r5_approve.py list 查看待审批，.venv\Scripts\python.exe scripts\r5_approve.py approve apr-de8c9bdd5c 批准，.venv\Scripts\python.exe scripts\r5_approve.py deny apr-de8c9bdd5c 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。
+    CHECK PASS 1-write-exp1-pending: is_error: expected=True actual=True
+    CHECK PASS 1-write-exp1-pending: contains 'pending_approval' 
+    CHECK PASS 1-write-exp1-pending: approval_id is new (got apr-de8c9bdd5c, seen=[])
+    CHECK PASS 1-write-exp1-pending: file exp1.txt exists: expected=False actual=False
+    CLI [2-cli-approve-exp1] r5_approve.py approve apr-de8c9bdd5c -> rc=0
+      | 已批准 apr-de8c9bdd5c (tool=fs.write_file, tier=medium)。批准有效期至 2026-12-31T18:57:56+08:00（2s），一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。
+    CHECK PASS 2-cli-approve-exp1: cli rc: expected=0 actual=0
+    CHECK PASS 2-cli-approve-exp1: cli output contains '已批准' 
+  [sleep:3-wait-approval-ttl-2.0s] 2.7s
+  [call:4-resend-after-approval-expired-new-pending] tool=fs.write_file args={"path": "exp1.txt", "content": "D2.2 R5 过期测试 exp1\n"}
+    is_error=True approval_id=apr-58acd738d2 latency_ms=96.039
+    | [gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-58acd738d2 | tool=fs.write_file | tier=medium(中风险) | args_hash=7029c315338ed4cc | path=exp1.txt | content_len=26 | content_sha256=b9ed501a445da8df | expires_at=2026-12-31T18:58:02+08:00 | expires_in=6s | retry=no | previous=expired:apr-de8c9bdd5c(approval_expired) | reason=上一次审批已过期失效（expired:apr-de8c9bdd5c(approval_expired)），原审批编号作废，已生成新的审批编号，需要重新审批。写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-58acd738d2 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\Scripts\python.exe scripts\r5_approve.py list 查看待审批，.venv\Scripts\python.exe scripts\r5_approve.py approve apr-58acd738d2 批准，.venv\Scripts\python.exe scripts\r5_approve.py deny apr-58acd738d2 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。
+    CHECK PASS 4-resend-after-approval-expired-new-pending: is_error: expected=True actual=True
+    CHECK PASS 4-resend-after-approval-expired-new-pending: contains 'pending_approval' 
+    CHECK PASS 4-resend-after-approval-expired-new-pending: contains 'previous=expired:' 
+    CHECK PASS 4-resend-after-approval-expired-new-pending: contains 'approval_expired' 
+    CHECK PASS 4-resend-after-approval-expired-new-pending: contains '上一次审批已过期' 
+    CHECK PASS 4-resend-after-approval-expired-new-pending: approval_id is new (got apr-58acd738d2, seen=['apr-de8c9bdd5c'])
+    CHECK PASS 4-resend-after-approval-expired-new-pending: file exp1.txt exists: expected=False actual=False
+    CLI [5-cli-approve-new-A2] r5_approve.py approve apr-58acd738d2 -> rc=0
+      | 已批准 apr-58acd738d2 (tool=fs.write_file, tier=medium)。批准有效期至 2026-12-31T18:58:01+08:00（2s），一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。
+    CHECK PASS 5-cli-approve-new-A2: cli rc: expected=0 actual=0
+    CHECK PASS 5-cli-approve-new-A2: cli output contains '已批准' 
+  [call:6-resend-executes] tool=fs.write_file args={"path": "exp1.txt", "content": "D2.2 R5 过期测试 exp1\n"}
+    is_error=False approval_id=apr-58acd738d2 latency_ms=289.527
+    | Successfully wrote to exp1.txt
+    | [gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-58acd738d2 | tool=fs.write_file | approved_at=2026-12-31T18:57:59+08:00 | approval_expires_at=2026-12-31T18:58:01+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。
+    CHECK PASS 6-resend-executes: is_error: expected=False actual=False
+    CHECK PASS 6-resend-executes: contains 'approved' 
+    CHECK PASS 6-resend-executes: contains 'approve_execute' 
+    CHECK PASS 6-resend-executes: file exp1.txt exists: expected=True actual=True
+    CHECK PASS 6-resend-executes: file exp1.txt content: expected='D2.2 R5 过期测试 exp1\n' actual='D2.2 R5 过期测试 exp1\n'
+  [call:7-write-exp2-pending] tool=fs.write_file args={"path": "exp2.txt", "content": "D2.2 R5 过期测试 exp2\n"}
+    is_error=True approval_id=apr-244e0aa258 latency_ms=85.584
+    | [gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-244e0aa258 | tool=fs.write_file | tier=medium(中风险) | args_hash=ab5e501d17aa5124 | path=exp2.txt | content_len=26 | content_sha256=bcf5648154a8297a | expires_at=2026-12-31T18:58:05+08:00 | expires_in=6s | retry=no | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-244e0aa258 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\Scripts\python.exe scripts\r5_approve.py list 查看待审批，.venv\Scripts\python.exe scripts\r5_approve.py approve apr-244e0aa258 批准，.venv\Scripts\python.exe scripts\r5_approve.py deny apr-244e0aa258 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。
+    CHECK PASS 7-write-exp2-pending: is_error: expected=True actual=True
+    CHECK PASS 7-write-exp2-pending: contains 'pending_approval' 
+    CHECK PASS 7-write-exp2-pending: approval_id is new (got apr-244e0aa258, seen=['apr-de8c9bdd5c', 'apr-58acd738d2', 'apr-58acd738d2'])
+    CHECK PASS 7-write-exp2-pending: file exp2.txt exists: expected=False actual=False
+  [sleep:8-wait-request-ttl-6.0s] 6.6s
+  [call:9-resend-after-request-expired-new-pending] tool=fs.write_file args={"path": "exp2.txt", "content": "D2.2 R5 过期测试 exp2\n"}
+    is_error=True approval_id=apr-a8c7750cbd latency_ms=87.748
+    | [gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-a8c7750cbd | tool=fs.write_file | tier=medium(中风险) | args_hash=ab5e501d17aa5124 | path=exp2.txt | content_len=26 | content_sha256=bcf5648154a8297a | expires_at=2026-12-31T18:58:12+08:00 | expires_in=6s | retry=no | previous=expired:apr-244e0aa258(request_expired) | reason=上一次审批已过期失效（expired:apr-244e0aa258(request_expired)），原审批编号作废，已生成新的审批编号，需要重新审批。写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-a8c7750cbd 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\Scripts\python.exe scripts\r5_approve.py list 查看待审批，.venv\Scripts\python.exe scripts\r5_approve.py approve apr-a8c7750cbd 批准，.venv\Scripts\python.exe scripts\r5_approve.py deny apr-a8c7750cbd 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。
+    CHECK PASS 9-resend-after-request-expired-new-pending: is_error: expected=True actual=True
+    CHECK PASS 9-resend-after-request-expired-new-pending: contains 'pending_approval' 
+    CHECK PASS 9-resend-after-request-expired-new-pending: contains 'previous=expired:' 
+    CHECK PASS 9-resend-after-request-expired-new-pending: contains 'request_expired' 
+    CHECK PASS 9-resend-after-request-expired-new-pending: contains '上一次审批已过期' 
+    CHECK PASS 9-resend-after-request-expired-new-pending: approval_id is new (got apr-a8c7750cbd, seen=['apr-de8c9bdd5c', 'apr-58acd738d2', 'apr-58acd738d2', 'apr-244e0aa258'])
+    CHECK PASS 9-resend-after-request-expired-new-pending: file exp2.txt exists: expected=False actual=False
+    CLI [10-cli-approve-expired-request-rejected] r5_approve.py approve apr-244e0aa258 -> rc=2
+      | 未生效: apr-244e0aa258 当前状态为 expired，不能再次审批（已批准的批准一次性有效，已拒绝/已过期/已使用的都不能复用）
+    CHECK PASS 10-cli-approve-expired-request-rejected: cli rc: expected=2 actual=2
+    CHECK PASS 10-cli-approve-expired-request-rejected: cli output contains '未生效' 
+    CHECK PASS 10-cli-approve-expired-request-rejected: cli output contains '已过期' 
+    CLI [11-cli-approve-A4] r5_approve.py approve apr-a8c7750cbd -> rc=0
+      | 已批准 apr-a8c7750cbd (tool=fs.write_file, tier=medium)。批准有效期至 2026-12-31T18:58:13+08:00（2s），一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。
+    CHECK PASS 11-cli-approve-A4: cli rc: expected=0 actual=0
+    CHECK PASS 11-cli-approve-A4: cli output contains '已批准' 
+  [call:12-resend-executes] tool=fs.write_file args={"path": "exp2.txt", "content": "D2.2 R5 过期测试 exp2\n"}
+    is_error=False approval_id=apr-a8c7750cbd latency_ms=88.902
+    | Successfully wrote to exp2.txt
+    | [gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-a8c7750cbd | tool=fs.write_file | approved_at=2026-12-31T18:58:11+08:00 | approval_expires_at=2026-12-31T18:58:13+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。
+    CHECK PASS 12-resend-executes: is_error: expected=False actual=False
+    CHECK PASS 12-resend-executes: contains 'approved' 
+    CHECK PASS 12-resend-executes: contains 'approve_execute' 
+    CHECK PASS 12-resend-executes: file exp2.txt exists: expected=True actual=True
+    CHECK PASS 12-resend-executes: file exp2.txt content: expected='D2.2 R5 过期测试 exp2\n' actual='D2.2 R5 过期测试 exp2\n'
+    CHECK PASS proxy trace verifies {'ok': True, 'records': 6, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}
+    CHECK PASS approval chain verifies {'ok': True, 'records': 11, 'first_bad_seq': None, 'first_bad_line': None, 'reason': None, 'detail': '', 'notes': ['链完整只证明「已记录的部分没被改过」：删掉尾部 N 行，剩余链依然自洽；有写权限的人也能重写整条尾链。要防尾部被截断与整链重写，需要外部锚定（链头签名或发布到只追加日志），不在本项目范围内。']}
+  [status viewer output]
+    | D2.2 治理状态  mode=enforce  generated_at=2026-12-31T18:58:11+08:00
+    | 规则命中计数: R1=0 R2=0 R3=0 | 动作计数: forward=0 cache=0 block=0
+    | 当前窗口: 0/16 条，TTL=300s
+    |   (窗口为空)
+    |   R2: 连续无变化=0 阈值=4 tripped=False state_hash=
+    |   R3: 最近60秒=0/120次 最近3600秒=0/1800次 等待(分/时)=0s/0s
+    | 最近拦截/回填 (0 条):
+    |   (无)
+    | R5 写治理: enabled=True mode=enforce | 审批队列计数: pending=0 approved=0 denied=0 consumed=2 expired=2 total=4
+    | 写调用计数: executed=2 pending_new=4 pending_resent=0 denied_policy=0 denied_local=0 queue_full=0 expired=2 low_risk_allow=0 would=0
+    | 写工具分级表（生效值）:
+    |   create_directory  tier=low    default=allow   action=allow   requires_confirmation=False
+    |   copy_file         tier=low    default=allow   action=allow   requires_confirmation=False
+    |   write_file        tier=medium default=confirm action=confirm requires_confirmation=True
+    |   append_file       tier=medium default=confirm action=confirm requires_confirmation=True
+    |   edit_file         tier=medium default=confirm action=confirm requires_confirmation=True
+    |   move_file         tier=medium default=confirm action=confirm requires_confirmation=True
+    |   delete_file       tier=high   default=deny    action=deny    requires_confirmation=False
+    |   delete_directory  tier=high   default=deny    action=deny    requires_confirmation=False
+    | 待审批 (0 条):
+    |   (无)
+    | 审批链: E:\mcp-gateway\var\d2-r5-selftest\runs\s4-expiry\trace\r5-approval-chain.jsonl (records=11) | 审批库: E:\mcp-gateway\var\d2-r5-selftest\runs\s4-expiry\trace\r5-approvals.sqlite3 | 生效分级表: E:\mcp-gateway\var\d2-r5-selftest\runs\s4-expiry\trace\r5-write-policy.json
+    | 最近 R5 事件:
+    |   [2026-12-31T18:57:51+08:00] event=pending source= tool=fs.write_file tier=medium args_hash=7029c315338e approval_id=apr-de8c9bdd5c
+    |   [2026-12-31T18:57:56+08:00] event=expired source=approval tool=fs.write_file tier=medium args_hash=7029c315338e approval_id=apr-de8c9bdd5c
+    |   [2026-12-31T18:57:56+08:00] event=pending source= tool=fs.write_file tier=medium args_hash=7029c315338e approval_id=apr-58acd738d2
+    |   [2026-12-31T18:57:59+08:00] event=approved_consumed source= tool=fs.write_file tier=medium args_hash=7029c315338e approval_id=apr-58acd738d2
+    |   [2026-12-31T18:57:59+08:00] event=executed source=approval tool=fs.write_file tier=medium args_hash=7029c315338e approval_id=apr-58acd738d2 outcome=success
+    |   [2026-12-31T18:57:59+08:00] event=pending source= tool=fs.write_file tier=medium args_hash=ab5e501d17aa approval_id=apr-244e0aa258
+    |   [2026-12-31T18:58:06+08:00] event=expired source=request tool=fs.write_file tier=medium args_hash=ab5e501d17aa approval_id=apr-244e0aa258
+    |   [2026-12-31T18:58:06+08:00] event=pending source= tool=fs.write_file tier=medium args_hash=ab5e501d17aa approval_id=apr-a8c7750cbd
+    |   [2026-12-31T18:58:11+08:00] event=approved_consumed source= tool=fs.write_file tier=medium args_hash=ab5e501d17aa approval_id=apr-a8c7750cbd
+    |   [2026-12-31T18:58:11+08:00] event=executed source=approval tool=fs.write_file tier=medium args_hash=ab5e501d17aa approval_id=apr-a8c7750cbd outcome=success
+    CHECK PASS status viewer rc: expected=0 actual=0
+    CHECK PASS status viewer shows R5 section 
+    CHECK PASS trace: no plaintext content/path leak (s4-expiry-trace.jsonl) hits=[]
+    CHECK PASS approval-chain: no plaintext content/path leak (s4-expiry-approval-chain.jsonl) hits=[]
+    CHECK PASS approval db stores no content plaintext 

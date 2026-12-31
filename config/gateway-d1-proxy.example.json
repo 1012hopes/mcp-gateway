@@ -10,8 +10,7 @@
       "server": "@modelcontextprotocol/server-filesystem@2.6.0",
       "command": "node",
       "args": [
-        "var/m3-official/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
-        "--read-only"
+        "var/m3-official/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js"
       ],
       "allowed_dirs": [
         "<ALLOWED_DIR>"
@@ -36,6 +35,14 @@
         "enabled": true,
         "max_calls_per_minute": 120,
         "max_calls_per_hour": 1800
+      },
+      "R5": {
+        "enabled": true,
+        "request_ttl_s": 300,
+        "approval_ttl_s": 120,
+        "denial_ttl_s": 600,
+        "max_pending": 20,
+        "tools": {}
       }
     }
   }

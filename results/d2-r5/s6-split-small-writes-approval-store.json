@@ -1,0 +1,54 @@
+[
+  {
+    "approval_id": "apr-7f94a1c739",
+    "tool": "fs.write_file",
+    "upstream_tool": "write_file",
+    "tier": "medium",
+    "policy_action": "confirm",
+    "args_hash": "216dd15b7b719bbce778d76817a3db7590c6c738d9fa54c253a472aa2cf4e8cf",
+    "status": "consumed",
+    "created_at": 1798714717.323017,
+    "expires_at": 1798715017.323017,
+    "decided_at": 1798714719.6576521,
+    "decision_note": "",
+    "decided_by": "local-user",
+    "approval_expires_at": 1798714839.6576521,
+    "consumed_at": 1798714719.9333673,
+    "deny_until": null,
+    "last_resend_at": 1798714719.9333673,
+    "resend_count": 1,
+    "summary": {
+      "content_len": 1,
+      "content_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "extra_argument_names": [],
+      "path": "part1.txt",
+      "tool": "write_file"
+    }
+  },
+  {
+    "approval_id": "apr-7d4734faab",
+    "tool": "fs.write_file",
+    "upstream_tool": "write_file",
+    "tier": "medium",
+    "policy_action": "confirm",
+    "args_hash": "692e2eda67916375bf98b454b3c2e18233c65a4f05a5cd68e9666c4b3e47e6d2",
+    "status": "consumed",
+    "created_at": 1798714717.3781083,
+    "expires_at": 1798715017.3781083,
+    "decided_at": 1798714722.4743128,
+    "decision_note": "",
+    "decided_by": "local-user",
+    "approval_expires_at": 1798714842.4743128,
+    "consumed_at": 1798714722.7037797,
+    "deny_until": null,
+    "last_resend_at": 1798714722.7037797,
+    "resend_count": 3,
+    "summary": {
+      "content_len": 1,
+      "content_sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+      "extra_argument_names": [],
+      "path": "part2.txt",
+      "tool": "write_file"
+    }
+  }
+]

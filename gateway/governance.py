@@ -34,6 +34,7 @@ from mcp import types
 
 from .session import digest_result
 from .trace.canonical import digest_of
+from .write_governance import R5Config
 
 __all__ = [
     "DEFAULT_R1_WINDOW_SIZE",
@@ -49,6 +50,7 @@ __all__ = [
     "R1Config",
     "R2Config",
     "R3Config",
+    "R5Config",
 ]
 
 DEFAULT_R1_WINDOW_SIZE = 16
@@ -143,6 +145,8 @@ class GovernanceConfig:
     r1: R1Config = field(default_factory=R1Config)
     r2: R2Config = field(default_factory=R2Config)
     r3: R3Config = field(default_factory=R3Config)
+    #: D2.2 R5 write governance (tiered exposure + out-of-band approval).
+    r5: R5Config = field(default_factory=R5Config)
 
     def __post_init__(self) -> None:
         if self.mode not in GOVERNANCE_MODES:
@@ -160,7 +164,7 @@ class GovernanceConfig:
         raw_rules = raw.get("rules") or {}
         if not isinstance(raw_rules, dict):
             raise ValueError("governance.rules must be an object")
-        unknown = set(raw_rules) - {"R1", "R2", "R3"}
+        unknown = set(raw_rules) - {"R1", "R2", "R3", "R5"}
         if unknown:
             raise ValueError(
                 f"unknown governance rule(s): {', '.join(sorted(str(x) for x in unknown))}"
@@ -168,7 +172,13 @@ class GovernanceConfig:
         r1_raw = raw_rules.get("R1") or {}
         r2_raw = raw_rules.get("R2") or {}
         r3_raw = raw_rules.get("R3") or {}
-        if not isinstance(r1_raw, dict) or not isinstance(r2_raw, dict) or not isinstance(r3_raw, dict):
+        r5_raw = raw_rules.get("R5") or {}
+        if (
+            not isinstance(r1_raw, dict)
+            or not isinstance(r2_raw, dict)
+            or not isinstance(r3_raw, dict)
+            or not isinstance(r5_raw, dict)
+        ):
             raise ValueError("each governance rule config must be an object")
         return cls(
             mode=mode,
@@ -190,6 +200,7 @@ class GovernanceConfig:
                     "max_calls_per_hour", DEFAULT_R3_MAX_CALLS_PER_HOUR
                 ),
             ),
+            r5=R5Config.from_dict(r5_raw),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -199,6 +210,7 @@ class GovernanceConfig:
                 "R1": self.r1.to_dict(),
                 "R2": self.r2.to_dict(),
                 "R3": self.r3.to_dict(),
+                "R5": self.r5.to_dict(),
             },
         }
 
@@ -269,11 +281,13 @@ class GovernanceEngine:
         *,
         status_file: Optional[Path] = None,
         clock: Optional[Callable[[], float]] = None,
+        r5_status: Optional[Callable[[], Optional[Dict[str, Any]]]] = None,
     ) -> None:
         self.config = config
         self.offered_tools = sorted(set(str(t) for t in offered_tools))
         self.status_file = Path(status_file) if status_file else None
         self._clock = clock or _time.time
+        self._r5_status = r5_status
         self._window: Deque[_WindowEntry] = deque(maxlen=config.r1.window_size)
         self._entry_seq = 0
         self._seen_result_digests: set[str] = set()
@@ -530,7 +544,7 @@ class GovernanceEngine:
             for entry in self._window
         ]
         recent = list(self._recent_events)
-        return {
+        payload: Dict[str, Any] = {
             "schema": GOVERNANCE_STATUS_SCHEMA,
             "generated_at": _iso(ts),
             "mode": self.config.mode,
@@ -562,6 +576,14 @@ class GovernanceEngine:
             "recent_interceptions": recent,
             "recent_blocks": [event for event in recent if event.get("action") == "block"],
         }
+        if self._r5_status is not None:
+            try:
+                r5_payload = self._r5_status()
+            except Exception:  # noqa: BLE001 - status is an observability aid
+                r5_payload = None
+            if r5_payload is not None:
+                payload["r5"] = r5_payload
+        return payload
 
     # -- internals ----------------------------------------------------------
 

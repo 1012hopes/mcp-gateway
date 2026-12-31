@@ -1,0 +1,27 @@
+{"probe": "d1-doubao-connectivity", "bind": "127.0.0.1:8765", "url": "http://127.0.0.1:8765/mcp", "transport": "streamable-http", "mode": "stateless_http=True, json_response=True", "tools": ["gateway_ping", "gateway_echo"], "auth": "Authorization: Bearer <token> required", "token_file": "E:\\mcp-gateway\\.d1-probe-token", "token_generated_at": "2026-12-31T08:54:25+00:00", "dns_rebinding_protection": true, "allowed_hosts": ["127.0.0.1:8765", "localhost:8765"], "allowed_origins": ["http://127.0.0.1:8765", "http://localhost:8765"]}
+INFO:     Started server process [36812]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65379 - "POST /mcp HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:65379 - "GET /mcp HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:65379 - "POST /mcp HTTP/1.1" 401 Unauthorized
+Invalid Origin header: http://evil.example
+INFO:     127.0.0.1:65379 - "POST /mcp HTTP/1.1" 403 Forbidden
+Terminating session: None
+Invalid Host header: evil.example:8765
+INFO:     127.0.0.1:65379 - "POST /mcp HTTP/1.1" 421 Misdirected Request
+Terminating session: None
+INFO:     127.0.0.1:65379 - "POST /mcp HTTP/1.1" 200 OK
+Terminating session: None
+INFO:     127.0.0.1:65382 - "POST /mcp HTTP/1.1" 200 OK
+Terminating session: None
+INFO:     127.0.0.1:65382 - "POST /mcp HTTP/1.1" 202 Accepted
+Terminating session: None
+INFO:     127.0.0.1:65383 - "POST /mcp HTTP/1.1" 200 OK
+Terminating session: None
+INFO:     127.0.0.1:65383 - "POST /mcp HTTP/1.1" 200 OK
+Terminating session: None
+INFO:     127.0.0.1:65383 - "POST /mcp HTTP/1.1" 200 OK
+Terminating session: None

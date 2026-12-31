@@ -28,6 +28,7 @@ var/
 # 本地配置与密钥
 .env
 .env.*
+.d1-probe-token
 config/local.*.yaml
 !config/local.example.yaml
 

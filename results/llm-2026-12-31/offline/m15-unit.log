@@ -1,0 +1,67 @@
+test_env_precedence_and_dotenv_fallbacks (tests.test_llm_policy.ApiKeyTests.test_env_precedence_and_dotenv_fallbacks) ... ok
+test_actual_close_to_cap_blocks_next_estimated_request_without_sending (tests.test_llm_policy.BudgetLedgerTests.test_actual_close_to_cap_blocks_next_estimated_request_without_sending) ... ok
+test_after_response_accumulates_and_can_trigger (tests.test_llm_policy.BudgetLedgerTests.test_after_response_accumulates_and_can_trigger) ... ok
+test_before_request_audits_but_never_accumulates_estimate (tests.test_llm_policy.BudgetLedgerTests.test_before_request_audits_but_never_accumulates_estimate) ... ok
+test_estimates_far_above_actual_do_not_false_trigger_over_many_calls (tests.test_llm_policy.BudgetLedgerTests.test_estimates_far_above_actual_do_not_false_trigger_over_many_calls) ... ok
+test_failed_request_without_usage_adds_zero_no_pre_deduction (tests.test_llm_policy.BudgetLedgerTests.test_failed_request_without_usage_adds_zero_no_pre_deduction) ... ok
+test_policy_stops_after_response_when_actual_exceeds_cap (tests.test_llm_policy.BudgetLedgerTests.test_policy_stops_after_response_when_actual_exceeds_cap) ... ok
+test_policy_stops_before_sending_when_estimate_exceeds_cap (tests.test_llm_policy.BudgetLedgerTests.test_policy_stops_before_sending_when_estimate_exceeds_cap) ... ok
+test_v1_ledger_migration_voids_pre_deductions_and_records_history (tests.test_llm_policy.BudgetLedgerTests.test_v1_ledger_migration_voids_pre_deductions_and_records_history) ... ok
+test_classify_verdict_and_failure_category (tests.test_llm_policy.ExperimentHelpersTests.test_classify_verdict_and_failure_category) ... ok
+test_cli_guards_and_dry_run (tests.test_llm_policy.ExperimentHelpersTests.test_cli_guards_and_dry_run) ... refusing to run 40 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+refusing to run 4 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+--formal requires exactly 20 tasks x 2 arms x 5 repeats = 200 runs
+schedule: 2 run(s), tag=run, seed=20261231, arms=baseline,governed, repeats=1
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+dry-run: no API calls, no ledger changes
+ok
+test_fake_llm_response_sequence (tests.test_llm_policy.ExperimentHelpersTests.test_fake_llm_response_sequence) ... ok
+test_median_iqr_linear_interpolation (tests.test_llm_policy.ExperimentHelpersTests.test_median_iqr_linear_interpolation) ... ok
+test_schedule_is_deterministic_and_paired (tests.test_llm_policy.ExperimentHelpersTests.test_schedule_is_deterministic_and_paired) ... ok
+test_task_band_matches_metrics_definition (tests.test_llm_policy.ExperimentHelpersTests.test_task_band_matches_metrics_definition) ... ok
+test_arguments_not_json_object (tests.test_llm_policy.ParseFailureTests.test_arguments_not_json_object) ... ok
+test_duplicate_ids (tests.test_llm_policy.ParseFailureTests.test_duplicate_ids) ... ok
+test_finish_reason_length_is_truncated_and_not_executed (tests.test_llm_policy.ParseFailureTests.test_finish_reason_length_is_truncated_and_not_executed) ... ok
+test_invalid_json_arguments (tests.test_llm_policy.ParseFailureTests.test_invalid_json_arguments) ... ok
+test_missing_choices_message (tests.test_llm_policy.ParseFailureTests.test_missing_choices_message) ... ok
+test_missing_type_and_name (tests.test_llm_policy.ParseFailureTests.test_missing_type_and_name) ... ok
+test_model_mismatch (tests.test_llm_policy.ParseFailureTests.test_model_mismatch) ... ok
+test_raw_dotted_name_not_in_encoded_offered_set_is_parse_failure (tests.test_llm_policy.ParseFailureTests.test_raw_dotted_name_not_in_encoded_offered_set_is_parse_failure) ... ok
+test_tool_not_in_offered_tools (tests.test_llm_policy.ParseFailureTests.test_tool_not_in_offered_tools) ... ok
+test_multiple_tool_calls_are_queued_in_order_without_new_requests (tests.test_llm_policy.PayloadAndMessageTests.test_multiple_tool_calls_are_queued_in_order_without_new_requests) ... ok
+test_request_payload_matches_preregistration (tests.test_llm_policy.PayloadAndMessageTests.test_request_payload_matches_preregistration) ... ok
+test_reusing_policy_for_another_task_raises (tests.test_llm_policy.PayloadAndMessageTests.test_reusing_policy_for_another_task_raises) ... ok
+test_single_tool_call_then_observation_then_natural_stop (tests.test_llm_policy.PayloadAndMessageTests.test_single_tool_call_then_observation_then_natural_stop) ... ok
+test_non_retryable_400_fails_immediately (tests.test_llm_policy.RetryAndErrorTests.test_non_retryable_400_fails_immediately) ... ok
+test_retry_exhausted_becomes_api_error (tests.test_llm_policy.RetryAndErrorTests.test_retry_exhausted_becomes_api_error) ... ok
+test_retry_on_500_and_429_then_success_with_backoff (tests.test_llm_policy.RetryAndErrorTests.test_retry_on_500_and_429_then_success_with_backoff) ... ok
+test_transport_timeout_is_retryable (tests.test_llm_policy.RetryAndErrorTests.test_transport_timeout_is_retryable) ... ok
+test_encode_tool_name_is_provider_safe (tests.test_llm_policy.ToolDefinitionTests.test_encode_tool_name_is_provider_safe) ... ok
+test_missing_schema_raises (tests.test_llm_policy.ToolDefinitionTests.test_missing_schema_raises) ... ok
+test_only_offered_tools_in_order_with_schema (tests.test_llm_policy.ToolDefinitionTests.test_only_offered_tools_in_order_with_schema) ... ok
+test_estimate_request_cost_formula (tests.test_llm_policy.UsageAndCostTests.test_estimate_request_cost_formula) ... ok
+test_extract_usage_and_missing_fields (tests.test_llm_policy.UsageAndCostTests.test_extract_usage_and_missing_fields) ... ok
+test_usage_cost_uses_peak_prices (tests.test_llm_policy.UsageAndCostTests.test_usage_cost_uses_peak_prices) ... ok
+gateway 0.11.0 | run=r4-complete-path-e2e | C:\Users\k'k\AppData\Local\Temp\tmpwhkbuyfe\r4-complete-path-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r4-complete-path-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_r4_completes_with_good_answer (tests.test_r6_missing_scope.R4CompletePathStillWorksE2E.test_r4_completes_with_good_answer) ... ok
+test_a_satisfied_schema_not_unreachable_when_only_repos_missing (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_a_satisfied_schema_not_unreachable_when_only_repos_missing) ... ok
+test_b_really_unreachable_names_only_missing_evidence (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_b_really_unreachable_names_only_missing_evidence) ... ok
+test_c_complete_evidence_still_r4 (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_c_complete_evidence_still_r4) ... ok
+gateway 0.11.0 | run=r6-satisfied-schema-e2e | C:\Users\k'k\AppData\Local\Temp\tmpkn7jz1kt\r6-satisfied-schema-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r6-satisfied-schema-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_fourth_call_forwarded_not_false_r6 (tests.test_r6_missing_scope.R6SatisfiedSchemaActionForwardedE2E.test_fourth_call_forwarded_not_false_r6) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 19.638s
+
+OK

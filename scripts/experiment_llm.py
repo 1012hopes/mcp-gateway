@@ -16,11 +16,15 @@ Safety / accounting
 * Full 200-run formal schedule (20 tasks x 2 arms x 5 repeats) requires the
   explicit ``--formal`` flag; without it the script refuses to run more than 2
   runs so a mistyped command cannot spend money.
-* ``BudgetLedger`` keeps two cumulative CNY totals across M1+M2 in one ledger
-  file: a conservative pre-call estimate (peak price, all input cache-miss,
-  UTF-8 body bytes + 256 as prompt-token bound, max_tokens as output bound) and
-  the actual usage total (peak price, from API usage fields).  Either exceeding
-  the cap stops the run before the next request / immediately after a response.
+* ``BudgetLedger`` (schema v2) keeps one cumulative CNY total across
+  M1+M1.5+M2 in one ledger file: the actual usage total (peak price, from API
+  usage fields).  Before each request the gate compares ``actual_spent_cny``
+  plus that single in-flight request's conservative estimate (peak price, all
+  input cache-miss, UTF-8 body bytes + 256 as prompt-token bound, max_tokens as
+  output bound) against the cap; the estimate is never accumulated.  If the
+  projected value exceeds the cap the request is not sent and the run stops;
+  after a response only its usage actual is added.  A failed request without
+  usage adds zero.
 * ``--fake-llm`` replaces the HTTP transport with a deterministic in-process
   mock (httpx2.MockTransport) for offline self-tests: no network, no key, no
   money; its ledger defaults to a separate offline file.
@@ -88,15 +92,19 @@ FAKE_USAGE = {
 
 
 class BudgetExceeded(RuntimeError):
-    """Raised by BudgetLedger when either accounting view would exceed the cap."""
+    """Raised by BudgetLedger when actual cumulative + request estimate exceeds the cap."""
 
     def __init__(self, message: str, info: Dict[str, Any]) -> None:
         super().__init__(message)
         self.info = info
 
 
+LEDGER_SCHEMA_V1 = "mcp-gateway-llm-budget-ledger-v1"
+LEDGER_SCHEMA_V2 = "mcp-gateway-llm-budget-ledger-v2"
+
+
 class BudgetLedger:
-    """Cumulative conservative-estimate + actual-usage ledger persisted as JSON."""
+    """Schema v2: cumulative actual usage + per-request estimate gate (never accumulated)."""
 
     def __init__(
         self,
@@ -114,32 +122,116 @@ class BudgetLedger:
         self.path = Path(path) if path is not None else None
         self.persist = persist and self.path is not None
         self.data: Dict[str, Any] = {
-            "schema": "mcp-gateway-llm-budget-ledger-v1",
+            "schema": LEDGER_SCHEMA_V2,
             "budget_cap_cny": float(cap_cny),
-            "conservative_spent_cny": 0.0,
             "actual_spent_cny": 0.0,
-            "conservative_requests": 0,
             "actual_responses": 0,
+            "gate_checks": 0,
+            "gate_blocks": 0,
+            "last_request_estimate_cny": None,
+            "last_gate_check": None,
             "prompt_tokens": 0,
             "completion_tokens": 0,
             "prompt_cache_hit_tokens": 0,
             "prompt_cache_miss_tokens": 0,
+            "migration_history": [],
+            "notes": [
+                "v2 accounting: the pre-call gate checks actual_spent_cny + the "
+                "current request's conservative estimate against budget_cap_cny. "
+                "Estimates are never accumulated; only usage-based actual cost is "
+                "added after a response. Requests failing without usage add 0."
+            ],
             "updated_at": None,
         }
+        migrated = False
         if self.path is not None and self.path.exists():
             loaded = json.loads(self.path.read_text(encoding="utf-8"))
-            for key in self.data:
-                if key in loaded and key != "schema":
-                    self.data[key] = loaded[key]
-            # Never raise the previously persisted cap: the cap can only shrink.
-            self.data["budget_cap_cny"] = min(
-                float(self.data.get("budget_cap_cny", cap_cny)), float(cap_cny)
-            )
+            loaded_schema = loaded.get("schema")
+            if loaded_schema == LEDGER_SCHEMA_V1 or (
+                loaded_schema != LEDGER_SCHEMA_V2
+                and "conservative_spent_cny" in loaded
+            ):
+                self._migrate_v1(loaded)
+                migrated = True
+            else:
+                for key in self.data:
+                    if key in loaded and key != "schema":
+                        self.data[key] = loaded[key]
+                # Never raise the previously persisted cap: the cap can only shrink.
+                self.data["budget_cap_cny"] = min(
+                    float(self.data.get("budget_cap_cny", cap_cny)), float(cap_cny)
+                )
         self.cap_cny = float(self.data["budget_cap_cny"])
+        if migrated:
+            self._save()
 
-    @property
-    def conservative_spent_cny(self) -> float:
-        return float(self.data["conservative_spent_cny"])
+    def _migrate_v1(self, loaded: Mapping[str, Any]) -> None:
+        """Void v1's accumulated conservative pre-deductions, keep usage actuals."""
+        now = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+        before = {
+            "schema": loaded.get("schema"),
+            "conservative_spent_cny": float(loaded.get("conservative_spent_cny", 0.0)),
+            "actual_spent_cny": float(loaded.get("actual_spent_cny", 0.0)),
+            "conservative_requests": int(loaded.get("conservative_requests", 0)),
+            "actual_responses": int(loaded.get("actual_responses", 0)),
+            "prompt_tokens": int(loaded.get("prompt_tokens", 0)),
+            "completion_tokens": int(loaded.get("completion_tokens", 0)),
+            "prompt_cache_hit_tokens": int(loaded.get("prompt_cache_hit_tokens", 0)),
+            "prompt_cache_miss_tokens": int(loaded.get("prompt_cache_miss_tokens", 0)),
+        }
+        actual = before["actual_spent_cny"]
+        old_conservative = before["conservative_spent_cny"]
+        self.data["budget_cap_cny"] = min(
+            float(loaded.get("budget_cap_cny", self.data["budget_cap_cny"])),
+            float(self.data["budget_cap_cny"]),
+        )
+        self.data["actual_spent_cny"] = actual
+        self.data["actual_responses"] = before["actual_responses"]
+        for key in (
+            "prompt_tokens",
+            "completion_tokens",
+            "prompt_cache_hit_tokens",
+            "prompt_cache_miss_tokens",
+        ):
+            self.data[key] = before[key]
+        migration = {
+            "migrated_at": now,
+            "from_schema": loaded.get("schema") or LEDGER_SCHEMA_V1,
+            "to_schema": LEDGER_SCHEMA_V2,
+            "reason": "M1.5 budget ledger reconciliation",
+            "before": before,
+            "after": {
+                "actual_spent_cny": actual,
+                "actual_responses": before["actual_responses"],
+                "gate_checks": 0,
+                "gate_blocks": 0,
+                "conservative_spent_cny": None,
+            },
+            "voided_conservative_pre_deductions_cny": round(old_conservative, 10),
+            "reconciliation_difference_cny": round(old_conservative - actual, 10),
+            "note": (
+                f"v1 kept conservative_spent_cny={old_conservative:.6f} "
+                f"(pre-deducted across {before['conservative_requests']} requests) "
+                f"alongside actual_spent_cny={actual:.10f} ({before['actual_responses']} "
+                f"usage responses). v2 voids the {old_conservative:.6f} CNY estimate "
+                f"view (difference {old_conservative - actual:.7f} CNY, including "
+                "2 HTTP 400 preflight requests with zero usage) and carries over only "
+                f"actual_spent_cny={actual:.10f} CNY and the token counters."
+            ),
+        }
+        self.data["migration_history"] = list(self.data.get("migration_history") or []) + [
+            migration
+        ]
+        self.data["notes"] = list(self.data.get("notes") or []) + [
+            f"{now}: migrated {migration['from_schema']} -> {LEDGER_SCHEMA_V2}: "
+            f"before conservative_spent_cny={old_conservative:.6f}, "
+            f"actual_spent_cny={actual:.10f}, "
+            f"conservative_requests={before['conservative_requests']}, "
+            f"actual_responses={before['actual_responses']}; after "
+            f"actual_spent_cny={actual:.10f} (usage actual only), old conservative "
+            f"pre-deductions {old_conservative:.6f} voided "
+            f"(difference {old_conservative - actual:.7f}); token counters retained."
+        ]
 
     @property
     def actual_spent_cny(self) -> float:
@@ -154,29 +246,45 @@ class BudgetLedger:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(self.path.suffix + ".tmp")
         tmp.write_text(
-            json.dumps(self.data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            json.dumps(self.data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
         )
         tmp.replace(self.path)
 
     def before_request(self, payload: Mapping[str, Any], estimated_cny: float) -> None:
-        spent = self.conservative_spent_cny
-        projected = spent + estimated_cny
-        if projected > self.cap_cny + 1e-12:
+        actual = self.actual_spent_cny
+        estimate = float(estimated_cny)
+        projected = actual + estimate
+        allowed = projected <= self.cap_cny + 1e-12
+        check = {
+            "at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+            "actual_spent_cny": round(actual, 10),
+            "request_estimate_cny": round(estimate, 10),
+            "projected_cny": round(projected, 10),
+            "cap_cny": self.cap_cny,
+            "allowed": allowed,
+        }
+        self.data["gate_checks"] = int(self.data.get("gate_checks", 0)) + 1
+        self.data["last_request_estimate_cny"] = round(estimate, 10)
+        self.data["last_gate_check"] = check
+        if not allowed:
+            self.data["gate_blocks"] = int(self.data.get("gate_blocks", 0)) + 1
+            self._save()
             info = {
-                "view": "conservative_estimate",
+                "view": "actual_plus_request_estimate",
                 "phase": "before_request",
-                "spent_cny": round(spent, 6),
-                "request_estimate_cny": round(estimated_cny, 6),
-                "projected_cny": round(projected, 6),
+                "actual_spent_cny": round(actual, 10),
+                "request_estimate_cny": round(estimate, 10),
+                "projected_cny": round(projected, 10),
                 "cap_cny": self.cap_cny,
             }
             raise BudgetExceeded(
-                "conservative estimate would exceed cap: "
-                f"{spent:.6f} + {estimated_cny:.6f} > {self.cap_cny:.6f} CNY",
+                "budget gate would exceed cap: actual "
+                f"{actual:.8f} + request estimate {estimate:.8f} > "
+                f"{self.cap_cny:.8f} CNY; request not sent",
                 info,
             )
-        self.data["conservative_spent_cny"] = projected
-        self.data["conservative_requests"] = int(self.data["conservative_requests"]) + 1
         self._save()
 
     def after_response(self, usage_raw: Mapping[str, Any], actual_cny: float) -> None:
@@ -198,13 +306,13 @@ class BudgetLedger:
             info = {
                 "view": "actual_usage",
                 "phase": "after_response",
-                "spent_cny": round(self.actual_spent_cny, 6),
-                "request_actual_cny": round(float(actual_cny), 6),
+                "actual_spent_cny": round(self.actual_spent_cny, 10),
+                "request_actual_cny": round(float(actual_cny), 10),
                 "cap_cny": self.cap_cny,
             }
             raise BudgetExceeded(
                 "actual usage exceeded cap: "
-                f"{self.actual_spent_cny:.6f} > {self.cap_cny:.6f} CNY",
+                f"{self.actual_spent_cny:.8f} > {self.cap_cny:.8f} CNY",
                 info,
             )
 
@@ -753,13 +861,16 @@ def render_markdown(
 
     lines += [
         "",
-        "## Budget ledger snapshot",
+        "## Budget ledger snapshot (schema v2: actual cumulative + per-request estimate gate)",
         "",
-        "| view | spent CNY | cap CNY |",
+        "| view | CNY | cap CNY |",
         "|---|---|---|",
-        f"| conservative pre-call estimate | {float(ledger_summary.get('conservative_spent_cny', 0)):.6f} | {float(ledger_summary.get('budget_cap_cny', 0)):.6f} |",
-        f"| actual usage (peak prices) | {float(ledger_summary.get('actual_spent_cny', 0)):.6f} | {float(ledger_summary.get('budget_cap_cny', 0)):.6f} |",
+        f"| actual usage cumulative (peak prices) | {float(ledger_summary.get('actual_spent_cny', 0)):.10f} | {float(ledger_summary.get('budget_cap_cny', 0)):.6f} |",
+        f"| last request conservative estimate (not accumulated) | {float(ledger_summary.get('last_request_estimate_cny') or 0):.6f} | {float(ledger_summary.get('budget_cap_cny', 0)):.6f} |",
+        f"| gate checks / pre-call blocks | {int(ledger_summary.get('gate_checks', 0))} / {int(ledger_summary.get('gate_blocks', 0))} | — |",
         "",
+        "Gate rule: block before sending when `actual_spent_cny + current request estimate > cap`;"
+        " estimates are never accumulated, only usage-based actual cost is added after a response.",
         "Prices: DeepSeek official CNY list price for `deepseek-v4-pro` peak hours"
         " (input cache hit 0.30 / cache miss 9.0 / output 27.0 CNY per 1M tokens),"
         " queried 2026-12-31 from https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ .",
@@ -982,8 +1093,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"wrote {calls_path}")
     print(f"wrote {summary_path}")
     print(
-        f"ledger: conservative={ledger.conservative_spent_cny:.6f} CNY, "
-        f"actual={ledger.actual_spent_cny:.6f} CNY, cap={ledger.cap_cny:.6f} CNY"
+        f"ledger: actual={ledger.actual_spent_cny:.10f} CNY, cap={ledger.cap_cny:.6f} CNY, "
+        f"gate_checks={int(ledger.data.get('gate_checks', 0))}, "
+        f"gate_blocks={int(ledger.data.get('gate_blocks', 0))}"
     )
     if abort_reason:
         print(f"STOPPED: {abort_reason}", file=sys.stderr)

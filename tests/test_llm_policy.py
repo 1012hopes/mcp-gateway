@@ -561,28 +561,46 @@ class ApiKeyTests(unittest.TestCase):
 
 
 class BudgetLedgerTests(unittest.TestCase):
-    def test_before_request_cumulative_persist_and_cap(self):
+    def test_before_request_audits_but_never_accumulates_estimate(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "ledger.json"
             ledger = exp.BudgetLedger(path, cap_cny=0.05)
             ledger.before_request({"x": 1}, 0.02)
             ledger.before_request({"x": 1}, 0.02)
-            self.assertAlmostEqual(ledger.conservative_spent_cny, 0.04)
+            self.assertEqual(ledger.actual_spent_cny, 0.0)
+            self.assertEqual(ledger.data["gate_checks"], 2)
+            self.assertEqual(ledger.data["gate_blocks"], 0)
+            self.assertEqual(ledger.data["actual_responses"], 0)
+            self.assertAlmostEqual(ledger.data["last_request_estimate_cny"], 0.02)
+            self.assertNotIn("conservative_spent_cny", ledger.data)
             self.assertTrue(path.exists())
             reloaded = exp.BudgetLedger(path, cap_cny=0.05)
-            self.assertAlmostEqual(reloaded.conservative_spent_cny, 0.04)
-            self.assertEqual(reloaded.data["conservative_requests"], 2)
-            with self.assertRaises(exp.BudgetExceeded) as ctx:
-                reloaded.before_request({"x": 1}, 0.02)
-            self.assertEqual(ctx.exception.info["phase"], "before_request")
-            self.assertEqual(ctx.exception.info["view"], "conservative_estimate")
-            # A failed pre-check must not be charged.
-            self.assertAlmostEqual(reloaded.conservative_spent_cny, 0.04)
+            self.assertEqual(reloaded.data["schema"], exp.LEDGER_SCHEMA_V2)
+            self.assertEqual(reloaded.actual_spent_cny, 0.0)
+            self.assertEqual(reloaded.data["gate_checks"], 2)
             # Reloading with a smaller cap can only shrink it.
             shrunk = exp.BudgetLedger(path, cap_cny=0.03)
             self.assertEqual(shrunk.cap_cny, 0.03)
             with self.assertRaises(ValueError):
                 exp.BudgetLedger(path, cap_cny=50.01)
+
+    def test_estimates_far_above_actual_do_not_false_trigger_over_many_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger = exp.BudgetLedger(path, cap_cny=0.05)
+            # Each estimate is 0.04; 8 estimates sum to 0.32 (>> cap), but
+            # actual usage is only 0.001/request (0.008 total), so no gate
+            # should trip: estimates are not accumulated.
+            for index in range(8):
+                ledger.before_request({"i": index}, 0.04)
+                ledger.after_response(DEFAULT_USAGE, 0.001)
+            self.assertAlmostEqual(ledger.actual_spent_cny, 0.008)
+            self.assertEqual(ledger.data["actual_responses"], 8)
+            self.assertEqual(ledger.data["gate_checks"], 8)
+            self.assertEqual(ledger.data["gate_blocks"], 0)
+            reloaded = exp.BudgetLedger(path, cap_cny=0.05)
+            self.assertAlmostEqual(reloaded.actual_spent_cny, 0.008)
+            self.assertEqual(reloaded.data["gate_blocks"], 0)
 
     def test_after_response_accumulates_and_can_trigger(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -615,10 +633,162 @@ class BudgetLedgerTests(unittest.TestCase):
             self.assertEqual(payloads, [], "no HTTP request may be sent once gate trips")
             self.assertEqual(policy.terminal_error, "budget_exceeded")
             self.assertEqual(policy.budget_stop["phase"], "before_request")
+            self.assertEqual(policy.budget_stop["view"], "actual_plus_request_estimate")
             self.assertEqual(policy.calls, [])
-            self.assertEqual(ledger.conservative_spent_cny, 0.0)
-            self.assertEqual(ledger.data["conservative_requests"], 0)
+            self.assertEqual(ledger.actual_spent_cny, 0.0)
+            self.assertEqual(ledger.data["gate_checks"], 1)
+            self.assertEqual(ledger.data["gate_blocks"], 1)
             self.assertEqual(ledger.data["actual_responses"], 0)
+
+    def test_actual_close_to_cap_blocks_next_estimated_request_without_sending(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger = exp.BudgetLedger(path, cap_cny=0.05)
+            ledger.after_response(DEFAULT_USAGE, 0.04)  # actual 0.04, cap 0.05
+            payloads = []
+            transport = httpx2.MockTransport(
+                lambda req: payloads.append(req) or httpx2.Response(200, json=make_response(content="ok"))
+            )
+            client = LLMClient(LLMConfig(), api_key="x", transport=transport, sleep_fn=lambda s: None)
+            self.addCleanup(client.close)
+            policy = LLMPolicy(
+                client=client, config=LLMConfig(), tool_schemas=TOOL_SCHEMAS, budget=ledger
+            )
+            self.assertIsNone(policy.next_action(make_ctx()))
+            self.assertEqual(payloads, [], "blocked request must not be sent")
+            self.assertEqual(policy.terminal_error, "budget_exceeded")
+            self.assertEqual(policy.budget_stop["phase"], "before_request")
+            self.assertAlmostEqual(policy.budget_stop["actual_spent_cny"], 0.04)
+            self.assertGreater(policy.budget_stop["request_estimate_cny"], 0.01)
+            self.assertGreater(policy.budget_stop["projected_cny"], 0.05)
+            self.assertEqual(policy.calls, [])
+            self.assertAlmostEqual(ledger.actual_spent_cny, 0.04)
+            self.assertEqual(ledger.data["actual_responses"], 1)
+            self.assertEqual(ledger.data["gate_checks"], 1)
+            self.assertEqual(ledger.data["gate_blocks"], 1)
+            reloaded = exp.BudgetLedger(path, cap_cny=0.05)
+            self.assertAlmostEqual(reloaded.actual_spent_cny, 0.04)
+            self.assertEqual(reloaded.data["gate_blocks"], 1)
+
+    def test_failed_request_without_usage_adds_zero_no_pre_deduction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger = exp.BudgetLedger(path, cap_cny=0.05)
+            client = LLMClient(
+                LLMConfig(),
+                api_key="x",
+                transport=httpx2.MockTransport(
+                    lambda req: httpx2.Response(400, json={"error": {"message": "bad request"}})
+                ),
+                sleep_fn=lambda s: None,
+            )
+            self.addCleanup(client.close)
+            policy = LLMPolicy(
+                client=client, config=LLMConfig(), tool_schemas=TOOL_SCHEMAS, budget=ledger
+            )
+            self.assertIsNone(policy.next_action(make_ctx()))
+            self.assertEqual(policy.terminal_error, "api_error")
+            self.assertEqual(policy.calls[0]["actual_cost_cny"], 0.0)
+            self.assertEqual(ledger.actual_spent_cny, 0.0)
+            self.assertEqual(ledger.data["actual_responses"], 0)
+            self.assertEqual(ledger.data["gate_checks"], 1)
+            self.assertEqual(ledger.data["gate_blocks"], 0)
+            reloaded = exp.BudgetLedger(path, cap_cny=0.05)
+            self.assertEqual(reloaded.actual_spent_cny, 0.0)
+            self.assertEqual(reloaded.data["actual_responses"], 0)
+
+    def test_cli_fake_llm_budget_gate_exits_3_without_requests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            ledger_path = Path(tmp) / "gate-demo-ledger.json"
+            code = exp.main(
+                [
+                    "--fake-llm",
+                    "--only",
+                    "t01",
+                    "--repeats",
+                    "1",
+                    "--arms",
+                    "baseline",
+                    "--tag",
+                    "gate-demo-test",
+                    "--out",
+                    str(out),
+                    "--ledger",
+                    str(ledger_path),
+                    "--budget-cap-cny",
+                    "0.000001",
+                ]
+            )
+            self.assertEqual(code, 3)
+            ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+            self.assertEqual(ledger["schema"], exp.LEDGER_SCHEMA_V2)
+            self.assertEqual(ledger["actual_spent_cny"], 0.0)
+            self.assertEqual(ledger["actual_responses"], 0)
+            self.assertEqual(ledger["gate_checks"], 1)
+            self.assertEqual(ledger["gate_blocks"], 1)
+            self.assertEqual(ledger["last_gate_check"]["allowed"], False)
+            runs = [
+                json.loads(line)
+                for line in (out / "runs-gate-demo-test.jsonl")
+                .read_text(encoding="utf-8")
+                .splitlines()
+                if line.strip()
+            ]
+            self.assertEqual(len(runs), 1)
+            self.assertEqual(runs[0]["end_kind"], "budget_exceeded")
+            self.assertEqual(runs[0]["steps"], 0)
+            self.assertEqual(runs[0]["llm_totals"]["total_tokens"], 0)
+            self.assertEqual(runs[0]["llm_totals"]["actual_cost_cny"], 0.0)
+
+    def test_v1_ledger_migration_voids_pre_deductions_and_records_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            v1 = {
+                "schema": "mcp-gateway-llm-budget-ledger-v1",
+                "budget_cap_cny": 50.0,
+                "conservative_spent_cny": 0.776205,
+                "actual_spent_cny": 0.0723846,
+                "conservative_requests": 7,
+                "actual_responses": 5,
+                "prompt_tokens": 10173,
+                "completion_tokens": 486,
+                "prompt_cache_hit_tokens": 3712,
+                "prompt_cache_miss_tokens": 6461,
+                "updated_at": "2026-12-31T06:00:00+00:00",
+            }
+            path.write_text(json.dumps(v1), encoding="utf-8")
+            ledger = exp.BudgetLedger(path, cap_cny=50.0)
+            self.assertEqual(ledger.data["schema"], exp.LEDGER_SCHEMA_V2)
+            self.assertNotIn("conservative_spent_cny", ledger.data)
+            self.assertAlmostEqual(ledger.actual_spent_cny, 0.0723846, places=10)
+            self.assertEqual(ledger.data["actual_responses"], 5)
+            self.assertEqual(ledger.data["prompt_tokens"], 10173)
+            self.assertEqual(ledger.data["completion_tokens"], 486)
+            self.assertEqual(ledger.data["prompt_cache_hit_tokens"], 3712)
+            self.assertEqual(ledger.data["prompt_cache_miss_tokens"], 6461)
+            self.assertEqual(ledger.data["gate_checks"], 0)
+            self.assertEqual(ledger.data["gate_blocks"], 0)
+            self.assertEqual(len(ledger.data["migration_history"]), 1)
+            entry = ledger.data["migration_history"][0]
+            self.assertEqual(entry["from_schema"], "mcp-gateway-llm-budget-ledger-v1")
+            self.assertEqual(entry["to_schema"], exp.LEDGER_SCHEMA_V2)
+            self.assertAlmostEqual(entry["before"]["conservative_spent_cny"], 0.776205)
+            self.assertAlmostEqual(entry["before"]["actual_spent_cny"], 0.0723846)
+            self.assertEqual(entry["before"]["conservative_requests"], 7)
+            self.assertEqual(entry["before"]["actual_responses"], 5)
+            self.assertAlmostEqual(entry["after"]["actual_spent_cny"], 0.0723846)
+            self.assertIsNone(entry["after"]["conservative_spent_cny"])
+            self.assertAlmostEqual(entry["voided_conservative_pre_deductions_cny"], 0.776205)
+            self.assertAlmostEqual(entry["reconciliation_difference_cny"], 0.7038204)
+            self.assertTrue(any("0.776205" in n and "0.0723846" in n for n in ledger.data["notes"]))
+            persisted = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(persisted["schema"], exp.LEDGER_SCHEMA_V2)
+            self.assertEqual(len(persisted["migration_history"]), 1)
+            # Reloading a v2 ledger must not re-run the migration.
+            again = exp.BudgetLedger(path, cap_cny=50.0)
+            self.assertEqual(len(again.data["migration_history"]), 1)
+            self.assertAlmostEqual(again.actual_spent_cny, 0.0723846, places=10)
 
     def test_policy_stops_after_response_when_actual_exceeds_cap(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -652,7 +822,10 @@ class BudgetLedgerTests(unittest.TestCase):
             self.assertEqual(policy.budget_stop["phase"], "after_response")
             self.assertEqual(policy.calls[0]["error_category"], "budget_exceeded")
             self.assertGreater(ledger.actual_spent_cny, 0.05)
-            self.assertGreater(ledger.conservative_spent_cny, 0.0)
+            self.assertGreater(ledger.data["last_request_estimate_cny"], 0.0)
+            self.assertEqual(ledger.data["gate_checks"], 1)
+            self.assertEqual(ledger.data["gate_blocks"], 0)
+            self.assertEqual(ledger.data["actual_responses"], 1)
 
 
 class ExperimentHelpersTests(unittest.TestCase):

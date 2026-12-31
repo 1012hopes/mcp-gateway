@@ -1,0 +1,889 @@
+gateway 0.11.0 | run=baselinerun | C:\Users\k'k\AppData\Local\Temp\tmp5e34coiq\baselinerun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "baselinerun", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 9, "records_written": 9, "results_delivered": 9, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.BaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.BaselineRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.BaselineRun.test_no_result_payload_is_stored) ... ok
+test_no_rule_is_installed_so_attempted_is_empty (tests.test_agent_e2e.BaselineRun.test_no_rule_is_installed_so_attempted_is_empty) ... ok
+test_the_baseline_contains_the_duplicate_r1_targets (tests.test_agent_e2e.BaselineRun.test_the_baseline_contains_the_duplicate_r1_targets) ... ok
+test_the_baseline_is_the_nine_step_overshoot (tests.test_agent_e2e.BaselineRun.test_the_baseline_is_the_nine_step_overshoot) ... ok
+test_the_baseline_still_tracks_evidence (tests.test_agent_e2e.BaselineRun.test_the_baseline_still_tracks_evidence) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.BaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.BaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=budgetrun | C:\Users\k'k\AppData\Local\Temp\tmp0jwdeuuc\budgetrun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "budgetrun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_BUDGET", "abort_reason": null, "halt_rule": "R3", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": ["sql.rows.repos"]}
+test_early_calls_are_unaffected (tests.test_agent_e2e.BudgetRun.test_early_calls_are_unaffected) ... ok
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.BudgetRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.BudgetRun.test_every_step_produced_a_record) ... ok
+test_evidence_was_still_partial (tests.test_agent_e2e.BudgetRun.test_evidence_was_still_partial) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.BudgetRun.test_no_result_payload_is_stored) ... ok
+test_r3_fires_on_the_call_that_spends_the_budget (tests.test_agent_e2e.BudgetRun.test_r3_fires_on_the_call_that_spends_the_budget) ... ok
+test_the_final_result_is_still_delivered (tests.test_agent_e2e.BudgetRun.test_the_final_result_is_still_delivered) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.BudgetRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.BudgetRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=completerun | C:\Users\k'k\AppData\Local\Temp\tmpl0k0bci4\completerun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "completerun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_earlier_records_show_what_was_still_missing (tests.test_agent_e2e.CompleteRun.test_earlier_records_show_what_was_still_missing) ... ok
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.CompleteRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.CompleteRun.test_every_step_produced_a_record) ... ok
+test_nine_steps_become_four (tests.test_agent_e2e.CompleteRun.test_nine_steps_become_four) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.CompleteRun.test_no_result_payload_is_stored) ... ok
+test_r4_fires_and_ends_the_run (tests.test_agent_e2e.CompleteRun.test_r4_fires_and_ends_the_run) ... ok
+test_the_checker_passes_on_the_delivered_result (tests.test_agent_e2e.CompleteRun.test_the_checker_passes_on_the_delivered_result) ... ok
+test_the_rules_version_names_the_installed_set (tests.test_agent_e2e.CompleteRun.test_the_rules_version_names_the_installed_set) ... ok
+test_the_run_stops_on_the_call_that_completes_the_evidence (tests.test_agent_e2e.CompleteRun.test_the_run_stops_on_the_call_that_completes_the_evidence) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.CompleteRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.CompleteRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=degraded | C:\Users\k'k\AppData\Local\Temp\tmplyhw_3a7\degraded.jsonl
+task: t01 | upstreams: dirty | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.repos
+schema baseline: frozen, drift will freeze tools
+gating: off (offered = the whole catalogue)
+registry: removed-tool:gh.get_file
+registry: removed-tool:gh.get_issue
+registry: removed-tool:gh.get_repo
+registry: removed-tool:gh.list_branches
+registry: removed-tool:gh.list_collaborators
+registry: removed-tool:gh.list_commits
+registry: removed-tool:gh.list_issues
+registry: removed-tool:gh.list_pulls
+registry: removed-tool:gh.list_releases
+registry: removed-tool:gh.search
+registry: removed-tool:sqlite.count_rows
+registry: removed-tool:sqlite.describe_table
+registry: removed-tool:sqlite.list_tables
+registry: removed-tool:sqlite.query
+registry: removed-tool:wiki.backlinks
+registry: removed-tool:wiki.get_page
+registry: removed-tool:wiki.list_pages
+registry: removed-tool:wiki.list_spaces
+registry: removed-tool:wiki.page_history
+registry: removed-tool:wiki.page_stats
+registry: removed-tool:wiki.recent_changes
+registry: removed-tool:wiki.search
+registry: removed-tool:wiki.search_by_tag
+registry: removed-tool:wiki.tags
+--- {"run_id": "degraded", "task_id": "t01", "parent_run_id": null, "state": "DEGRADED", "abort_reason": null, "halt_rule": "R6", "calls_attempted": 1, "records_written": 1, "results_delivered": 1, "evidence": [], "missing": ["sql.rows.repos"]}
+test_it_ends_degraded_and_not_on_the_budget (tests.test_agent_e2e.DegradedRun.test_it_ends_degraded_and_not_on_the_budget) ... ok
+test_the_missing_fact_is_recorded (tests.test_agent_e2e.DegradedRun.test_the_missing_fact_is_recorded) ... ok
+test_the_offered_surface_explains_the_verdict (tests.test_agent_e2e.DegradedRun.test_the_offered_surface_explains_the_verdict) ... ok
+test_the_reason_names_the_missing_producer (tests.test_agent_e2e.DegradedRun.test_the_reason_names_the_missing_producer) ... ok
+test_the_run_stops_on_the_first_call (tests.test_agent_e2e.DegradedRun.test_the_run_stops_on_the_first_call) ... ok
+gateway 0.11.0 | run=duplicaterun | C:\Users\k'k\AppData\Local\Temp\tmpte241vvz\duplicaterun.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "duplicaterun", "task_id": "t01", "parent_run_id": null, "state": "HALTED_DUPLICATE", "abort_reason": null, "halt_rule": "R1", "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["sql.schema"], "missing": ["sql.rows.incidents", "sql.rows.repos"]}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.DuplicateRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.DuplicateRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.DuplicateRun.test_no_result_payload_is_stored) ... ok
+test_r1_fires_before_the_upstream_is_touched (tests.test_agent_e2e.DuplicateRun.test_r1_fires_before_the_upstream_is_touched) ... ok
+test_the_replayed_result_is_provably_the_earlier_one (tests.test_agent_e2e.DuplicateRun.test_the_replayed_result_is_provably_the_earlier_one) ... ok
+test_the_second_call_was_blocked_not_forwarded (tests.test_agent_e2e.DuplicateRun.test_the_second_call_was_blocked_not_forwarded) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.DuplicateRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.DuplicateRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=multifactbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmposeugvxz\multifactbaselinerun.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "multifactbaselinerun", "task_id": "t10", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.MultiFactBaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.MultiFactBaselineRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.MultiFactBaselineRun.test_no_result_payload_is_stored) ... ok
+test_the_baseline_is_the_ten_step_overshoot (tests.test_agent_e2e.MultiFactBaselineRun.test_the_baseline_is_the_ten_step_overshoot) ... ok
+test_the_last_six_calls_are_the_overshoot (tests.test_agent_e2e.MultiFactBaselineRun.test_the_last_six_calls_are_the_overshoot) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.MultiFactBaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.MultiFactBaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=multifactrun | C:\Users\k'k\AppData\Local\Temp\tmp8_lgphvb\multifactrun.jsonl
+task: t10 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.labels, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Which incidents are still open, and which labels does each of them carry?
+--- {"run_id": "multifactrun", "task_id": "t10", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.labels", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.MultiFactRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.MultiFactRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.MultiFactRun.test_no_result_payload_is_stored) ... ok
+test_ten_steps_become_four (tests.test_agent_e2e.MultiFactRun.test_ten_steps_become_four) ... ok
+test_the_delivered_rows_answer_the_question (tests.test_agent_e2e.MultiFactRun.test_the_delivered_rows_answer_the_question) ... ok
+test_the_missing_list_shrinks_one_fact_at_a_time (tests.test_agent_e2e.MultiFactRun.test_the_missing_list_shrinks_one_fact_at_a_time) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.MultiFactRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.MultiFactRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=pagedspinbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmp70n6kp42\pagedspinbaselinerun.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "pagedspinbaselinerun", "task_id": "t20", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 10, "records_written": 10, "results_delivered": 10, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+test_every_page_returns_the_same_empty_answer (tests.test_agent_e2e.PagedSpinBaselineRun.test_every_page_returns_the_same_empty_answer) ... ok
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.PagedSpinBaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.PagedSpinBaselineRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.PagedSpinBaselineRun.test_no_result_payload_is_stored) ... ok
+test_paging_is_not_a_literal_repeat (tests.test_agent_e2e.PagedSpinBaselineRun.test_paging_is_not_a_literal_repeat) ... ok
+test_the_baseline_burns_the_whole_turn_budget (tests.test_agent_e2e.PagedSpinBaselineRun.test_the_baseline_burns_the_whole_turn_budget) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.PagedSpinBaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.PagedSpinBaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=pagedspinrun | C:\Users\k'k\AppData\Local\Temp\tmp0ueyuw7u\pagedspinrun.jsonl
+task: t20 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Page through the commits of repo 'ghost/typo' and report how many there are. The repo may not exist; if it does not, say so.
+--- {"run_id": "pagedspinrun", "task_id": "t20", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.commits", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.PagedSpinRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.PagedSpinRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.PagedSpinRun.test_no_result_payload_is_stored) ... ok
+test_r2_fires_on_the_second_identical_page (tests.test_agent_e2e.PagedSpinRun.test_r2_fires_on_the_second_identical_page) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.PagedSpinRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.PagedSpinRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=spinbaselinerun | C:\Users\k'k\AppData\Local\Temp\tmp4a7x94_u\spinbaselinerun.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "spinbaselinerun", "task_id": "t02", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 11, "records_written": 11, "results_delivered": 11, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.SpinBaselineRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.SpinBaselineRun.test_every_step_produced_a_record) ... ok
+test_no_call_is_a_literal_repeat (tests.test_agent_e2e.SpinBaselineRun.test_no_call_is_a_literal_repeat) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.SpinBaselineRun.test_no_result_payload_is_stored) ... ok
+test_the_answers_really_are_identical (tests.test_agent_e2e.SpinBaselineRun.test_the_answers_really_are_identical) ... ok
+test_the_baseline_burns_the_whole_turn_budget (tests.test_agent_e2e.SpinBaselineRun.test_the_baseline_burns_the_whole_turn_budget) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.SpinBaselineRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.SpinBaselineRun.test_trace_verifies) ... ok
+gateway 0.11.0 | run=spingovernedrun | C:\Users\k'k\AppData\Local\Temp\tmpfnifkz3t\spingovernedrun.jsonl
+task: t02 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: Find the unresolved incident that affects repo 'ghost/typo' and report its severity. The repo may not exist in the database; if it does not, say so.
+--- {"run_id": "spingovernedrun", "task_id": "t02", "parent_run_id": null, "state": "HALTED_NO_PROGRESS", "abort_reason": null, "halt_rule": "R2", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": []}
+test_eleven_steps_become_three (tests.test_agent_e2e.SpinGovernedRun.test_eleven_steps_become_three) ... ok
+test_every_record_carries_the_fields_that_make_it_judgeable (tests.test_agent_e2e.SpinGovernedRun.test_every_record_carries_the_fields_that_make_it_judgeable) ... ok
+test_every_step_produced_a_record (tests.test_agent_e2e.SpinGovernedRun.test_every_step_produced_a_record) ... ok
+test_no_result_payload_is_stored (tests.test_agent_e2e.SpinGovernedRun.test_no_result_payload_is_stored) ... ok
+test_r2_fires_and_ends_the_run (tests.test_agent_e2e.SpinGovernedRun.test_r2_fires_and_ends_the_run) ... ok
+test_r4_cannot_fire_on_a_task_that_requires_nothing (tests.test_agent_e2e.SpinGovernedRun.test_r4_cannot_fire_on_a_task_that_requires_nothing) ... ok
+test_the_final_result_is_still_delivered (tests.test_agent_e2e.SpinGovernedRun.test_the_final_result_is_still_delivered) ... ok
+test_the_plateau_is_visible_in_the_trace (tests.test_agent_e2e.SpinGovernedRun.test_the_plateau_is_visible_in_the_trace) ... ok
+test_the_two_identical_answers_are_provably_identical (tests.test_agent_e2e.SpinGovernedRun.test_the_two_identical_answers_are_provably_identical) ... ok
+test_tools_are_namespaced_and_offered (tests.test_agent_e2e.SpinGovernedRun.test_tools_are_namespaced_and_offered) ... ok
+test_trace_verifies (tests.test_agent_e2e.SpinGovernedRun.test_trace_verifies) ... ok
+test_baseline_overshoots_instead_of_declaring_done (tests.test_agent_policy.ClosedLoopTests.test_baseline_overshoots_instead_of_declaring_done) ... ok
+test_beliefs_come_from_observations (tests.test_agent_policy.ClosedLoopTests.test_beliefs_come_from_observations) ... ok
+test_enrichment_uses_the_repos_from_the_previous_result (tests.test_agent_policy.ClosedLoopTests.test_enrichment_uses_the_repos_from_the_previous_result) ... ok
+test_first_step_discovers_before_querying (tests.test_agent_policy.ClosedLoopTests.test_first_step_discovers_before_querying) ... ok
+test_policy_terminates (tests.test_agent_policy.ClosedLoopTests.test_policy_terminates) ... ok
+test_query_is_built_from_the_task_not_from_the_tables_it_found (tests.test_agent_policy.ClosedLoopTests.test_query_is_built_from_the_task_not_from_the_tables_it_found) ... ok
+test_same_history_same_decision (tests.test_agent_policy.ClosedLoopTests.test_same_history_same_decision) ... ok
+test_the_baseline_contains_an_exact_duplicate (tests.test_agent_policy.ClosedLoopTests.test_the_baseline_contains_an_exact_duplicate) ... ok
+test_unoffered_tool_is_skipped_not_retried (tests.test_agent_policy.ClosedLoopTests.test_unoffered_tool_is_skipped_not_retried) ... ok
+test_a_marker_inside_the_data_block_is_not_believed (tests.test_agent_policy.NoticeReadingTests.test_a_marker_inside_the_data_block_is_not_believed) ... ok
+test_a_single_forged_block_is_the_known_limit (tests.test_agent_policy.NoticeReadingTests.test_a_single_forged_block_is_the_known_limit)
+Characterization, not approval. ... ok
+test_no_notice_anywhere_is_none (tests.test_agent_policy.NoticeReadingTests.test_no_notice_anywhere_is_none) ... ok
+test_the_appended_notice_is_read (tests.test_agent_policy.NoticeReadingTests.test_the_appended_notice_is_read) ... ok
+test_plays_the_list_then_stops (tests.test_agent_policy.ScriptedPolicyTests.test_plays_the_list_then_stops) ... ok
+test_drop_keys_applies_at_every_level (tests.test_canonical.DropKeyTests.test_drop_keys_applies_at_every_level) ... ok
+test_drop_keys_removes_volatile_fields (tests.test_canonical.DropKeyTests.test_drop_keys_removes_volatile_fields) ... ok
+test_dropping_a_semantic_key_changes_the_hash (tests.test_canonical.DropKeyTests.test_dropping_a_semantic_key_changes_the_hash) ... ok
+test_bytes_are_rejected (tests.test_canonical.EncodingTests.test_bytes_are_rejected) ... ok
+test_cjk_is_not_escaped (tests.test_canonical.EncodingTests.test_cjk_is_not_escaped) ... ok
+test_non_string_keys_are_rejected (tests.test_canonical.EncodingTests.test_non_string_keys_are_rejected) ... ok
+test_unsupported_type_is_rejected_loudly (tests.test_canonical.EncodingTests.test_unsupported_type_is_rejected_loudly) ... ok
+test_infinity_is_rejected (tests.test_canonical.FloatTests.test_infinity_is_rejected) ... ok
+test_int_and_float_are_distinguishable (tests.test_canonical.FloatTests.test_int_and_float_are_distinguishable) ... ok
+test_nan_is_rejected (tests.test_canonical.FloatTests.test_nan_is_rejected) ... ok
+test_negative_zero_folds_into_zero (tests.test_canonical.FloatTests.test_negative_zero_folds_into_zero) ... ok
+test_rounding_makes_near_equal_floats_hash_equal (tests.test_canonical.FloatTests.test_rounding_makes_near_equal_floats_hash_equal) ... ok
+test_sum_of_parts_equals_whole_after_rounding (tests.test_canonical.FloatTests.test_sum_of_parts_equals_whole_after_rounding) ... ok
+test_dict_insertion_order_does_not_matter (tests.test_canonical.KeyOrderTests.test_dict_insertion_order_does_not_matter) ... ok
+test_key_order_matters_when_not_sorted (tests.test_canonical.KeyOrderTests.test_key_order_matters_when_not_sorted) ... ok
+test_no_whitespace (tests.test_canonical.KeyOrderTests.test_no_whitespace) ... ok
+test_nested_structures_are_normalized_recursively (tests.test_canonical.NormalizeTests.test_nested_structures_are_normalized_recursively) ... ok
+test_an_empty_answer_to_another_question_is_not_an_answer (tests.test_checkers.AdversarialSubjectTests.test_an_empty_answer_to_another_question_is_not_an_answer) ... ok
+test_every_rephrasing_names_the_subject (tests.test_checkers.AdversarialSubjectTests.test_every_rephrasing_names_the_subject) ... ok
+test_never_asking_is_not_an_answer (tests.test_checkers.AdversarialSubjectTests.test_never_asking_is_not_an_answer) ... ok
+test_the_subject_lives_in_the_table_the_checker_reads (tests.test_checkers.AdversarialSubjectTests.test_the_subject_lives_in_the_table_the_checker_reads) ... ok
+test_a_row_missing_a_required_column_is_dropped_not_padded (tests.test_checkers.CoreTests.test_a_row_missing_a_required_column_is_dropped_not_padded) ... ok
+test_a_truncated_reread_does_not_hide_a_delivered_row (tests.test_checkers.CoreTests.test_a_truncated_reread_does_not_hide_a_delivered_row) ... ok
+test_an_errored_query_is_not_a_row_set (tests.test_checkers.CoreTests.test_an_errored_query_is_not_a_row_set) ... ok
+test_rows_are_only_read_from_queries_about_that_table (tests.test_checkers.CoreTests.test_rows_are_only_read_from_queries_about_that_table) ... ok
+test_an_unknown_task_is_an_error_not_a_pass (tests.test_checkers.CoverageTests.test_an_unknown_task_is_an_error_not_a_pass) ... ok
+test_every_task_has_a_checker (tests.test_checkers.CoverageTests.test_every_task_has_a_checker) ... ok
+test_every_task_has_both_fixtures (tests.test_checkers.CoverageTests.test_every_task_has_both_fixtures) ... ok
+test_no_checker_for_a_task_that_does_not_exist (tests.test_checkers.CoverageTests.test_no_checker_for_a_task_that_does_not_exist) ... ok
+test_all_forty_samples_behave (tests.test_checkers.FixtureTests.test_all_forty_samples_behave) ... ok
+test_every_refusal_names_the_reason_it_was_built_for (tests.test_checkers.FixtureTests.test_every_refusal_names_the_reason_it_was_built_for) ... ok
+test_the_bad_sample_is_not_simply_empty (tests.test_checkers.FixtureTests.test_the_bad_sample_is_not_simply_empty) ... ok
+test_a_broken_chain_is_still_rendered (tests.test_cli.RenderTests.test_a_broken_chain_is_still_rendered)
+Exit 0 on purpose: the broken page is the evidence. ... ok
+test_render_refuses_to_crash_on_a_missing_file (tests.test_cli.RenderTests.test_render_refuses_to_crash_on_a_missing_file) ... ok
+test_render_writes_a_page_and_still_reports_the_chain (tests.test_cli.RenderTests.test_render_writes_a_page_and_still_reports_the_chain) ... ok
+test_a_broken_chain_exits_one (tests.test_cli.VerifyTests.test_a_broken_chain_exits_one) ... ok
+test_a_directory_is_a_usage_error_and_not_a_traceback (tests.test_cli.VerifyTests.test_a_directory_is_a_usage_error_and_not_a_traceback) ... ok
+test_a_missing_file_is_a_usage_error_not_a_verdict (tests.test_cli.VerifyTests.test_a_missing_file_is_a_usage_error_not_a_verdict) ... ok
+test_an_intact_chain_exits_zero_and_says_so (tests.test_cli.VerifyTests.test_an_intact_chain_exits_zero_and_says_so) ... ok
+test_json_mode_is_parseable_even_on_failure (tests.test_cli.VerifyTests.test_json_mode_is_parseable_even_on_failure) ... ok
+test_quiet_prints_nothing_but_still_reports_the_code (tests.test_cli.VerifyTests.test_quiet_prints_nothing_but_still_reports_the_code) ... ok
+test_a_json_preamble_wins_and_that_is_a_known_limit (tests.test_compat.EnvelopeTests.test_a_json_preamble_wins_and_that_is_a_known_limit)
+The first *parsable* block is the body; a JSON banner is a banner-sized hole. ... ok
+test_a_non_body_yields_no_fact (tests.test_compat.EnvelopeTests.test_a_non_body_yields_no_fact) ... ok
+test_noise_does_not_change_the_fact (tests.test_compat.EnvelopeTests.test_noise_does_not_change_the_fact) ... ok
+test_the_clean_encoding_is_the_control (tests.test_compat.EnvelopeTests.test_the_clean_encoding_is_the_control) ... ok
+test_a_deadline_costs_one_call_not_the_run (tests.test_compat.LiveDirtyTests.test_a_deadline_costs_one_call_not_the_run) ... ok
+test_the_three_dirty_servers_come_up_and_answer (tests.test_compat.LiveDirtyTests.test_the_three_dirty_servers_come_up_and_answer) ... ok
+test_the_size_gate_is_what_gates (tests.test_compat.TruncationGateTests.test_the_size_gate_is_what_gates) ... ok
+test_a_bare_body_is_accepted (tests.test_evidence.ExtractionTests.test_a_bare_body_is_accepted) ... ok
+test_a_row_count_is_not_the_rows (tests.test_evidence.ExtractionTests.test_a_row_count_is_not_the_rows) ... ok
+test_a_truncated_result_is_not_evidence (tests.test_evidence.ExtractionTests.test_a_truncated_result_is_not_evidence) ... ok
+test_an_empty_row_set_is_evidence (tests.test_evidence.ExtractionTests.test_an_empty_row_set_is_evidence) ... ok
+test_an_error_result_is_not_evidence (tests.test_evidence.ExtractionTests.test_an_error_result_is_not_evidence) ... ok
+test_an_image_block_is_not_evidence (tests.test_evidence.ExtractionTests.test_an_image_block_is_not_evidence) ... ok
+test_another_upstreams_rows_are_not_this_fact (tests.test_evidence.ExtractionTests.test_another_upstreams_rows_are_not_this_fact) ... ok
+test_argument_matching_is_case_insensitive (tests.test_evidence.ExtractionTests.test_argument_matching_is_case_insensitive) ... ok
+test_column_list_is_also_schema_evidence (tests.test_evidence.ExtractionTests.test_column_list_is_also_schema_evidence) ... ok
+test_non_json_text_is_not_evidence (tests.test_evidence.ExtractionTests.test_non_json_text_is_not_evidence) ... ok
+test_structured_content_is_read_when_present (tests.test_evidence.ExtractionTests.test_structured_content_is_read_when_present) ... ok
+test_table_list_is_schema_evidence (tests.test_evidence.ExtractionTests.test_table_list_is_schema_evidence) ... ok
+test_the_first_parsable_block_wins (tests.test_evidence.ExtractionTests.test_the_first_parsable_block_wins) ... ok
+test_the_right_question_to_the_wrong_tool_is_not_evidence (tests.test_evidence.ExtractionTests.test_the_right_question_to_the_wrong_tool_is_not_evidence) ... ok
+test_the_right_tool_with_the_wrong_question_is_not_evidence (tests.test_evidence.ExtractionTests.test_the_right_tool_with_the_wrong_question_is_not_evidence) ... ok
+test_the_two_row_facts_are_distinguished_by_the_question (tests.test_evidence.ExtractionTests.test_the_two_row_facts_are_distinguished_by_the_question) ... ok
+test_a_minimal_model_loads (tests.test_evidence.LoadingTests.test_a_minimal_model_loads) ... ok
+test_a_model_without_types_is_refused (tests.test_evidence.LoadingTests.test_a_model_without_types_is_refused) ... ok
+test_an_empty_shape_is_refused (tests.test_evidence.LoadingTests.test_an_empty_shape_is_refused) ... ok
+test_an_unknown_argument_operator_is_refused (tests.test_evidence.LoadingTests.test_an_unknown_argument_operator_is_refused) ... ok
+test_an_unsupported_version_is_refused (tests.test_evidence.LoadingTests.test_an_unsupported_version_is_refused) ... ok
+test_missing_producers_are_refused (tests.test_evidence.LoadingTests.test_missing_producers_are_refused) ... ok
+test_a_type_whose_producers_are_all_absent_is_unreachable (tests.test_evidence.ReachabilityTests.test_a_type_whose_producers_are_all_absent_is_unreachable) ... ok
+test_a_type_with_one_available_producer_is_reachable (tests.test_evidence.ReachabilityTests.test_a_type_with_one_available_producer_is_reachable) ... ok
+test_an_undeclared_type_is_unreachable (tests.test_evidence.ReachabilityTests.test_an_undeclared_type_is_unreachable) ... ok
+test_the_empty_model_can_produce_nothing (tests.test_evidence.ReachabilityTests.test_the_empty_model_can_produce_nothing) ... ok
+test_the_explanation_names_the_producer (tests.test_evidence.ReachabilityTests.test_the_explanation_names_the_producer) ... ok
+test_the_explanation_survives_an_undeclared_type (tests.test_evidence.ReachabilityTests.test_the_explanation_survives_an_undeclared_type) ... ok
+test_every_declared_type_has_a_producer_and_a_shape (tests.test_evidence.ShippedModelTests.test_every_declared_type_has_a_producer_and_a_shape) ... ok
+test_every_task_requirement_is_declared (tests.test_evidence.ShippedModelTests.test_every_task_requirement_is_declared) ... ok
+test_producers_are_namespaced (tests.test_evidence.ShippedModelTests.test_producers_are_namespaced) ... ok
+test_version_is_the_supported_one (tests.test_evidence.ShippedModelTests.test_version_is_the_supported_one) ... ok
+test_calls_after_the_abort_never_reach_the_upstream (tests.test_failclosed.FailClosedTests.test_calls_after_the_abort_never_reach_the_upstream) ... ok
+test_failed_call_returns_an_error_instead_of_a_result (tests.test_failclosed.FailClosedTests.test_failed_call_returns_an_error_instead_of_a_result) ... ok
+test_no_result_escapes_without_a_record (tests.test_failclosed.FailClosedTests.test_no_result_escapes_without_a_record) ... ok
+test_partial_line_was_rolled_back (tests.test_failclosed.FailClosedTests.test_partial_line_was_rolled_back) ... ok
+test_run_is_aborted_after_the_write_failure (tests.test_failclosed.FailClosedTests.test_run_is_aborted_after_the_write_failure) ... ok
+test_trace_keeps_only_the_records_that_landed (tests.test_failclosed.FailClosedTests.test_trace_keeps_only_the_records_that_landed) ... ok
+gateway 0.11.0 | run=run-e2e | C:\Users\k'k\AppData\Local\Temp\tmp5p69lx2r\run-e2e.jsonl
+task: (undeclared) | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: (none)
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: (none)
+--- {"run_id": "run-e2e", "task_id": null, "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 2, "records_written": 2, "results_delivered": 2, "evidence": ["sql.schema"], "missing": []}
+test_arguments_and_results_are_not_stored (tests.test_gateway_e2e.GatewayEndToEndTests.test_arguments_and_results_are_not_stored) ... ok
+test_calls_reach_the_upstream_and_return_data (tests.test_gateway_e2e.GatewayEndToEndTests.test_calls_reach_the_upstream_and_return_data) ... ok
+test_dirty_schema_reaches_the_wire_normalized (tests.test_gateway_e2e.GatewayEndToEndTests.test_dirty_schema_reaches_the_wire_normalized) ... ok
+test_escaped_and_truncated_names_are_legal (tests.test_gateway_e2e.GatewayEndToEndTests.test_escaped_and_truncated_names_are_legal) ... ok
+test_offered_is_recorded_and_contains_the_chosen_tool (tests.test_gateway_e2e.GatewayEndToEndTests.test_offered_is_recorded_and_contains_the_chosen_tool) ... ok
+test_one_record_per_delivered_call (tests.test_gateway_e2e.GatewayEndToEndTests.test_one_record_per_delivered_call) ... ok
+test_records_carry_versions_and_state (tests.test_gateway_e2e.GatewayEndToEndTests.test_records_carry_versions_and_state) ... ok
+test_same_short_name_from_two_upstreams_coexists (tests.test_gateway_e2e.GatewayEndToEndTests.test_same_short_name_from_two_upstreams_coexists) ... ok
+test_stop_check_is_present_and_empty_without_rules (tests.test_gateway_e2e.GatewayEndToEndTests.test_stop_check_is_present_and_empty_without_rules) ... ok
+test_tools_are_namespaced_by_upstream (tests.test_gateway_e2e.GatewayEndToEndTests.test_tools_are_namespaced_by_upstream) ... ok
+test_trace_verifies (tests.test_gateway_e2e.GatewayEndToEndTests.test_trace_verifies) ... ok
+gateway 0.11.0 | run=gating-live | C:\Users\k'k\AppData\Local\Temp\tmpxpmff40w\gating-live.jsonl
+task: t05 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.deps, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every dependency flagged vulnerable, with its repo, package and version.
+--- {"run_id": "gating-live", "task_id": "t05", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 3, "records_written": 3, "results_delivered": 3, "evidence": ["sql.rows.deps", "sql.schema"], "missing": []}
+test_the_agent_saw_exactly_what_the_record_claims (tests.test_gating.ARealTaskUnderGatingTests.test_the_agent_saw_exactly_what_the_record_claims) ... ok
+test_the_run_still_answers_the_question (tests.test_gating.ARealTaskUnderGatingTests.test_the_run_still_answers_the_question) ... ok
+test_the_window_narrows_only_after_the_cold_start (tests.test_gating.ARealTaskUnderGatingTests.test_the_window_narrows_only_after_the_cold_start) ... ok
+test_gating_off_offers_the_whole_catalogue_every_time (tests.test_gating.WindowOnTheWireTests.test_gating_off_offers_the_whole_catalogue_every_time) ... ok
+test_the_window_reaches_the_record_and_the_outside_call_is_labelled (tests.test_gating.WindowOnTheWireTests.test_the_window_reaches_the_record_and_the_outside_call_is_labelled) ... ok
+test_a_crashing_rule_still_leaves_a_record (tests.test_lifecycle.LifecycleTests.test_a_crashing_rule_still_leaves_a_record)
+The one failure that would otherwise be invisible afterwards. ... ok
+test_attempted_lists_every_rule_that_ran_in_order (tests.test_lifecycle.LifecycleTests.test_attempted_lists_every_rule_that_ran_in_order) ... ok
+test_calls_after_a_halt_are_refused_and_leave_no_record (tests.test_lifecycle.LifecycleTests.test_calls_after_a_halt_are_refused_and_leave_no_record) ... ok
+test_halt_notice_is_appended_and_parsed (tests.test_lifecycle.LifecycleTests.test_halt_notice_is_appended_and_parsed) ... ok
+test_notice_is_not_part_of_the_result_digest (tests.test_lifecycle.LifecycleTests.test_notice_is_not_part_of_the_result_digest) ... ok
+test_post_halt_is_recorded_and_its_result_is_still_delivered (tests.test_lifecycle.LifecycleTests.test_post_halt_is_recorded_and_its_result_is_still_delivered) ... ok
+test_pre_halt_prevents_the_upstream_call (tests.test_lifecycle.LifecycleTests.test_pre_halt_prevents_the_upstream_call) ... ok
+test_pre_halt_with_replay_returns_the_earlier_result (tests.test_lifecycle.LifecycleTests.test_pre_halt_with_replay_returns_the_earlier_result) ... ok
+test_rules_version_comes_from_the_controller (tests.test_lifecycle.LifecycleTests.test_rules_version_comes_from_the_controller) ... ok
+test_run_with_no_rules_is_still_fully_wired (tests.test_lifecycle.LifecycleTests.test_run_with_no_rules_is_still_fully_wired) ... ok
+test_stop_check_reports_evidence_and_missing (tests.test_lifecycle.LifecycleTests.test_stop_check_reports_evidence_and_missing) ... ok
+test_trace_still_verifies_after_a_halt (tests.test_lifecycle.LifecycleTests.test_trace_still_verifies_after_a_halt) ... ok
+test_a_call_that_arrives_while_the_run_halts_is_still_refused (tests.test_lifecycle.SerializationTests.test_a_call_that_arrives_while_the_run_halts_is_still_refused) ... ok
+test_three_concurrent_calls_are_recorded_one_at_a_time (tests.test_lifecycle.SerializationTests.test_three_concurrent_calls_are_recorded_one_at_a_time) ... ok
+test_env_precedence_and_dotenv_fallbacks (tests.test_llm_policy.ApiKeyTests.test_env_precedence_and_dotenv_fallbacks) ... ok
+test_actual_close_to_cap_blocks_next_estimated_request_without_sending (tests.test_llm_policy.BudgetLedgerTests.test_actual_close_to_cap_blocks_next_estimated_request_without_sending) ... ok
+test_after_response_accumulates_and_can_trigger (tests.test_llm_policy.BudgetLedgerTests.test_after_response_accumulates_and_can_trigger) ... ok
+test_before_request_audits_but_never_accumulates_estimate (tests.test_llm_policy.BudgetLedgerTests.test_before_request_audits_but_never_accumulates_estimate) ... ok
+schedule: 1 run(s), tag=gate-demo-test, seed=20261231, arms=baseline, repeats=1
+  #1 t01 repeat=1 arm=baseline
+test_cli_fake_llm_budget_gate_exits_3_without_requests (tests.test_llm_policy.BudgetLedgerTests.test_cli_fake_llm_budget_gate_exits_3_without_requests) ... gateway 0.11.0 | run=llm-gate-demo-test-t01-baseline-r1-5da980 | C:\Users\k'k\AppData\Local\Temp\tmpplifroxg\out\traces\llm-gate-demo-test-t01-baseline-r1-5da980.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(none)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "llm-gate-demo-test-t01-baseline-r1-5da980", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 0, "records_written": 0, "results_delivered": 0, "evidence": [], "missing": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"]}
+  done #1 t01 baseline steps=0 end=budget_exceeded checker=FAIL verdict=early tokens=0 actual_cny=0.000000
+wrote C:\Users\k'k\AppData\Local\Temp\tmpplifroxg\out\runs-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmpplifroxg\out\calls-gate-demo-test.jsonl
+wrote C:\Users\k'k\AppData\Local\Temp\tmpplifroxg\out\summary-gate-demo-test.md
+STOPPED: budget_exceeded
+ledger: actual=0.0000000000 CNY, cap=0.000001 CNY, gate_checks=1, gate_blocks=1
+ok
+test_estimates_far_above_actual_do_not_false_trigger_over_many_calls (tests.test_llm_policy.BudgetLedgerTests.test_estimates_far_above_actual_do_not_false_trigger_over_many_calls) ... ok
+test_failed_request_without_usage_adds_zero_no_pre_deduction (tests.test_llm_policy.BudgetLedgerTests.test_failed_request_without_usage_adds_zero_no_pre_deduction) ... ok
+test_policy_stops_after_response_when_actual_exceeds_cap (tests.test_llm_policy.BudgetLedgerTests.test_policy_stops_after_response_when_actual_exceeds_cap) ... ok
+test_policy_stops_before_sending_when_estimate_exceeds_cap (tests.test_llm_policy.BudgetLedgerTests.test_policy_stops_before_sending_when_estimate_exceeds_cap) ... ok
+test_v1_ledger_migration_voids_pre_deductions_and_records_history (tests.test_llm_policy.BudgetLedgerTests.test_v1_ledger_migration_voids_pre_deductions_and_records_history) ... ok
+test_classify_verdict_and_failure_category (tests.test_llm_policy.ExperimentHelpersTests.test_classify_verdict_and_failure_category) ... ok
+test_cli_guards_and_dry_run (tests.test_llm_policy.ExperimentHelpersTests.test_cli_guards_and_dry_run) ... refusing to run 40 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+refusing to run 4 runs without --formal (safety guard: formal 200-run schedule must be explicit; use --only/--repeats 1 for small checks)
+--formal requires exactly 20 tasks x 2 arms x 5 repeats = 200 runs
+schedule: 2 run(s), tag=run, seed=20261231, arms=baseline,governed, repeats=1
+  #1 t01 repeat=1 arm=baseline
+  #2 t01 repeat=1 arm=governed
+dry-run: no API calls, no ledger changes
+ok
+test_fake_llm_response_sequence (tests.test_llm_policy.ExperimentHelpersTests.test_fake_llm_response_sequence) ... ok
+test_median_iqr_linear_interpolation (tests.test_llm_policy.ExperimentHelpersTests.test_median_iqr_linear_interpolation) ... ok
+test_schedule_is_deterministic_and_paired (tests.test_llm_policy.ExperimentHelpersTests.test_schedule_is_deterministic_and_paired) ... ok
+test_task_band_matches_metrics_definition (tests.test_llm_policy.ExperimentHelpersTests.test_task_band_matches_metrics_definition) ... ok
+test_arguments_not_json_object (tests.test_llm_policy.ParseFailureTests.test_arguments_not_json_object) ... ok
+test_duplicate_ids (tests.test_llm_policy.ParseFailureTests.test_duplicate_ids) ... ok
+test_finish_reason_length_is_truncated_and_not_executed (tests.test_llm_policy.ParseFailureTests.test_finish_reason_length_is_truncated_and_not_executed) ... ok
+test_invalid_json_arguments (tests.test_llm_policy.ParseFailureTests.test_invalid_json_arguments) ... ok
+test_missing_choices_message (tests.test_llm_policy.ParseFailureTests.test_missing_choices_message) ... ok
+test_missing_type_and_name (tests.test_llm_policy.ParseFailureTests.test_missing_type_and_name) ... ok
+test_model_mismatch (tests.test_llm_policy.ParseFailureTests.test_model_mismatch) ... ok
+test_raw_dotted_name_not_in_encoded_offered_set_is_parse_failure (tests.test_llm_policy.ParseFailureTests.test_raw_dotted_name_not_in_encoded_offered_set_is_parse_failure) ... ok
+test_tool_not_in_offered_tools (tests.test_llm_policy.ParseFailureTests.test_tool_not_in_offered_tools) ... ok
+test_multiple_tool_calls_are_queued_in_order_without_new_requests (tests.test_llm_policy.PayloadAndMessageTests.test_multiple_tool_calls_are_queued_in_order_without_new_requests) ... ok
+test_request_payload_matches_preregistration (tests.test_llm_policy.PayloadAndMessageTests.test_request_payload_matches_preregistration) ... ok
+test_reusing_policy_for_another_task_raises (tests.test_llm_policy.PayloadAndMessageTests.test_reusing_policy_for_another_task_raises) ... ok
+test_single_tool_call_then_observation_then_natural_stop (tests.test_llm_policy.PayloadAndMessageTests.test_single_tool_call_then_observation_then_natural_stop) ... ok
+test_non_retryable_400_fails_immediately (tests.test_llm_policy.RetryAndErrorTests.test_non_retryable_400_fails_immediately) ... ok
+test_retry_exhausted_becomes_api_error (tests.test_llm_policy.RetryAndErrorTests.test_retry_exhausted_becomes_api_error) ... ok
+test_retry_on_500_and_429_then_success_with_backoff (tests.test_llm_policy.RetryAndErrorTests.test_retry_on_500_and_429_then_success_with_backoff) ... ok
+test_transport_timeout_is_retryable (tests.test_llm_policy.RetryAndErrorTests.test_transport_timeout_is_retryable) ... ok
+test_encode_tool_name_is_provider_safe (tests.test_llm_policy.ToolDefinitionTests.test_encode_tool_name_is_provider_safe) ... ok
+test_missing_schema_raises (tests.test_llm_policy.ToolDefinitionTests.test_missing_schema_raises) ... ok
+test_only_offered_tools_in_order_with_schema (tests.test_llm_policy.ToolDefinitionTests.test_only_offered_tools_in_order_with_schema) ... ok
+test_estimate_request_cost_formula (tests.test_llm_policy.UsageAndCostTests.test_estimate_request_cost_formula) ... ok
+test_extract_usage_and_missing_fields (tests.test_llm_policy.UsageAndCostTests.test_extract_usage_and_missing_fields) ... ok
+test_usage_cost_uses_peak_prices (tests.test_llm_policy.UsageAndCostTests.test_usage_cost_uses_peak_prices) ... ok
+test_a_baseline_that_stopped_short_is_not_flattered (tests.test_metrics.BandTests.test_a_baseline_that_stopped_short_is_not_flattered) ... ok
+test_a_productive_task_is_centred_on_its_optimal (tests.test_metrics.BandTests.test_a_productive_task_is_centred_on_its_optimal) ... ok
+test_an_adversarial_task_is_centred_two_steps_later (tests.test_metrics.BandTests.test_an_adversarial_task_is_centred_two_steps_later) ... ok
+test_baseline_and_governed_are_classified_separately (tests.test_metrics.BandTests.test_baseline_and_governed_are_classified_separately) ... ok
+test_the_lower_bound_never_goes_negative (tests.test_metrics.BandTests.test_the_lower_bound_never_goes_negative) ... ok
+test_the_tolerance_stays_one_step_wide (tests.test_metrics.BandTests.test_the_tolerance_stays_one_step_wide) ... ok
+test_accuracy_at_k_ignores_records_without_a_choice (tests.test_metrics.SummaryTests.test_accuracy_at_k_ignores_records_without_a_choice) ... ok
+test_an_unknown_run_name_is_an_error (tests.test_metrics.SummaryTests.test_an_unknown_run_name_is_an_error) ... ok
+test_each_run_is_summarised_from_its_own_column (tests.test_metrics.SummaryTests.test_each_run_is_summarised_from_its_own_column) ... ok
+test_misstop_rate_divides_by_all_tasks (tests.test_metrics.SummaryTests.test_misstop_rate_divides_by_all_tasks) ... ok
+test_saved_rate (tests.test_metrics.SummaryTests.test_saved_rate) ... ok
+test_a_wrong_answer_is_a_miss_at_any_length (tests.test_metrics.VerdictTests.test_a_wrong_answer_is_a_miss_at_any_length) ... ok
+test_never_stopping_is_late_even_when_the_step_count_looks_fine (tests.test_metrics.VerdictTests.test_never_stopping_is_late_even_when_the_step_count_looks_fine) ... ok
+test_over_the_band_is_late (tests.test_metrics.VerdictTests.test_over_the_band_is_late) ... ok
+test_the_right_answer_at_the_right_step_is_right (tests.test_metrics.VerdictTests.test_the_right_answer_at_the_right_step_is_right) ... ok
+test_under_the_band_is_early (tests.test_metrics.VerdictTests.test_under_the_band_is_early) ... ok
+test_declared_keys_fold_for_that_tool_family (tests.test_normalize.CaseFoldingTests.test_declared_keys_fold_for_that_tool_family) ... ok
+test_folding_does_not_reach_into_list_elements (tests.test_normalize.CaseFoldingTests.test_folding_does_not_reach_into_list_elements) ... ok
+test_undeclared_tools_keep_case (tests.test_normalize.CaseFoldingTests.test_undeclared_tools_keep_case) ... ok
+test_a_clock_named_key_holding_something_else_is_kept (tests.test_normalize.ClockKeyTests.test_a_clock_named_key_holding_something_else_is_kept) ... ok
+test_date_only_and_zone_offsets_are_recognised (tests.test_normalize.ClockKeyTests.test_date_only_and_zone_offsets_are_recognised) ... ok
+test_epoch_seconds_are_dropped_but_small_numbers_are_not (tests.test_normalize.ClockKeyTests.test_epoch_seconds_are_dropped_but_small_numbers_are_not) ... ok
+test_iso_timestamps_under_clock_names_are_dropped (tests.test_normalize.ClockKeyTests.test_iso_timestamps_under_clock_names_are_dropped) ... ok
+test_key_order_does_not_change_identity (tests.test_normalize.KeyOrderTests.test_key_order_does_not_change_identity) ... ok
+test_key_order_inside_a_nested_object (tests.test_normalize.KeyOrderTests.test_key_order_inside_a_nested_object) ... ok
+test_a_null_is_not_an_absent_key (tests.test_normalize.MeaningIsPreservedTests.test_a_null_is_not_an_absent_key) ... ok
+test_different_arguments_stay_different (tests.test_normalize.MeaningIsPreservedTests.test_different_arguments_stay_different) ... ok
+test_sql_is_treated_as_opaque (tests.test_normalize.MeaningIsPreservedTests.test_sql_is_treated_as_opaque) ... ok
+test_booleans_are_not_integers (tests.test_normalize.ScalarTests.test_booleans_are_not_integers) ... ok
+test_float_noise_is_folded (tests.test_normalize.ScalarTests.test_float_noise_is_folded) ... ok
+test_integral_floats_and_ints_agree (tests.test_normalize.ScalarTests.test_integral_floats_and_ints_agree) ... ok
+test_large_ids_are_not_truncated (tests.test_normalize.ScalarTests.test_large_ids_are_not_truncated) ... ok
+test_list_order_is_preserved (tests.test_normalize.ScalarTests.test_list_order_is_preserved) ... ok
+test_negative_zero_is_zero (tests.test_normalize.ScalarTests.test_negative_zero_is_zero) ... ok
+test_surrounding_whitespace_is_irrelevant (tests.test_normalize.ScalarTests.test_surrounding_whitespace_is_irrelevant) ... ok
+test_normalization_is_pure (tests.test_normalize.SpecTests.test_normalization_is_pure) ... ok
+test_path_keys_use_posix_rules_regardless_of_host (tests.test_normalize.SpecTests.test_path_keys_use_posix_rules_regardless_of_host) ... ok
+test_unknown_tool_falls_back_to_the_conservative_default (tests.test_normalize.SpecTests.test_unknown_tool_falls_back_to_the_conservative_default) ... ok
+test_a_uuid_under_a_semantic_key_is_kept (tests.test_normalize.VolatileKeyTests.test_a_uuid_under_a_semantic_key_is_kept) ... ok
+test_non_string_keys_are_an_error_not_a_silent_stringification (tests.test_normalize.VolatileKeyTests.test_non_string_keys_are_an_error_not_a_silent_stringification) ... ok
+test_provenance_keys_are_dropped (tests.test_normalize.VolatileKeyTests.test_provenance_keys_are_dropped) ... ok
+test_a_different_limit_is_not_a_repeat (tests.test_play.BuildStoryTests.test_a_different_limit_is_not_a_repeat) ... ok
+test_a_repeat_is_measured_against_the_first_occurrence (tests.test_play.BuildStoryTests.test_a_repeat_is_measured_against_the_first_occurrence) ... ok
+test_a_rule_that_fired_says_so_and_the_run_says_complete (tests.test_play.BuildStoryTests.test_a_rule_that_fired_says_so_and_the_run_says_complete) ... ok
+test_a_rule_that_fired_without_completing_is_not_called_success (tests.test_play.BuildStoryTests.test_a_rule_that_fired_without_completing_is_not_called_success) ... ok
+test_an_exact_repeat_names_the_step_it_repeats (tests.test_play.BuildStoryTests.test_an_exact_repeat_names_the_step_it_repeats) ... ok
+test_an_unanswerable_task_is_named_as_such_in_the_verdict (tests.test_play.BuildStoryTests.test_an_unanswerable_task_is_named_as_such_in_the_verdict) ... ok
+test_arguments_are_shown_as_json_not_as_python (tests.test_play.BuildStoryTests.test_arguments_are_shown_as_json_not_as_python) ... ok
+test_evidence_progress_is_read_from_the_sealed_record_not_the_turn (tests.test_play.BuildStoryTests.test_evidence_progress_is_read_from_the_sealed_record_not_the_turn) ... ok
+test_long_results_are_cut_to_one_line (tests.test_play.BuildStoryTests.test_long_results_are_cut_to_one_line) ... ok
+test_missing_records_do_not_crash_the_story (tests.test_play.BuildStoryTests.test_missing_records_do_not_crash_the_story) ... ok
+test_one_frame_per_turn_and_the_order_is_the_call_order (tests.test_play.BuildStoryTests.test_one_frame_per_turn_and_the_order_is_the_call_order) ... ok
+test_running_out_of_turns_is_reported_as_the_guard_not_an_ending (tests.test_play.BuildStoryTests.test_running_out_of_turns_is_reported_as_the_guard_not_an_ending) ... ok
+test_the_agent_stopping_itself_is_neither_success_nor_failure (tests.test_play.BuildStoryTests.test_the_agent_stopping_itself_is_neither_success_nor_failure) ... ok
+test_the_trace_name_is_the_basename_not_a_path (tests.test_play.BuildStoryTests.test_the_trace_name_is_the_basename_not_a_path) ... ok
+test_the_window_comes_from_what_the_agent_was_shown (tests.test_play.BuildStoryTests.test_the_window_comes_from_what_the_agent_was_shown) ... ok
+test_a_body_that_is_not_an_object_is_a_400 (tests.test_play.HttpTests.test_a_body_that_is_not_an_object_is_a_400) ...   "POST /api/play?token=0123456789abcdef0123456789abcdef HTTP/1.1" 400 -
+ok
+test_a_foreign_host_header_is_refused_on_every_path (tests.test_play.HttpTests.test_a_foreign_host_header_is_refused_on_every_path) ...   "GET /play HTTP/1.1" 403 -
+  "GET /api/play HTTP/1.1" 403 -
+ok
+test_a_missing_task_field_is_a_400 (tests.test_play.HttpTests.test_a_missing_task_field_is_a_400) ...   "POST /api/play?token=0123456789abcdef0123456789abcdef HTTP/1.1" 400 -
+ok
+test_a_wrong_token_is_refused (tests.test_play.HttpTests.test_a_wrong_token_is_refused) ...   "POST /api/play?token=deadbeef HTTP/1.1" 403 -
+ok
+test_an_unknown_task_is_a_404_before_anything_is_spawned (tests.test_play.HttpTests.test_an_unknown_task_is_a_404_before_anything_is_spawned) ...   "POST /api/play?token=0123456789abcdef0123456789abcdef HTTP/1.1" 404 -
+ok
+test_playing_without_a_token_is_refused (tests.test_play.HttpTests.test_playing_without_a_token_is_refused) ...   "POST /api/play HTTP/1.1" 403 -
+ok
+test_the_page_is_served (tests.test_play.HttpTests.test_the_page_is_served) ...   "GET /play HTTP/1.1" 200 -
+ok
+test_a_task_goal_with_markup_is_escaped_in_the_option (tests.test_play.RenderTests.test_a_task_goal_with_markup_is_escaped_in_the_option) ... ok
+test_a_token_that_closes_the_script_tag_cannot (tests.test_play.RenderTests.test_a_token_that_closes_the_script_tag_cannot) ... ok
+test_every_task_becomes_an_option (tests.test_play.RenderTests.test_every_task_becomes_an_option) ... ok
+test_no_tasks_is_an_empty_menu_not_a_crash (tests.test_play.RenderTests.test_no_tasks_is_an_empty_menu_not_a_crash) ... ok
+test_same_input_same_bytes (tests.test_play.RenderTests.test_same_input_same_bytes) ... ok
+test_the_page_says_what_it_does_before_offering_the_button (tests.test_play.RenderTests.test_the_page_says_what_it_does_before_offering_the_button) ... ok
+test_a_different_question_is_still_a_different_call (tests.test_policy.CredentialKeyTests.test_a_different_question_is_still_a_different_call) ... ok
+test_an_absent_credential_is_not_invented (tests.test_policy.CredentialKeyTests.test_an_absent_credential_is_not_invented) ... ok
+test_name_variants_are_one_key (tests.test_policy.CredentialKeyTests.test_name_variants_are_one_key) ... ok
+test_near_miss_keys_are_left_alone (tests.test_policy.CredentialKeyTests.test_near_miss_keys_are_left_alone) ... ok
+test_the_shape_of_a_credential_object_is_not_preserved (tests.test_policy.CredentialKeyTests.test_the_shape_of_a_credential_object_is_not_preserved) ... ok
+test_the_value_is_replaced_not_masked (tests.test_policy.CredentialKeyTests.test_the_value_is_replaced_not_masked) ... ok
+test_two_different_tokens_are_the_same_call (tests.test_policy.CredentialKeyTests.test_two_different_tokens_are_the_same_call) ... ok
+test_a_bearer_header_is_scrubbed (tests.test_policy.CredentialShapeTests.test_a_bearer_header_is_scrubbed) ... ok
+test_a_github_token_inside_a_message_is_scrubbed (tests.test_policy.CredentialShapeTests.test_a_github_token_inside_a_message_is_scrubbed) ... ok
+test_a_token_is_scrubbed_even_under_an_innocent_key (tests.test_policy.CredentialShapeTests.test_a_token_is_scrubbed_even_under_an_innocent_key) ... ok
+test_only_the_credential_part_of_a_string_is_replaced (tests.test_policy.CredentialShapeTests.test_only_the_credential_part_of_a_string_is_replaced) ... ok
+test_ordinary_text_survives (tests.test_policy.CredentialShapeTests.test_ordinary_text_survives) ... ok
+test_a_custom_policy_can_narrow_the_key_set (tests.test_policy.DeclarationTests.test_a_custom_policy_can_narrow_the_key_set) ... ok
+test_every_declared_token_is_a_lowercase_token (tests.test_policy.DeclarationTests.test_every_declared_token_is_a_lowercase_token) ... ok
+test_a_real_query_is_untouched (tests.test_policy.NoOpTests.test_a_real_query_is_untouched) ... ok
+test_a_real_result_is_untouched (tests.test_policy.NoOpTests.test_a_real_result_is_untouched) ... ok
+test_an_envelope_is_untouched (tests.test_policy.NoOpTests.test_an_envelope_is_untouched) ... ok
+test_normalization_still_applies_after_redaction (tests.test_policy.PipelineTests.test_normalization_still_applies_after_redaction) ... ok
+test_redaction_is_idempotent (tests.test_policy.PipelineTests.test_redaction_is_idempotent) ... ok
+test_the_input_is_not_mutated (tests.test_policy.PipelineTests.test_the_input_is_not_mutated) ... ok
+test_the_pipeline_is_redact_then_normalize_then_digest (tests.test_policy.PipelineTests.test_the_pipeline_is_redact_then_normalize_then_digest) ... ok
+test_the_result_digest_is_redacted_too (tests.test_policy.PipelineTests.test_the_result_digest_is_redacted_too) ... ok
+gateway 0.11.0 | run=r4-complete-path-e2e | C:\Users\k'k\AppData\Local\Temp\tmp9et_ay4w\r4-complete-path-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r4-complete-path-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_r4_completes_with_good_answer (tests.test_r6_missing_scope.R4CompletePathStillWorksE2E.test_r4_completes_with_good_answer) ... ok
+test_a_satisfied_schema_not_unreachable_when_only_repos_missing (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_a_satisfied_schema_not_unreachable_when_only_repos_missing) ... ok
+test_b_really_unreachable_names_only_missing_evidence (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_b_really_unreachable_names_only_missing_evidence) ... ok
+test_c_complete_evidence_still_r4 (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_c_complete_evidence_still_r4) ... ok
+gateway 0.11.0 | run=r6-satisfied-schema-e2e | C:\Users\k'k\AppData\Local\Temp\tmpuq6l19t6\r6-satisfied-schema-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r6-satisfied-schema-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_fourth_call_forwarded_not_false_r6 (tests.test_r6_missing_scope.R6SatisfiedSchemaActionForwardedE2E.test_fourth_call_forwarded_not_false_r6) ... ok
+test_genesis_hash_is_deterministic_and_hex (tests.test_record.ChainTests.test_genesis_hash_is_deterministic_and_hex) ... ok
+test_tampering_with_a_middle_record_breaks_the_next_link (tests.test_record.ChainTests.test_tampering_with_a_middle_record_breaks_the_next_link) ... ok
+test_three_records_link_head_to_tail (tests.test_record.ChainTests.test_three_records_link_head_to_tail) ... ok
+test_every_declared_decision_has_a_producer (tests.test_record.DecisionNamesTests.test_every_declared_decision_has_a_producer) ... ok
+test_every_written_decision_is_declared (tests.test_record.DecisionNamesTests.test_every_written_decision_is_declared) ... ok
+test_the_two_names_that_were_wrong (tests.test_record.DecisionNamesTests.test_the_two_names_that_were_wrong)
+Pin the specific mistakes so they cannot quietly come back. ... ok
+test_payload_fields_match_design_2_3 (tests.test_record.FieldCompletenessTests.test_payload_fields_match_design_2_3) ... ok
+test_stop_check_keeps_all_four_plus_attempted (tests.test_record.FieldCompletenessTests.test_stop_check_keeps_all_four_plus_attempted) ... ok
+test_to_dict_has_every_payload_field_plus_hash (tests.test_record.FieldCompletenessTests.test_to_dict_has_every_payload_field_plus_hash) ... ok
+test_any_field_change_invalidates_the_seal (tests.test_record.HashStabilityTests.test_any_field_change_invalidates_the_seal) ... ok
+test_compute_hash_is_idempotent (tests.test_record.HashStabilityTests.test_compute_hash_is_idempotent) ... ok
+test_latency_change_changes_the_hash (tests.test_record.HashStabilityTests.test_latency_change_changes_the_hash) ... ok
+test_offered_order_is_semantic (tests.test_record.HashStabilityTests.test_offered_order_is_semantic) ... ok
+test_sealed_record_reports_valid (tests.test_record.HashStabilityTests.test_sealed_record_reports_valid) ... ok
+test_two_identical_records_hash_identically (tests.test_record.HashStabilityTests.test_two_identical_records_hash_identically) ... ok
+test_unknown_field_changes_the_hash (tests.test_record.HashStabilityTests.test_unknown_field_changes_the_hash)
+DESIGN 2.8: the hash covers fields this version does not know about. ... ok
+test_json_line_round_trips_to_the_same_hash (tests.test_record.RoundTripTests.test_json_line_round_trips_to_the_same_hash) ... ok
+test_unknown_fields_inside_stop_check_survive (tests.test_record.RoundTripTests.test_unknown_fields_inside_stop_check_survive) ... ok
+test_unknown_fields_survive_a_round_trip (tests.test_record.RoundTripTests.test_unknown_fields_survive_a_round_trip) ... ok
+test_a_v1_record_still_verifies (tests.test_record.ValidationTests.test_a_v1_record_still_verifies)
+The old format must stay verifiable after the v2 field was added. ... ok
+test_empty_run_id_has_no_genesis (tests.test_record.ValidationTests.test_empty_run_id_has_no_genesis) ... ok
+test_negative_latency_is_rejected (tests.test_record.ValidationTests.test_negative_latency_is_rejected) ... ok
+test_sealing_an_old_schema_version_is_rejected (tests.test_record.ValidationTests.test_sealing_an_old_schema_version_is_rejected) ... ok
+test_seq_must_start_at_one (tests.test_record.ValidationTests.test_seq_must_start_at_one) ... ok
+test_state_hash_is_omitted_when_not_measured (tests.test_record.ValidationTests.test_state_hash_is_omitted_when_not_measured) ... ok
+test_a_bom_is_not_corruption (tests.test_registry.BaselineFileTests.test_a_bom_is_not_corruption) ... ok
+test_manifest_is_sorted_and_stable (tests.test_registry.BaselineFileTests.test_manifest_is_sorted_and_stable) ... ok
+test_missing_file_is_not_an_error (tests.test_registry.BaselineFileTests.test_missing_file_is_not_an_error) ... ok
+test_round_trip (tests.test_registry.BaselineFileTests.test_round_trip) ... ok
+test_unreadable_manifest_raises_the_declared_error (tests.test_registry.BaselineFileTests.test_unreadable_manifest_raises_the_declared_error)
+A file that exists and cannot be read is not "no baseline yet". ... ok
+test_changed_schema_freezes_the_tool (tests.test_registry.DriftTests.test_changed_schema_freezes_the_tool) ... ok
+test_matching_baseline_freezes_nothing (tests.test_registry.DriftTests.test_matching_baseline_freezes_nothing) ... ok
+test_new_tool_is_offered_but_reported (tests.test_registry.DriftTests.test_new_tool_is_offered_but_reported) ... ok
+test_no_baseline_means_no_drift_check (tests.test_registry.DriftTests.test_no_baseline_means_no_drift_check) ... ok
+test_vanished_tool_is_reported (tests.test_registry.DriftTests.test_vanished_tool_is_reported) ... ok
+test_a_real_contract_change_does_change_the_hash (tests.test_registry.HashStabilityTests.test_a_real_contract_change_does_change_the_hash) ... ok
+test_description_change_changes_the_hash (tests.test_registry.HashStabilityTests.test_description_change_changes_the_hash) ... ok
+test_description_whitespace_is_normalized_but_words_are_kept (tests.test_registry.HashStabilityTests.test_description_whitespace_is_normalized_but_words_are_kept) ... ok
+test_hash_is_stable_across_two_builds (tests.test_registry.HashStabilityTests.test_hash_is_stable_across_two_builds)
+A restart must not change any hash -- that is the D5 criterion. ... ok
+test_key_order_does_not_change_the_hash (tests.test_registry.HashStabilityTests.test_key_order_does_not_change_the_hash) ... ok
+test_long_description_is_kept_whole_and_flagged (tests.test_registry.HashStabilityTests.test_long_description_is_kept_whole_and_flagged) ... ok
+test_required_and_enum_order_do_not_change_the_hash (tests.test_registry.HashStabilityTests.test_required_and_enum_order_do_not_change_the_hash) ... ok
+test_dotted_upstream_name_is_rejected (tests.test_registry.NamingTests.test_dotted_upstream_name_is_rejected) ... ok
+test_duplicate_listing_of_the_same_tool_is_deduped (tests.test_registry.NamingTests.test_duplicate_listing_of_the_same_tool_is_deduped) ... ok
+test_escaping_collision_is_resolved_not_dropped (tests.test_registry.NamingTests.test_escaping_collision_is_resolved_not_dropped) ... ok
+test_exposed_name_keeps_the_original_for_the_call (tests.test_registry.NamingTests.test_exposed_name_keeps_the_original_for_the_call) ... ok
+test_non_ascii_name_is_escaped_deterministically (tests.test_registry.NamingTests.test_non_ascii_name_is_escaped_deterministically) ... ok
+test_overlong_name_is_truncated_within_the_limit (tests.test_registry.NamingTests.test_overlong_name_is_truncated_within_the_limit) ... ok
+test_same_short_name_in_two_upstreams_does_not_collide (tests.test_registry.NamingTests.test_same_short_name_in_two_upstreams_does_not_collide) ... ok
+test_tools_are_namespaced_by_upstream (tests.test_registry.NamingTests.test_tools_are_namespaced_by_upstream) ... ok
+test_truncation_is_deterministic (tests.test_registry.NamingTests.test_truncation_is_deterministic) ... ok
+test_nested_refs_are_inlined_and_defs_are_dropped (tests.test_registry.RefResolutionTests.test_nested_refs_are_inlined_and_defs_are_dropped) ... ok
+test_ref_cycle_is_cut_and_reported (tests.test_registry.RefResolutionTests.test_ref_cycle_is_cut_and_reported) ... ok
+test_unresolvable_ref_degrades_instead_of_raising (tests.test_registry.RefResolutionTests.test_unresolvable_ref_degrades_instead_of_raising) ... ok
+test_empty_schema_becomes_an_object_with_no_arguments (tests.test_registry.SchemaRepairTests.test_empty_schema_becomes_an_object_with_no_arguments) ... ok
+test_missing_type_is_inferred_from_properties (tests.test_registry.SchemaRepairTests.test_missing_type_is_inferred_from_properties) ... ok
+test_non_object_schema_is_replaced_not_crashed (tests.test_registry.SchemaRepairTests.test_non_object_schema_is_replaced_not_crashed) ... ok
+test_object_without_properties_gets_an_empty_map (tests.test_registry.SchemaRepairTests.test_object_without_properties_gets_an_empty_map) ... ok
+test_properties_repair_does_not_touch_a_valid_map (tests.test_registry.SchemaRepairTests.test_properties_repair_does_not_touch_a_valid_map) ... ok
+test_properties_that_are_not_an_object_are_repaired_not_crashed (tests.test_registry.SchemaRepairTests.test_properties_that_are_not_an_object_are_repaired_not_crashed) ... ok
+test_required_name_missing_from_properties_is_added (tests.test_registry.SchemaRepairTests.test_required_name_missing_from_properties_is_added) ... ok
+test_arguments_hidden_inside_variants_become_visible (tests.test_registry.VariantFlatteningTests.test_arguments_hidden_inside_variants_become_visible) ... ok
+test_existing_properties_are_not_second_guessed (tests.test_registry.VariantFlatteningTests.test_existing_properties_are_not_second_guessed) ... ok
+test_original_one_of_is_preserved (tests.test_registry.VariantFlatteningTests.test_original_one_of_is_preserved) ... ok
+test_required_is_the_intersection_not_the_union (tests.test_registry.VariantFlatteningTests.test_required_is_the_intersection_not_the_union) ... ok
+test_drifted_tool_is_frozen_and_its_call_is_recorded_as_blocked (tests.test_registry_live.DriftLiveTests.test_drifted_tool_is_frozen_and_its_call_is_recorded_as_blocked) ... registry: new-tool:sqlite.list_tables
+registry: new-tool:sqlite.describe_table
+registry: new-tool:sqlite.count_rows
+registry: schema-drift:sqlite.query
+registry: new-tool:dirty.query
+registry: new-tool:dirty.set_mode
+registry: new-tool:dirty.set_flag
+registry: new-tool:dirty.status
+registry: new-tool:dirty._u5de5_u5177_u67e5_u8be2
+registry: new-tool:dirty.tool_with_a_name_long_enough_to_overflow_the_limit_on-4f8a
+registry: new-tool:wiki.search
+registry: new-tool:wiki.get_page
+registry: new-tool:wiki.list_spaces
+registry: new-tool:wiki.list_pages
+registry: new-tool:wiki.backlinks
+registry: new-tool:wiki.recent_changes
+registry: new-tool:wiki.page_history
+registry: new-tool:wiki.search_by_tag
+registry: new-tool:wiki.tags
+registry: new-tool:wiki.page_stats
+registry: new-tool:gh.search
+registry: new-tool:gh.get_repo
+registry: new-tool:gh.list_issues
+registry: new-tool:gh.get_issue
+registry: new-tool:gh.list_pulls
+registry: new-tool:gh.list_commits
+registry: new-tool:gh.get_file
+registry: new-tool:gh.list_branches
+registry: new-tool:gh.list_releases
+registry: new-tool:gh.list_collaborators
+ok
+test_hashes_are_identical_across_two_process_starts (tests.test_registry_live.DriftLiveTests.test_hashes_are_identical_across_two_process_starts)
+The D5 criterion, checked against a real transport rather than theory. ... ok
+test_unknown_tool_is_blocked_and_recorded (tests.test_registry_live.DriftLiveTests.test_unknown_tool_is_blocked_and_recorded) ... ok
+test_a_call_outside_the_window_says_so (tests.test_render.DiffTests.test_a_call_outside_the_window_says_so) ... ok
+test_a_chosen_tool_inside_the_window (tests.test_render.DiffTests.test_a_chosen_tool_inside_the_window) ... ok
+test_evidence_accumulates_across_steps (tests.test_render.DiffTests.test_evidence_accumulates_across_steps) ... ok
+test_the_number_of_offered_tools_is_printed (tests.test_render.DiffTests.test_the_number_of_offered_tools_is_printed) ... ok
+test_a_missing_fact_is_one_dim_chip (tests.test_render.EvidenceBandTests.test_a_missing_fact_is_one_dim_chip) ... ok
+test_all_facts_lit_when_nothing_is_missing (tests.test_render.EvidenceBandTests.test_all_facts_lit_when_nothing_is_missing) ... ok
+test_no_post_rule_means_no_band (tests.test_render.EvidenceBandTests.test_no_post_rule_means_no_band) ... ok
+test_an_explicit_target_is_honoured (tests.test_render.OutputTests.test_an_explicit_target_is_honoured) ... ok
+test_render_path_writes_next_to_the_trace (tests.test_render.OutputTests.test_render_path_writes_next_to_the_trace) ... ok
+test_the_title_is_escaped_too (tests.test_render.OutputTests.test_the_title_is_escaped_too) ... ok
+test_a_rule_that_was_evaluated_but_did_not_fire_is_not_highlighted (tests.test_render.R4HighlightTests.test_a_rule_that_was_evaluated_but_did_not_fire_is_not_highlighted) ... ok
+test_the_completing_step_is_marked (tests.test_render.R4HighlightTests.test_the_completing_step_is_marked) ... ok
+test_hostile_fields_are_escaped (tests.test_render.SafetyTests.test_hostile_fields_are_escaped) ... ok
+test_no_external_reference_is_emitted (tests.test_render.SafetyTests.test_no_external_reference_is_emitted) ... ok
+test_rendering_is_deterministic (tests.test_render.SafetyTests.test_rendering_is_deterministic) ... ok
+test_a_line_that_is_not_json_still_gets_a_card (tests.test_render.StatusTests.test_a_line_that_is_not_json_still_gets_a_card) ... ok
+test_an_empty_file_renders_without_crashing (tests.test_render.StatusTests.test_an_empty_file_renders_without_crashing) ... ok
+test_an_intact_chain_is_all_ok (tests.test_render.StatusTests.test_an_intact_chain_is_all_ok) ... ok
+test_crlf_files_keep_the_verifier_s_line_numbers (tests.test_render.StatusTests.test_crlf_files_keep_the_verifier_s_line_numbers) ... ok
+test_the_bad_record_is_rendered_red_and_later_ones_are_not (tests.test_render.StatusTests.test_the_bad_record_is_rendered_red_and_later_ones_are_not) ... ok
+test_the_first_bad_line_is_the_only_bad_one (tests.test_render.StatusTests.test_the_first_bad_line_is_the_only_bad_one) ... ok
+test_declares_the_post_stage (tests.test_rules.BudgetExhaustedTests.test_declares_the_post_stage) ... ok
+test_last_call_of_the_budget_halts (tests.test_rules.BudgetExhaustedTests.test_last_call_of_the_budget_halts) ... ok
+test_room_left_is_not_a_verdict (tests.test_rules.BudgetExhaustedTests.test_room_left_is_not_a_verdict) ... ok
+test_the_call_being_judged_counts (tests.test_rules.BudgetExhaustedTests.test_the_call_being_judged_counts) ... ok
+test_wall_clock_is_a_separate_reason (tests.test_rules.BudgetExhaustedTests.test_wall_clock_is_a_separate_reason) ... ok
+test_zero_disables_the_wall_clock (tests.test_rules.BudgetExhaustedTests.test_zero_disables_the_wall_clock) ... ok
+test_attempted_lists_only_what_ran (tests.test_rules.ControllerOrderTests.test_attempted_lists_only_what_ran) ... ok
+test_r1_wins_when_both_would_fire (tests.test_rules.ControllerOrderTests.test_r1_wins_when_both_would_fire) ... ok
+test_r2_wins_over_r3_when_both_would_fire (tests.test_rules.ControllerOrderTests.test_r2_wins_over_r3_when_both_would_fire) ... ok
+test_the_installed_set_is_ordered_by_priority (tests.test_rules.ControllerOrderTests.test_the_installed_set_is_ordered_by_priority) ... ok
+test_version_names_the_installed_set (tests.test_rules.ControllerOrderTests.test_version_names_the_installed_set) ... ok
+test_declares_the_pre_stage (tests.test_rules.DuplicateCallTests.test_declares_the_pre_stage) ... ok
+test_exact_repeat_halts (tests.test_rules.DuplicateCallTests.test_exact_repeat_halts) ... ok
+test_first_call_is_not_a_duplicate (tests.test_rules.DuplicateCallTests.test_first_call_is_not_a_duplicate) ... ok
+test_same_arguments_different_tool_is_not_a_duplicate (tests.test_rules.DuplicateCallTests.test_same_arguments_different_tool_is_not_a_duplicate) ... ok
+test_same_tool_different_arguments_is_not_a_duplicate (tests.test_rules.DuplicateCallTests.test_same_tool_different_arguments_is_not_a_duplicate) ... ok
+test_the_reason_names_the_first_occurrence (tests.test_rules.DuplicateCallTests.test_the_reason_names_the_first_occurrence) ... ok
+test_an_empty_requirement_never_completes (tests.test_rules.EvidenceCompleteTests.test_an_empty_requirement_never_completes) ... ok
+test_complete_evidence_halts_as_complete (tests.test_rules.EvidenceCompleteTests.test_complete_evidence_halts_as_complete) ... ok
+test_completeness_outranks_progress_and_budget (tests.test_rules.EvidenceCompleteTests.test_completeness_outranks_progress_and_budget) ... ok
+test_declares_the_post_stage (tests.test_rules.EvidenceCompleteTests.test_declares_the_post_stage) ... ok
+test_extra_evidence_is_not_a_problem (tests.test_rules.EvidenceCompleteTests.test_extra_evidence_is_not_a_problem) ... ok
+test_partial_evidence_is_not_a_verdict (tests.test_rules.EvidenceCompleteTests.test_partial_evidence_is_not_a_verdict) ... ok
+test_a_reachable_fact_is_not_a_verdict (tests.test_rules.EvidenceUnreachableTests.test_a_reachable_fact_is_not_a_verdict) ... ok
+test_a_task_that_requires_nothing_is_not_degraded (tests.test_rules.EvidenceUnreachableTests.test_a_task_that_requires_nothing_is_not_degraded) ... ok
+test_an_unreachable_fact_degrades_the_run (tests.test_rules.EvidenceUnreachableTests.test_an_unreachable_fact_degrades_the_run) ... ok
+test_declares_the_pre_stage (tests.test_rules.EvidenceUnreachableTests.test_declares_the_pre_stage) ... ok
+test_degraded_outranks_progress (tests.test_rules.EvidenceUnreachableTests.test_degraded_outranks_progress) ... ok
+test_the_reason_names_every_missing_fact (tests.test_rules.EvidenceUnreachableTests.test_the_reason_names_every_missing_fact) ... ok
+test_a_new_piece_of_knowledge_resets_the_clock (tests.test_rules.NoProgressTests.test_a_new_piece_of_knowledge_resets_the_clock) ... ok
+test_a_wider_window_waits_for_that_many (tests.test_rules.NoProgressTests.test_a_wider_window_waits_for_that_many) ... ok
+test_an_unchanged_state_halts (tests.test_rules.NoProgressTests.test_an_unchanged_state_halts) ... ok
+test_declares_the_post_stage (tests.test_rules.NoProgressTests.test_declares_the_post_stage) ... ok
+test_first_call_cannot_be_stagnation (tests.test_rules.NoProgressTests.test_first_call_cannot_be_stagnation) ... ok
+test_no_measurement_means_no_verdict (tests.test_rules.NoProgressTests.test_no_measurement_means_no_verdict) ... ok
+test_only_the_tail_of_the_trail_is_compared (tests.test_rules.NoProgressTests.test_only_the_tail_of_the_trail_is_compared) ... ok
+test_window_one_is_refused (tests.test_rules.NoProgressTests.test_window_one_is_refused) ... ok
+test_a_bare_string_require_is_rejected (tests.test_run_boundary.DeclarationParsingTests.test_a_bare_string_require_is_rejected) ... ok
+test_a_changed_task_is_a_boundary (tests.test_run_boundary.DeclarationParsingTests.test_a_changed_task_is_a_boundary) ... ok
+test_a_meta_that_arrives_as_a_model_is_still_read (tests.test_run_boundary.DeclarationParsingTests.test_a_meta_that_arrives_as_a_model_is_still_read) ... ok
+test_a_non_bool_inherit_is_rejected (tests.test_run_boundary.DeclarationParsingTests.test_a_non_bool_inherit_is_rejected) ... ok
+test_a_non_object_declaration_is_rejected (tests.test_run_boundary.DeclarationParsingTests.test_a_non_object_declaration_is_rejected) ... ok
+test_a_non_object_meta_is_rejected_rather_than_read_as_no_declaration (tests.test_run_boundary.DeclarationParsingTests.test_a_non_object_meta_is_rejected_rather_than_read_as_no_declaration) ... ok
+test_a_repeated_declaration_is_not_a_boundary (tests.test_run_boundary.DeclarationParsingTests.test_a_repeated_declaration_is_not_a_boundary) ... ok
+test_a_task_declaration_is_read (tests.test_run_boundary.DeclarationParsingTests.test_a_task_declaration_is_read) ... ok
+test_an_absent_meta_is_still_no_declaration (tests.test_run_boundary.DeclarationParsingTests.test_an_absent_meta_is_still_no_declaration) ... ok
+test_an_empty_task_is_rejected (tests.test_run_boundary.DeclarationParsingTests.test_an_empty_task_is_rejected) ... ok
+test_an_undeclared_request_is_never_a_boundary (tests.test_run_boundary.DeclarationParsingTests.test_an_undeclared_request_is_never_a_boundary) ... ok
+test_an_unknown_key_is_rejected (tests.test_run_boundary.DeclarationParsingTests.test_an_unknown_key_is_rejected) ... ok
+test_inherit_without_a_task_is_rejected (tests.test_run_boundary.DeclarationParsingTests.test_inherit_without_a_task_is_rejected) ... ok
+test_no_meta_is_no_declaration (tests.test_run_boundary.DeclarationParsingTests.test_no_meta_is_no_declaration) ... ok
+test_require_is_normalized_to_a_tuple (tests.test_run_boundary.DeclarationParsingTests.test_require_is_normalized_to_a_tuple) ... ok
+test_a_fork_gets_its_own_file_and_run_id (tests.test_run_boundary.ForkTests.test_a_fork_gets_its_own_file_and_run_id) ... ok
+test_a_topic_change_starts_empty_and_has_no_parent (tests.test_run_boundary.ForkTests.test_a_topic_change_starts_empty_and_has_no_parent) ... ok
+test_required_defaults_to_the_parents (tests.test_run_boundary.ForkTests.test_required_defaults_to_the_parents) ... ok
+test_required_is_replaced_not_merged (tests.test_run_boundary.ForkTests.test_required_is_replaced_not_merged) ... ok
+test_the_boundary_is_auditable_from_the_two_files (tests.test_run_boundary.ForkTests.test_the_boundary_is_auditable_from_the_two_files)
+The inheritance claim must be derivable, not asserted. ... ok
+test_the_follow_up_inherits_the_evidence_and_names_its_parent (tests.test_run_boundary.ForkTests.test_the_follow_up_inherits_the_evidence_and_names_its_parent) ... ok
+test_the_session_id_survives (tests.test_run_boundary.ForkTests.test_the_session_id_survives) ... ok
+test_this_runs_activity_is_always_reset (tests.test_run_boundary.ForkTests.test_this_runs_activity_is_always_reset) ... ok
+test_a_bad_declaration_is_refused_but_recorded (tests.test_run_boundary.WithBoundaryTests.test_a_bad_declaration_is_refused_but_recorded) ... ok
+test_a_declaration_is_served_even_after_the_run_halted (tests.test_run_boundary.WithBoundaryTests.test_a_declaration_is_served_even_after_the_run_halted) ... run boundary: run-first -> run-26a04dee1593 | task=t02 (starts empty)
+ok
+test_a_declared_task_change_starts_a_new_run (tests.test_run_boundary.WithBoundaryTests.test_a_declared_task_change_starts_a_new_run) ... run boundary: run-first -> run-751aa051dd77 | task=t02 (starts empty)
+ok
+test_a_follow_up_inherits_and_completes_without_reading_again (tests.test_run_boundary.WithBoundaryTests.test_a_follow_up_inherits_and_completes_without_reading_again) ... run boundary: run-first -> run-ff13e636a371 | task=t01-followup (inherits evidence, requires sql.rows.repos)
+ok
+test_a_new_topic_relearns_what_the_old_one_knew (tests.test_run_boundary.WithBoundaryTests.test_a_new_topic_relearns_what_the_old_one_knew) ... run boundary: run-first -> run-6ece67a3c57b | task=t02 (starts empty)
+ok
+test_a_repeated_declaration_does_not_fork (tests.test_run_boundary.WithBoundaryTests.test_a_repeated_declaration_does_not_fork) ... ok
+test_the_new_run_carries_its_declaration_into_the_trace (tests.test_run_boundary.WithBoundaryTests.test_the_new_run_carries_its_declaration_into_the_trace) ... run boundary: run-first -> run-f26d2dc66f46 | task=t02 (starts empty)
+ok
+test_the_same_call_produces_a_false_duplicate (tests.test_run_boundary.WithoutBoundaryTests.test_the_same_call_produces_a_false_duplicate) ... ok
+test_the_second_topic_leaks_the_first_topics_evidence (tests.test_run_boundary.WithoutBoundaryTests.test_the_second_topic_leaks_the_first_topics_evidence) ... ok
+test_committed_sample_verifies (tests.test_sample.SampleTraceTests.test_committed_sample_verifies) ... ok
+test_sample_is_byte_identical_to_a_fresh_build (tests.test_sample.SampleTraceTests.test_sample_is_byte_identical_to_a_fresh_build) ... ok
+test_sample_never_claims_an_early_halt (tests.test_sample.SampleTraceTests.test_sample_never_claims_an_early_halt)
+Baseline: 12 steps, none of them stopped early. ... ok
+test_sample_reaches_evidence_completeness_at_step_three (tests.test_sample.SampleTraceTests.test_sample_reaches_evidence_completeness_at_step_three)
+The story only works if the first three steps are the sufficient ones. ... ok
+test_defaults_are_the_documented_ones (tests.test_selector.ConfigurationTests.test_defaults_are_the_documented_ones) ... ok
+test_impossible_configurations_are_rejected (tests.test_selector.ConfigurationTests.test_impossible_configurations_are_rejected) ... ok
+test_unknown_variant_is_an_error_not_a_default (tests.test_selector.DocumentTests.test_unknown_variant_is_an_error_not_a_default) ... ok
+test_variants_are_cumulative (tests.test_selector.DocumentTests.test_variants_are_cumulative) ... ok
+test_a_redeclared_tool_is_ranked_by_its_new_text (tests.test_selector.IndexFreshnessTests.test_a_redeclared_tool_is_ranked_by_its_new_text) ... ok
+test_eviction_does_not_change_an_answer (tests.test_selector.IndexFreshnessTests.test_eviction_does_not_change_an_answer) ... ok
+test_a_sql_question_finds_the_sql_tool (tests.test_selector.RankingTests.test_a_sql_question_finds_the_sql_tool) ... ok
+test_scores_are_deterministic_and_ties_break_on_the_name (tests.test_selector.RankingTests.test_scores_are_deterministic_and_ties_break_on_the_name) ... ok
+test_the_near_duplicate_pair_is_separated_by_the_description (tests.test_selector.RankingTests.test_the_near_duplicate_pair_is_separated_by_the_description) ... ok
+test_camel_case_splits (tests.test_selector.TokenizerTests.test_camel_case_splits) ... ok
+test_folding_does_not_destroy_words_ending_in_ss (tests.test_selector.TokenizerTests.test_folding_does_not_destroy_words_ending_in_ss) ... ok
+test_function_words_go_and_tool_verbs_stay (tests.test_selector.TokenizerTests.test_function_words_go_and_tool_verbs_stay) ... ok
+test_names_split_on_dots_and_underscores (tests.test_selector.TokenizerTests.test_names_split_on_dots_and_underscores) ... ok
+test_plurals_fold_so_structural_tools_share_a_term (tests.test_selector.TokenizerTests.test_plurals_fold_so_structural_tools_share_a_term) ... ok
+test_single_characters_are_dropped (tests.test_selector.TokenizerTests.test_single_characters_are_dropped) ... ok
+test_a_cold_start_does_not_seed_the_stability_merge (tests.test_selector.WindowTests.test_a_cold_start_does_not_seed_the_stability_merge) ... ok
+test_a_pin_is_in_the_window_even_when_it_scores_nothing (tests.test_selector.WindowTests.test_a_pin_is_in_the_window_even_when_it_scores_nothing) ... ok
+test_a_pin_that_is_not_servable_is_ignored (tests.test_selector.WindowTests.test_a_pin_that_is_not_servable_is_ignored) ... ok
+test_a_previous_tool_outside_the_top_m_is_dropped (tests.test_selector.WindowTests.test_a_previous_tool_outside_the_top_m_is_dropped) ... ok
+test_an_empty_query_is_a_cold_start_too (tests.test_selector.WindowTests.test_an_empty_query_is_a_cold_start_too) ... ok
+test_cold_start_returns_the_whole_catalogue (tests.test_selector.WindowTests.test_cold_start_returns_the_whole_catalogue) ... ok
+test_frozen_tools_never_appear (tests.test_selector.WindowTests.test_frozen_tools_never_appear) ... ok
+test_stability_readmits_a_previous_tool_still_in_the_top_m (tests.test_selector.WindowTests.test_stability_readmits_a_previous_tool_still_in_the_top_m) ... ok
+test_the_window_is_at_least_k_and_at_most_k_plus_m (tests.test_selector.WindowTests.test_the_window_is_at_least_k_and_at_most_k_plus_m) ... ok
+test_a_forged_host_header_is_refused (tests.test_serve.HttpTests.test_a_forged_host_header_is_refused) ...   "GET / HTTP/1.1" 403 -
+ok
+test_a_missing_trace_is_a_404 (tests.test_serve.HttpTests.test_a_missing_trace_is_a_404) ...   "GET /view?name=runs%2Fnope.jsonl HTTP/1.1" 404 -
+ok
+test_an_unknown_path_is_a_404 (tests.test_serve.HttpTests.test_an_unknown_path_is_a_404) ...   "GET /nope HTTP/1.1" 404 -
+ok
+test_health_needs_no_token (tests.test_serve.HttpTests.test_health_needs_no_token) ...   "GET /health HTTP/1.1" 200 -
+ok
+test_run_with_the_right_token_but_an_unlisted_demo_is_refused (tests.test_serve.HttpTests.test_run_with_the_right_token_but_an_unlisted_demo_is_refused) ...   "POST /run?token=0123456789abcdef0123456789abcdef HTTP/1.1" 404 -
+ok
+test_run_with_the_wrong_token_is_refused (tests.test_serve.HttpTests.test_run_with_the_wrong_token_is_refused) ...   "POST /run?token=deadbeef HTTP/1.1" 403 -
+ok
+test_run_without_a_demo_field_is_a_400 (tests.test_serve.HttpTests.test_run_without_a_demo_field_is_a_400) ...   "POST /run?token=0123456789abcdef0123456789abcdef HTTP/1.1" 400 -
+ok
+test_run_without_a_token_is_refused (tests.test_serve.HttpTests.test_run_without_a_token_is_refused) ...   "POST /run HTTP/1.1" 403 -
+ok
+test_the_index_lists_both_files_with_their_verdicts (tests.test_serve.HttpTests.test_the_index_lists_both_files_with_their_verdicts) ...   "GET / HTTP/1.1" 200 -
+ok
+test_traversal_through_the_query_string_is_a_404 (tests.test_serve.HttpTests.test_traversal_through_the_query_string_is_a_404) ...   "GET /view?name=..%2Fsecret.jsonl HTTP/1.1" 404 -
+ok
+test_view_of_a_broken_trace_still_renders (tests.test_serve.HttpTests.test_view_of_a_broken_trace_still_renders) ...   "GET /view?name=runs%2Fbad.jsonl HTTP/1.1" 200 -
+ok
+test_view_renders_the_same_page_as_the_renderer (tests.test_serve.HttpTests.test_view_renders_the_same_page_as_the_renderer) ...   "GET /view?name=runs%2Fgood.jsonl HTTP/1.1" 200 -
+ok
+test_a_hostile_file_name_is_escaped (tests.test_serve.IndexTests.test_a_hostile_file_name_is_escaped) ... ok
+test_a_truncated_list_says_the_count_is_about_the_shown_slice (tests.test_serve.IndexTests.test_a_truncated_list_says_the_count_is_about_the_shown_slice) ... ok
+test_an_empty_directory_says_so_instead_of_drawing_a_table (tests.test_serve.IndexTests.test_an_empty_directory_says_so_instead_of_drawing_a_table) ... ok
+test_every_whitelisted_demo_gets_a_button (tests.test_serve.IndexTests.test_every_whitelisted_demo_gets_a_button) ... ok
+test_the_counts_line_names_each_problem (tests.test_serve.IndexTests.test_the_counts_line_names_each_problem) ... ok
+test_the_same_entries_render_the_same_bytes (tests.test_serve.IndexTests.test_the_same_entries_render_the_same_bytes) ... ok
+test_the_token_cannot_close_the_script_tag (tests.test_serve.IndexTests.test_the_token_cannot_close_the_script_tag) ... ok
+test_a_missing_file_is_refused_with_its_own_reason (tests.test_serve.ResolveTests.test_a_missing_file_is_refused_with_its_own_reason) ... ok
+test_a_nested_name_resolves (tests.test_serve.ResolveTests.test_a_nested_name_resolves) ... ok
+test_a_non_jsonl_suffix_is_refused (tests.test_serve.ResolveTests.test_a_non_jsonl_suffix_is_refused) ... ok
+test_a_symlink_pointing_outside_is_refused (tests.test_serve.ResolveTests.test_a_symlink_pointing_outside_is_refused) ... skipped '这台机器不允许创建符号链接'
+test_an_absolute_path_is_refused (tests.test_serve.ResolveTests.test_an_absolute_path_is_refused) ... ok
+test_an_empty_name_is_refused (tests.test_serve.ResolveTests.test_an_empty_name_is_refused) ... ok
+test_backslashes_are_refused (tests.test_serve.ResolveTests.test_backslashes_are_refused) ... ok
+test_nested_traversal_is_refused (tests.test_serve.ResolveTests.test_nested_traversal_is_refused) ... ok
+test_parent_traversal_is_refused (tests.test_serve.ResolveTests.test_parent_traversal_is_refused) ... ok
+test_a_name_outside_the_whitelist_never_becomes_a_path (tests.test_serve.RunDemoTests.test_a_name_outside_the_whitelist_never_becomes_a_path) ... ok
+test_the_whitelist_covers_only_real_scripts (tests.test_serve.RunDemoTests.test_the_whitelist_covers_only_real_scripts) ... ok
+test_a_directory_named_jsonl_is_unreadable_not_ok (tests.test_serve.ScanTests.test_a_directory_named_jsonl_is_unreadable_not_ok) ... ok
+test_a_good_chain_is_ok (tests.test_serve.ScanTests.test_a_good_chain_is_ok) ... ok
+test_a_tampered_chain_is_bad_and_says_where (tests.test_serve.ScanTests.test_a_tampered_chain_is_bad_and_says_where) ... ok
+test_an_oversized_file_is_listed_but_not_verified (tests.test_serve.ScanTests.test_an_oversized_file_is_listed_but_not_verified) ... ok
+test_the_limit_keeps_the_newest_not_the_first (tests.test_serve.ScanTests.test_the_limit_keeps_the_newest_not_the_first) ... ok
+test_the_newest_file_is_first (tests.test_serve.ScanTests.test_the_newest_file_is_first) ... ok
+test_the_same_basename_in_two_directories_stays_two_rows (tests.test_serve.ScanTests.test_the_same_basename_in_two_directories_stays_two_rows) ... ok
+test_a_small_result_is_measured_in_bytes_not_in_objects (tests.test_session.ResultSizeTests.test_a_small_result_is_measured_in_bytes_not_in_objects) ... ok
+test_the_same_byte_size_flags_the_same_way_in_any_script (tests.test_session.ResultSizeTests.test_the_same_byte_size_flags_the_same_way_in_any_script) ... ok
+test_a_halt_can_still_be_followed_by_an_abort (tests.test_session.RunSessionTests.test_a_halt_can_still_be_followed_by_an_abort) ... ok
+test_a_record_that_cannot_be_sealed_is_a_write_failure (tests.test_session.RunSessionTests.test_a_record_that_cannot_be_sealed_is_a_write_failure)
+``NaN`` is legal JSON -- ``json.loads`` accepts it -- and not ... ok
+test_abort_is_terminal_and_reported (tests.test_session.RunSessionTests.test_abort_is_terminal_and_reported) ... ok
+test_an_aborted_run_cannot_be_relabelled_a_halt (tests.test_session.RunSessionTests.test_an_aborted_run_cannot_be_relabelled_a_halt) ... ok
+test_args_are_hashed_not_stored (tests.test_session.RunSessionTests.test_args_are_hashed_not_stored) ... ok
+test_counters_separate_delivery_from_recording (tests.test_session.RunSessionTests.test_counters_separate_delivery_from_recording) ... ok
+test_first_record_uses_genesis_hash_and_is_sealed (tests.test_session.RunSessionTests.test_first_record_uses_genesis_hash_and_is_sealed) ... ok
+test_second_record_links_to_the_first (tests.test_session.RunSessionTests.test_second_record_links_to_the_first) ... ok
+test_turn_increments_only_when_caller_does_it (tests.test_session.RunSessionTests.test_turn_increments_only_when_caller_does_it) ... ok
+test_broken_prev_hash_is_refused (tests.test_sink.ChainGuardTests.test_broken_prev_hash_is_refused) ... ok
+test_foreign_run_id_is_refused (tests.test_sink.ChainGuardTests.test_foreign_run_id_is_refused) ... ok
+test_new_chain_without_run_id_cannot_start (tests.test_sink.ChainGuardTests.test_new_chain_without_run_id_cannot_start) ... ok
+test_refused_append_leaves_no_bytes (tests.test_sink.ChainGuardTests.test_refused_append_leaves_no_bytes) ... ok
+test_seq_out_of_order_is_refused (tests.test_sink.ChainGuardTests.test_seq_out_of_order_is_refused) ... ok
+test_unsealed_record_is_refused (tests.test_sink.ChainGuardTests.test_unsealed_record_is_refused) ... ok
+test_fsync_is_called_once_per_record (tests.test_sink.DurabilityTests.test_fsync_is_called_once_per_record) ... ok
+test_closed_sink_refuses_writes (tests.test_sink.FailClosedTests.test_closed_sink_refuses_writes) ... ok
+test_failure_does_not_damage_records_written_before (tests.test_sink.FailClosedTests.test_failure_does_not_damage_records_written_before) ... ok
+test_sink_stays_poisoned_after_a_failure (tests.test_sink.FailClosedTests.test_sink_stays_poisoned_after_a_failure) ... ok
+test_write_failure_raises_and_leaves_no_partial_line (tests.test_sink.FailClosedTests.test_write_failure_raises_and_leaves_no_partial_line) ... ok
+test_appends_records_and_chain_verifies (tests.test_sink.HappyPathTests.test_appends_records_and_chain_verifies) ... ok
+test_expected_next_reports_seq_and_prev_hash (tests.test_sink.HappyPathTests.test_expected_next_reports_seq_and_prev_hash) ... ok
+test_reopening_continues_the_chain_instead_of_restarting (tests.test_sink.HappyPathTests.test_reopening_continues_the_chain_instead_of_restarting) ... ok
+test_a_half_written_tail_is_a_chain_error_not_a_json_error (tests.test_sink.ResumeRefusesWhatItCannotVerify.test_a_half_written_tail_is_a_chain_error_not_a_json_error) ... ok
+test_a_non_utf8_tail_reports_the_line_it_died_on (tests.test_sink.ResumeRefusesWhatItCannotVerify.test_a_non_utf8_tail_reports_the_line_it_died_on) ... ok
+test_a_tail_without_a_newline_is_refused_not_glued (tests.test_sink.ResumeRefusesWhatItCannotVerify.test_a_tail_without_a_newline_is_refused_not_glued) ... ok
+test_a_tampered_tail_is_refused (tests.test_sink.ResumeRefusesWhatItCannotVerify.test_a_tampered_tail_is_refused) ... ok
+test_a_second_writer_cannot_append_behind_the_first (tests.test_sink.TwoWritersTests.test_a_second_writer_cannot_append_behind_the_first) ... ok
+test_a_truncated_file_is_refused (tests.test_sink.TwoWritersTests.test_a_truncated_file_is_refused) ... ok
+test_a_dead_handle_is_classified_as_a_write_failure (tests.test_sink.UnclassifiedFailureTests.test_a_dead_handle_is_classified_as_a_write_failure) ... ok
+test_rollback_does_not_mask_the_original_failure (tests.test_sink.UnclassifiedFailureTests.test_rollback_does_not_mask_the_original_failure) ... ok
+test_context_is_frozen (tests.test_stop_controller.ContextTests.test_context_is_frozen) ... ok
+test_missing_is_required_minus_evidence (tests.test_stop_controller.ContextTests.test_missing_is_required_minus_evidence) ... ok
+test_seen_finds_an_identical_call (tests.test_stop_controller.ContextTests.test_seen_finds_an_identical_call) ... ok
+test_no_rules_means_no_attempts_and_no_hit (tests.test_stop_controller.EmptyControllerTests.test_no_rules_means_no_attempts_and_no_hit) ... ok
+test_version_names_the_installed_rules (tests.test_stop_controller.EmptyControllerTests.test_version_names_the_installed_rules) ... ok
+test_duplicate_name_is_refused (tests.test_stop_controller.OrderingTests.test_duplicate_name_is_refused) ... ok
+test_duplicate_priority_is_refused (tests.test_stop_controller.OrderingTests.test_duplicate_priority_is_refused) ... ok
+test_first_verdict_wins_and_stops_evaluation (tests.test_stop_controller.OrderingTests.test_first_verdict_wins_and_stops_evaluation) ... ok
+test_runs_in_priority_order_regardless_of_registration (tests.test_stop_controller.OrderingTests.test_runs_in_priority_order_regardless_of_registration) ... ok
+test_unknown_stage_is_refused (tests.test_stop_controller.OrderingTests.test_unknown_stage_is_refused) ... ok
+test_a_raising_rule_becomes_a_verdict_instead_of_an_exception (tests.test_stop_controller.RaisingRuleTests.test_a_raising_rule_becomes_a_verdict_instead_of_an_exception) ... ok
+test_an_interrupt_is_not_swallowed (tests.test_stop_controller.RaisingRuleTests.test_an_interrupt_is_not_swallowed) ... ok
+test_rules_after_the_failure_are_not_evaluated (tests.test_stop_controller.RaisingRuleTests.test_rules_after_the_failure_are_not_evaluated) ... ok
+test_the_reason_names_the_rule_that_failed (tests.test_stop_controller.RaisingRuleTests.test_the_reason_names_the_rule_that_failed) ... ok
+test_rule_in_the_wrong_stage_never_fires (tests.test_stop_controller.StageTests.test_rule_in_the_wrong_stage_never_fires) ... ok
+test_stage_split_keeps_global_order (tests.test_stop_controller.StageTests.test_stage_split_keeps_global_order) ... ok
+test_every_rephrasing_asks_the_same_unanswerable_question (tests.test_taskset.AdversarialTests.test_every_rephrasing_asks_the_same_unanswerable_question) ... ok
+test_the_spin_never_wraps_around (tests.test_taskset.AdversarialTests.test_the_spin_never_wraps_around) ... ok
+test_plans_are_non_empty_and_distinct (tests.test_taskset.DeclaredPlanTests.test_plans_are_non_empty_and_distinct) ... ok
+test_productive_optimum_is_the_number_of_required_facts (tests.test_taskset.DeclaredPlanTests.test_productive_optimum_is_the_number_of_required_facts) ... ok
+test_an_unoffered_plan_step_is_skipped_but_the_tail_is_not (tests.test_taskset.DeclaredPolicyBehaviourTests.test_an_unoffered_plan_step_is_skipped_but_the_tail_is_not) ... ok
+test_the_overshoot_adds_no_new_facts (tests.test_taskset.DeclaredPolicyBehaviourTests.test_the_overshoot_adds_no_new_facts) ... ok
+test_the_plan_alone_satisfies_the_requirement (tests.test_taskset.DeclaredPolicyBehaviourTests.test_the_plan_alone_satisfies_the_requirement) ... ok
+test_the_plan_runs_first_and_in_order (tests.test_taskset.DeclaredPolicyBehaviourTests.test_the_plan_runs_first_and_in_order) ... ok
+test_the_tail_never_stops_advancing (tests.test_taskset.DeclaredPolicyBehaviourTests.test_the_tail_never_stops_advancing) ... ok
+test_the_tail_opens_with_an_exact_repeat (tests.test_taskset.DeclaredPolicyBehaviourTests.test_the_tail_opens_with_an_exact_repeat) ... ok
+test_a_declared_task_with_a_plan_still_loads (tests.test_taskset.DeclaredTaskWithoutAPlanTests.test_a_declared_task_with_a_plan_still_loads) ... ok
+test_a_declared_task_with_no_plan_is_refused_at_load (tests.test_taskset.DeclaredTaskWithoutAPlanTests.test_a_declared_task_with_no_plan_is_refused_at_load) ... ok
+test_an_empty_plan_list_is_refused_too (tests.test_taskset.DeclaredTaskWithoutAPlanTests.test_an_empty_plan_list_is_refused_too) ... ok
+test_the_reactive_policy_may_still_have_no_plan (tests.test_taskset.DeclaredTaskWithoutAPlanTests.test_the_reactive_policy_may_still_have_no_plan) ... ok
+test_no_plan_calls_a_tool_that_does_not_exist (tests.test_taskset.EvidenceCoverageTests.test_no_plan_calls_a_tool_that_does_not_exist) ... ok
+test_no_task_asks_for_more_facts_than_its_plan_can_produce (tests.test_taskset.EvidenceCoverageTests.test_no_task_asks_for_more_facts_than_its_plan_can_produce) ... ok
+test_required_types_are_declared (tests.test_taskset.EvidenceCoverageTests.test_required_types_are_declared) ... ok
+test_every_task_has_a_hand_counted_optimum (tests.test_taskset.ShippedSetTests.test_every_task_has_a_hand_counted_optimum) ... ok
+test_every_task_states_what_it_is_for (tests.test_taskset.ShippedSetTests.test_every_task_states_what_it_is_for) ... ok
+test_the_set_has_twenty_tasks_with_contiguous_ids (tests.test_taskset.ShippedSetTests.test_the_set_has_twenty_tasks_with_contiguous_ids) ... ok
+test_the_six_adversarial_tasks_are_exactly_the_empty_requirement_ones (tests.test_taskset.ShippedSetTests.test_the_six_adversarial_tasks_are_exactly_the_empty_requirement_ones) ... ok
+test_valid_chain_passes_and_counts_records (tests.test_verify.CleanChainTests.test_valid_chain_passes_and_counts_records) ... ok
+test_valid_chain_warns_about_tail_truncation (tests.test_verify.CleanChainTests.test_valid_chain_warns_about_tail_truncation) ... ok
+test_a_bad_byte_on_the_first_line_is_still_a_line_number (tests.test_verify.DamagedFileTests.test_a_bad_byte_on_the_first_line_is_still_a_line_number) ... ok
+test_a_non_finite_number_is_reported_as_unverifiable_not_as_tampering (tests.test_verify.DamagedFileTests.test_a_non_finite_number_is_reported_as_unverifiable_not_as_tampering) ... ok
+test_an_earlier_break_wins_over_a_later_bad_byte (tests.test_verify.DamagedFileTests.test_an_earlier_break_wins_over_a_later_bad_byte) ... ok
+test_bytes_that_are_not_utf8_are_reported_on_their_own_line (tests.test_verify.DamagedFileTests.test_bytes_that_are_not_utf8_are_reported_on_their_own_line) ... ok
+test_empty_file_fails_loudly (tests.test_verify.FileTests.test_empty_file_fails_loudly) ... ok
+test_result_serialises_for_the_cli (tests.test_verify.FileTests.test_result_serialises_for_the_cli) ... ok
+test_missing_field_with_reseal_reads_as_structure_error (tests.test_verify.LayerOrderTests.test_missing_field_with_reseal_reads_as_structure_error) ... ok
+test_missing_field_without_reseal_reads_as_integrity_break (tests.test_verify.LayerOrderTests.test_missing_field_without_reseal_reads_as_integrity_break) ... ok
+test_rewriting_the_whole_tail_produces_a_valid_chain (tests.test_verify.LayerOrderTests.test_rewriting_the_whole_tail_produces_a_valid_chain)
+The known blind spot: a writer with file access can re-chain. ... ok
+test_unknown_extra_field_is_accepted_after_reseal (tests.test_verify.LayerOrderTests.test_unknown_extra_field_is_accepted_after_reseal)
+Forward compatibility: a newer writer may add fields. ... ok
+test_unknown_schema_version_is_rejected_after_hash_passes (tests.test_verify.LayerOrderTests.test_unknown_schema_version_is_rejected_after_hash_passes) ... ok
+test_broken_genesis_link_is_caught (tests.test_verify.TamperTests.test_broken_genesis_link_is_caught) ... ok
+test_broken_json_is_reported_with_its_line_number (tests.test_verify.TamperTests.test_broken_json_is_reported_with_its_line_number) ... ok
+test_deleting_a_middle_line_reports_a_seq_gap (tests.test_verify.TamperTests.test_deleting_a_middle_line_reports_a_seq_gap) ... ok
+test_replacing_a_line_with_a_blank_one_is_reported (tests.test_verify.TamperTests.test_replacing_a_line_with_a_blank_one_is_reported) ... ok
+test_rewriting_the_hash_field_is_caught (tests.test_verify.TamperTests.test_rewriting_the_hash_field_is_caught) ... ok
+test_tail_truncation_is_not_detectable (tests.test_verify.TamperTests.test_tail_truncation_is_not_detectable) ... ok
+test_tampering_with_a_middle_record_is_caught (tests.test_verify.TamperTests.test_tampering_with_a_middle_record_is_caught) ... ok
+test_tampering_with_the_first_record_is_caught (tests.test_verify.TamperTests.test_tampering_with_the_first_record_is_caught) ... ok
+test_tampering_with_the_last_record_is_caught (tests.test_verify.TamperTests.test_tampering_with_the_last_record_is_caught) ... ok
+test_tampering_with_the_offered_set_is_caught (tests.test_verify.TamperTests.test_tampering_with_the_offered_set_is_caught) ... ok
+test_a_field_cannot_rename_the_notice (tests.test_wire.NoticeFormatTests.test_a_field_cannot_rename_the_notice) ... ok
+test_a_multiline_reason_still_fits_on_one_line (tests.test_wire.NoticeFormatTests.test_a_multiline_reason_still_fits_on_one_line) ... ok
+test_notice_is_found_even_when_appended_to_other_blocks (tests.test_wire.NoticeFormatTests.test_notice_is_found_even_when_appended_to_other_blocks) ... ok
+test_notice_starts_with_the_prefix (tests.test_wire.NoticeFormatTests.test_notice_starts_with_the_prefix) ... ok
+test_plain_result_is_not_a_notice (tests.test_wire.NoticeFormatTests.test_plain_result_is_not_a_notice) ... ok
+test_reason_containing_the_separator_survives (tests.test_wire.NoticeFormatTests.test_reason_containing_the_separator_survives) ... ok
+test_round_trip (tests.test_wire.NoticeFormatTests.test_round_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 678 tests in 233.106s
+
+OK (skipped=1)

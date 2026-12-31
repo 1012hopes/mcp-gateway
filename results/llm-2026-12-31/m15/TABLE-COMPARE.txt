@@ -1,0 +1,18 @@
+M1.5 deterministic baseline recheck (2026-12-31, Asia/Shanghai)
+
+Command:
+  .venv\Scripts\python.exe scripts/experiment.py --out results\llm-2026-12-31\m15\table-recheck.md
+Log:
+  results\llm-2026-12-31\m15\experiment-full-recheck.log
+Exit code: 0
+Summary line:
+  misstop 0/20 (0.0%) | right 20/20 | late 0/20 | calls 182 -> 65 (64.3% saved)
+  PASS: 20/20 stopped correctly, 0 misstops, 64.3% of the calls saved
+
+Byte comparison against results/table.md:
+  base_sha256=73299ba1bb66b3aafb491d77ad39d5484c9d5c58b036bce367653a5090cbc576
+  recheck_sha256=73299ba1bb66b3aafb491d77ad39d5484c9d5c58b036bce367653a5090cbc576
+  sha_equal=True
+  byte_length_base=3460 byte_length_recheck=3460
+  byte_identical=True
+  git diff --exit-code -- results/table.md -> exit 0

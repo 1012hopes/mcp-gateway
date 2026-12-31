@@ -1,0 +1,14 @@
+schedule: 1 run(s), tag=retest, seed=20261231, arms=governed, repeats=1
+  #1 t01 repeat=1 arm=governed
+gateway 0.11.0 | run=llm-retest-t01-governed-r1-0d15bf | E:\mcp-gateway\results\llm-2026-12-31\traces\llm-retest-t01-governed-r1-0d15bf.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+Tool gh.search not listed by server, cannot validate any structured content
+--- {"run_id": "llm-retest-t01-governed-r1-0d15bf", "task_id": "t01", "parent_run_id": null, "state": "RUNNING", "abort_reason": null, "halt_rule": null, "calls_attempted": 5, "records_written": 5, "results_delivered": 5, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": ["sql.rows.repos"]}
+  done #1 t01 governed steps=5 end=natural_stop checker=FAIL verdict=early tokens=7691 actual_cny=0.039634
+wrote results\llm-2026-12-31\runs-retest.jsonl
+wrote results\llm-2026-12-31\calls-retest.jsonl
+wrote results\llm-2026-12-31\summary-retest.md
+ledger: actual=0.1120188000 CNY, cap=50.000000 CNY, gate_checks=4, gate_blocks=0

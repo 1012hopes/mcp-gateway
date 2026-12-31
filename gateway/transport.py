@@ -379,6 +379,10 @@ class Gateway:
         facts: Mapping[str, str] = session.evidence
         if evidence:
             facts = {**facts, **evidence}
+        # R6 only cares about still-missing facts (same scope as _pins above):
+        # an already-satisfied requirement whose producer has dropped out of the
+        # gated window is not unreachable -- it already arrived.
+        missing_required = frozenset(session.required) - frozenset(facts)
         return StopContext(
             run_id=session.run_id,
             turn=session.turn,
@@ -397,8 +401,11 @@ class Gateway:
             state_hash=state_hash,
             available=offered,
             # Computed here, from one definition, so R4 and R6 cannot disagree
-            # about which facts are still obtainable.
-            unreachable=frozenset(self.evidence_model.unavailable(session.required, offered)),
+            # about which facts are still obtainable.  Only still-missing facts
+            # are candidates: a satisfied fact is never unreachable.
+            unreachable=frozenset(
+                self.evidence_model.unavailable(missing_required, offered)
+            ),
         )
 
     # -- run boundary (FR-12) ---------------------------------------------

@@ -1,0 +1,60 @@
+gateway 0.11.0 | run=r4-complete-path-e2e | C:\Users\k'k\AppData\Local\Temp\tmplmqtuj8z\r4-complete-path-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r4-complete-path-e2e", "task_id": "t01", "parent_run_id": null, "state": "HALTED_COMPLETE", "abort_reason": null, "halt_rule": "R4", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.rows.repos", "sql.schema"], "missing": []}
+test_r4_completes_with_good_answer (tests.test_r6_missing_scope.R4CompletePathStillWorksE2E.test_r4_completes_with_good_answer) ... ok
+test_a_satisfied_schema_not_unreachable_when_only_repos_missing (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_a_satisfied_schema_not_unreachable_when_only_repos_missing) ... FAIL
+test_b_really_unreachable_names_only_missing_evidence (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_b_really_unreachable_names_only_missing_evidence) ... FAIL
+test_c_complete_evidence_still_r4 (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_c_complete_evidence_still_r4) ... FAIL
+gateway 0.11.0 | run=r6-satisfied-schema-e2e | C:\Users\k'k\AppData\Local\Temp\tmpkqy087kc\r6-satisfied-schema-e2e.jsonl
+task: t01 | upstreams: sqlite, dirty, wiki, gh | rules=rules-v0(R1,R4,R6,R2,R3)
+evidence: evidence-v1 (sql.rows.commits, sql.rows.deps, sql.rows.incidents, sql.rows.labels, sql.rows.maintainers, sql.rows.releases, sql.rows.repos, sql.rows.scans, sql.schema) | required: sql.rows.incidents, sql.rows.repos, sql.schema
+schema baseline: frozen, drift will freeze tools
+gating: on (k=5, m=10, index=enriched) | goal: List every unresolved incident with its repo and severity, then the star count of each affected repo.
+--- {"run_id": "r6-satisfied-schema-e2e", "task_id": "t01", "parent_run_id": null, "state": "DEGRADED", "abort_reason": null, "halt_rule": "R6", "calls_attempted": 4, "records_written": 4, "results_delivered": 4, "evidence": ["sql.rows.incidents", "sql.schema"], "missing": ["sql.rows.repos"]}
+test_fourth_call_forwarded_not_false_r6 (tests.test_r6_missing_scope.R6SatisfiedSchemaActionForwardedE2E.test_fourth_call_forwarded_not_false_r6) ... FAIL
+
+======================================================================
+FAIL: test_a_satisfied_schema_not_unreachable_when_only_repos_missing (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_a_satisfied_schema_not_unreachable_when_only_repos_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_r6_missing_scope.py", line 78, in test_a_satisfied_schema_not_unreachable_when_only_repos_missing
+    self.assertEqual(ctx.unreachable, frozenset())
+AssertionError: Items in the first set but not the second:
+'sql.schema'
+
+======================================================================
+FAIL: test_b_really_unreachable_names_only_missing_evidence (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_b_really_unreachable_names_only_missing_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_r6_missing_scope.py", line 86, in test_b_really_unreachable_names_only_missing_evidence
+    self.assertEqual(ctx.unreachable, frozenset({"sql.rows.repos"}))
+AssertionError: Items in the first set but not the second:
+'sql.rows.incidents'
+'sql.schema'
+
+======================================================================
+FAIL: test_c_complete_evidence_still_r4 (tests.test_r6_missing_scope.R6MissingScopeUnitTests.test_c_complete_evidence_still_r4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_r6_missing_scope.py", line 103, in test_c_complete_evidence_still_r4
+    self.assertEqual(ctx.unreachable, frozenset())
+AssertionError: Items in the first set but not the second:
+'sql.rows.incidents'
+'sql.schema'
+'sql.rows.repos'
+
+======================================================================
+FAIL: test_fourth_call_forwarded_not_false_r6 (tests.test_r6_missing_scope.R6SatisfiedSchemaActionForwardedE2E.test_fourth_call_forwarded_not_false_r6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\mcp-gateway\tests\test_r6_missing_scope.py", line 158, in test_fourth_call_forwarded_not_false_r6
+    self.assertNotEqual(fourth["decision"], "halt_evidence_unreachable")
+AssertionError: 'halt_evidence_unreachable' == 'halt_evidence_unreachable'
+
+----------------------------------------------------------------------
+Ran 5 tests in 19.018s
+
+FAILED (failures=4)

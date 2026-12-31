@@ -122,4 +122,4 @@
 
 - 全量 unittest：`Ran 698 tests in 246.571s`，`OK (skipped=1)`，exit 0；即 **697/698 通过，1 跳过，0 失败**（含 M3 新增 9 tests）；日志 `results/llm-2026-12-31/m3/unittest.log`。
 - 冻结完整性：manifest 41/41 哈希一致；冻结 commit 后未改任务/checker/证据配置/提示词/规则/模型参数。本阶段只新增分析脚本 `scripts/m3_analyze.py` 与只读分析产物。
-- CI：见提交后最终回报（需 commit + push 后确认绿）。
+- CI：M3 结果提交 `71db0d08af398f14669b9e416d5471e5975be6a9` 已 push，GitHub Actions CI run 52928080326 结论 success（https://github.com/1012hopes/mcp-gateway/actions/runs/52928080326）。

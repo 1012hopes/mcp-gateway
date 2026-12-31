@@ -1,5 +1,30 @@
 # mcp-gateway
 
+## 30 秒版
+
+**问题定义**：Agent 接的工具越来越多，问题从「会不会调用」变成「什么时候该停、证据够不够、危险动作能不能执行、事后能不能审计」。本项目坐在 Agent 与 MCP server 之间做运行时治理：五条确定性判停规则（R1 重复调用 / R2 无进展 / R3 超预算 / R4 证据完备 / R6 证据不可得）+ 脱敏哈希链轨迹，可校验、可定位停步与命中规则。R5 写治理未实现；不替代 LLM，也不让 LLM 判停。
+
+**三组数字（口径随行）**
+
+- **工具调用 182→65（-64.3%），governed 20/20 停对、误停 0/20**：自制 20 条任务（14 生产型 + 6 对抗型，同一自写 SQLite 种子库）；确定性策略 Agent（无 LLM）驱动；基线 `--no-rules` 是构造的「再验一遍」尾部策略，答案全对、只是停晚；任务集经 `baseline ≥ optimal×3` 筛选，optimal 人工计数。结果表：`results/table.md`。
+- **Schema 14578→1920（K=5，约 -87%）**：`len(json.dumps(...))` 的**字符数**口径，热轮 offered 窗口均值（冷启动全量轮排除）；30 工具目录由 4 个自写上游凑成（wiki/gh 本质是填充语料），Accuracy@5=1.00 是该语料口径。**不是字节、token 或传输量**。
+- **634 tests（静态对账 → 实跑）**：589 个定义 + 继承净增 45 = 634；2026-12-31 实跑 `python -m unittest discover -s tests -t . -v`：Ran 634 tests — 633 passed / 0 failed / 1 skipped（skip 为本机 Windows 符号链接权限，平台相关），230.94s，Python 3.12.1 + mcp 2.3.0。原始日志：`results/m0/unittest-full.log`。
+
+**协议与传输（如实）**：MCP 官方 Python SDK `mcp>=2.3,<3.0`（实测 2.3.0）。**仅 stdio 双向传输**（server 侧 `list_tools`/`call_tool`，client 侧以子进程连上游）；属于**握手时代形态**（客户端 `initialize()` 握手）。**尚未实现** MCP `2026-07-28` 无状态时代（`server/discover`、每请求 `_meta`）与 Streamable HTTP；也没有鉴权、多租户、高可用。
+
+**demo（可复算）**
+
+```bash
+uv run python scripts/experiment.py                # 20 任务 × 双臂 → results/table.md
+uv run python -m gateway.trace serve --dir traces  # 只绑 127.0.0.1；打开 /play 亲手跑一条任务
+```
+
+（不带 `uv` 时用虚拟环境解释器：`.venv\Scripts\python.exe scripts\experiment.py`。）
+
+**已知局限入口**：下方「[已知局限](#已知局限)」；基线快照与 M0 证据见 [`results/m0/BASELINE.md`](results/m0/BASELINE.md)。
+
+---
+
 在 Agent 与多个 MCP server 之间做两件事：
 
 1. **终止判定**——决定这个任务现在该不该继续调工具；
@@ -7,7 +32,7 @@
 
 一句话概括差异化：**别的网关管"谁能调"，这个管"什么时候该停"，并且能证明那次停是对的。**
 
-> 状态：**D19 / D19**（轨迹层 + 多上游 + 生命周期 + 参数归一化 + 证据模型 + R1/R2/R3/R4/R6 + run 边界与脱敏 + 20 条任务 + checker 与 **G3 指标表** + 选择器 + 回放视图 + 三天缓冲期 + **可操作的演示页**全部已跑通，**634 tests**，九个 demo 全部 exit=0；R5 危险动作按 DESIGN §6 显式降低优先级，未做）。进度见 [`PLAN.md`](PLAN.md) 与 [`docs/progress.md`](docs/progress.md)。
+> 状态：**D19 / D19**（轨迹层 + 多上游 + 生命周期 + 参数归一化 + 证据模型 + R1/R2/R3/R4/R6 + run 边界与脱敏 + 20 条任务 + checker 与 **G3 指标表** + 选择器 + 回放视图 + 三天缓冲期 + **可操作的演示页**全部已跑通，**634 tests**（实跑 633 passed / 0 failed / 1 skipped），九个 demo 全部 exit=0；R5 危险动作按 DESIGN §6 显式降低优先级，未做）。进度见 [`PLAN.md`](PLAN.md) 与 [`docs/progress.md`](docs/progress.md)。
 
 ## 它解决什么问题
 
@@ -59,8 +84,10 @@ recursion_limit = 25  # LangGraph
 ## 快速开始
 
 ```bash
-# 全量测试必须在虚拟环境里跑：需要 SDK 的用例会在裸解释器上 skip
-# （493 跑 / 142 skip / 0 error），但虚拟环境里它们是真跑。
+# 全量测试必须在虚拟环境里跑：需要 SDK 的用例会在裸解释器上 skip。
+# 2026-12-31 实跑（Python 3.12.1 / mcp 2.3.0 / Windows）：
+#   Ran 634 tests in 230.939s — OK (skipped=1)：633 passed / 0 failed / 1 skipped。
+#   原始日志 results/m0/unittest-full.log；对账拆解见 results/m0/BASELINE.md。
 uv run python -m unittest discover -s tests -t .
 
 # 端到端：agent -> 网关 -> sqlite 上游 -> 轨迹落盘 -> verify
@@ -433,7 +460,7 @@ python -m gateway.trace serve --dir traces
 
 首页是四句人话加四个数字，`/play` 是另一回事：挑一条真任务，按「跑」——
 
-- 它会**真的启动一个 gateway 子进程**，让一个 AI 真去 SQLite 里查东西（一次 5–10 秒，不是假动画）；
+- 它会**真的启动一个 gateway 子进程**，让一个确定性策略 Agent（无 LLM）真去 SQLite 里查东西（一次 5–10 秒，不是假动画）；
 - 跑完回来逐帧播放：每步调了什么、拿回来什么、**当时只摆出几个工具**（第 1 步 30 个，第 2 步就只剩 5 个）、证据凑到第几项；
 - 被规则拦住的那一步带徽章 `R4 · 于是停在这里`；
 - 同一页有个「判停规则」开关，关掉再跑一遍就是对照组。

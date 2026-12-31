@@ -1,0 +1,12 @@
+M0 unittest full run (final code state, 2026-12-31)
+command: .venv\Scripts\python.exe -m unittest discover -s tests -t . -v
+python: 3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]
+mcp SDK: 2.3.0
+platform: Windows-11-10.0.26300-SP0
+exit_code: 0
+wall_clock_seconds: 232.95
+--- raw log tail ---
+----------------------------------------------------------------------
+Ran 634 tests in 230.939s
+
+OK (skipped=1)

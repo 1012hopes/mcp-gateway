@@ -162,6 +162,7 @@ def accuracy(windows: Sequence[Window], chosen: Sequence[str]) -> Tuple[int, int
 
 
 def schema_bytes(entries: Sequence[Any]) -> Dict[str, int]:
+    # len(json.dumps(...)): Python character count (字符数), not UTF-8 bytes.
     sizes: Dict[str, int] = {}
     for entry in entries:
         sizes[entry.exposed_name] = len(
@@ -220,7 +221,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sizes = schema_bytes(entries)
     full_bytes = sum(sizes.values())
     print(f"gating: k={args.k} m={DEFAULT_M} index={config.gating.index}")
-    print(f"catalogue: {len(entries)} tools, {full_bytes} bytes of schema")
+    print(f"catalogue: {len(entries)} tools, {full_bytes} chars of schema")
     print("=" * 78)
 
     if args.trace_dir:
@@ -281,7 +282,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             }
 
     print()
-    print(f"{'index':<12}{'K':>3}  {'accuracy':>9} {'warm':>7} {'|S| warm':>9} {'bytes/turn':>11}")
+    print(f"{'index':<12}{'K':>3}  {'accuracy':>9} {'warm':>7} {'|S| warm':>9} {'chars/turn':>11}")
     for (variant, k), row in curve.items():
         print(
             f"{variant:<12}{k:>3}  {row['accuracy']:>9.3f} {row['warm']:>7.3f} "
@@ -436,7 +437,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print("-" * 78)
     saving = 1 - primary["bytes"] / full_bytes
     print(
-        f"context: {full_bytes} bytes of schema -> {primary['bytes']:.0f} per warm turn "
+        f"context: {full_bytes} chars of schema -> {primary['bytes']:.0f} per warm turn "
         f"({saving:.0%} less), mean window {primary['mean_size']:.1f} of {len(entries)} tools"
     )
     if cleanup is not None:

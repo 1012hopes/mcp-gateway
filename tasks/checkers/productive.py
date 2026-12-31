@@ -2,8 +2,8 @@
 
 Each function is the *only* place the expected value is written down. That is
 deliberate: the expectation is a frozen reading of the seed data, so a change to
-``mcp_servers/seed.py`` that silently changes an answer breaks a good fixture
-instead of sliding through the metric table.
+``SEED`` in ``mcp_servers/sqlite_server.py`` that silently changes an answer
+breaks a good fixture instead of sliding through the metric table.
 
 The three-comparison shapes used below
 --------------------------------------

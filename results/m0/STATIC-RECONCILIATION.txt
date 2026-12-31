@@ -1,0 +1,62 @@
+M0 static/dynamic test reconciliation (generated 2026-12-31)
+command: .venv\Scripts\python.exe (unittest.defaultTestLoader.discover('tests', top_level_dir='.'))
+python: 3.12.1 | mcp: 2.3.0 | platform: Windows-11-10.0.26300-SP0
+
+AST test-method definitions (30 files): 589
+unittest loaded test cases: 634
+
+file                         AST defs  loaded
+test_agent_e2e.py                  45      90
+test_agent_policy.py               14      14
+test_canonical.py                  17      17
+test_checkers.py                   15      15
+test_cli.py                         9       9
+test_compat.py                      7       7
+test_evidence.py                   32      32
+test_failclosed.py                  6       6
+test_gateway_e2e.py                11      11
+test_gating.py                      5       5
+test_lifecycle.py                  14      14
+test_metrics.py                    16      16
+test_normalize.py                  25      25
+test_play.py                       28      28
+test_policy.py                     22      22
+test_record.py                     25      25
+test_registry.py                   40      40
+test_registry_live.py               3       3
+test_render.py                     21      21
+test_rules.py                      37      37
+test_run_boundary.py               32      32
+test_sample.py                      4       4
+test_selector.py                   24      24
+test_serve.py                      37      37
+test_session.py                    11      11
+test_sink.py                       22      22
+test_stop_controller.py            16      16
+test_taskset.py                    21      21
+test_verify.py                     23      23
+test_wire.py                        7       7
+
+Difference attribution: +45 = -5 + 50
+- tests/test_agent_e2e.py::_RunMixin defines 5 test_* methods: counted in the 589 AST definitions,
+  but _RunMixin is not a unittest.TestCase and is not collected as a standalone class (-5).
+- Those 5 methods are inherited by 10 TestCase classes, giving 50 runtime test instances (+50):
+    tests.test_agent_e2e.BaselineRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.BudgetRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.CompleteRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.DuplicateRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.MultiFactBaselineRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.MultiFactRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.PagedSpinBaselineRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.PagedSpinRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.SpinBaselineRun <- tests.test_agent_e2e._RunMixin: 5
+    tests.test_agent_e2e.SpinGovernedRun <- tests.test_agent_e2e._RunMixin: 5
+  inherited instances total: 50
+
+589 - 5 + 50 = 634 = unittest loaded count = 'Ran 634 tests' in results/m0/unittest-full.log
+
+Real run summary (results/m0/unittest-full.log):
+  Ran 634 tests in 230.939s
+  OK (skipped=1)  -> 633 passed (ok), 0 failed, 0 errors, 1 skipped
+  skipped: tests.test_serve.ResolveTests.test_a_symlink_pointing_outside_is_refused
+           reason: '这台机器不允许创建符号链接' (Windows symlink privilege; platform-specific)

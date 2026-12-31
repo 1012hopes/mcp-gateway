@@ -1,0 +1,47 @@
+M0 drift grep self-check (2026-12-31, after fixes; tracked files via git grep)
+
+## 1. README/FAQ old test numbers (493 run / 142 skip)
+(no matches in README.md or docs/faq.md)
+-- historical docs/progress.md keeps dated D19 bare-interpreter log lines (not current claims):
+docs/progress.md:24:| D19（11-11） | 完成 | **可操作的界面**（用户要求的追加项，不改变判据）。新建 `gateway/trace/play.py`（`Frame` / `build_story` / `run_once` / `render_play`）+ `/play` 页面 + `POST /api/play`：真的起一个 gateway 子进程跑一条任务，回来逐帧播放——每步调了什么、拿回来什么、**当时只摆出几个工具**、证据凑到第几项。`t01`：判停规则开着 **4 步 `R4`**，关掉 **9 步**且第 5 步标出「和第 3 步一模一样」；`serve.py` 的 `_error_page` 在 keep-alive 下不读 body（拒绝后下一条请求从半个 JSON 开始），改成关连接；**634 tests**（裸解释器 493 / 142 skipped / 0 error），九个 demo 全部 exit=0（八个日常 + G1 的 `failclosed_demo`） | 判据只剩 R5；界面侧可选：把 20 条任务做成一张跑批对照表 |
+docs/progress.md:552:| 不破坏既有页面与命令行 | 全量 + 裸解释器 + 九个 demo | **634 tests**（裸解释器 493 / 142 skipped / 0 error），九个 demo 全部 exit=0（八个日常 demo + G1 的 `failclosed_demo`） |
+
+## 2. nonexistent mcp_servers/seed.py reference
+(no matches)
+-- actual seed location:
+mcp_servers/sqlite_server.py:33:SEED = {
+mcp_servers/sqlite_server.py:196:def ensure_seed(path: Path) -> None:
+
+## 3. /play copy, FAQ Q28/intro, README /play section must not call the scripted policy AI
+(no matches)
+-- replacement phrase '确定性策略 Agent（无 LLM）' occurrences:
+README.md:9:- **工具调用 182→65（-64.3%），governed 20/20 停对、误停 0/20**：自制 20 条任务（14 生产型 + 6 对抗型，同一自写 SQLite 种子库）；确定性策略 Agent（无 LLM）驱动；基线 `--no-rules` 是构造的「再验一遍」尾部策略，答案全对、只是停晚；任务集经 `baseline ≥ optimal×3` 筛选，optimal 人工计数。结果表：`results/table.md`。
+README.md:463:- 它会**真的启动一个 gateway 子进程**，让一个确定性策略 Agent（无 LLM）真去 SQLite 里查东西（一次 5–10 秒，不是假动画）；
+docs/faq.md:9:> 只想看效果、不想读文档：`python -m gateway.trace serve --dir traces`，打开 `/play`，挑一条任务按「跑」。它会真的起一个确定性策略 Agent（无 LLM）去查数据，一步一个调用播给你看。（第 28 问）
+docs/faq.md:166:有：`python -m gateway.trace serve --dir traces`，然后打开 `/play`。挑一条任务、按「跑」，它会**真的**起一个 gateway 子进程，让一个确定性策略 Agent（无 LLM）去 SQLite 里查东西（5–10 秒，不是假动画），回来逐帧播放：
+gateway/trace/play.py:709:      下面每一条都是真任务：让一个确定性策略 Agent（无 LLM）去数据库里查东西，比如「把所有未解决的故障
+gateway/trace/serve.py:483:                "确定性策略 Agent（无 LLM）调工具的次数 · 没它 → 有它",
+gateway/trace/serve.py:532:    <div class="eyebrow">MCP gateway · 确定性策略 Agent（无 LLM）的监工</div>
+gateway/trace/serve.py:533:    <h1>让确定性策略 Agent（无 LLM）少走弯路，走完还得说得清</h1>
+gateway/trace/serve.py:535:      确定性策略 Agent（无 LLM）查数据、翻文件时有两个老毛病：<b>绕远路</b>（3 步能查完，它查了 9 步），
+gateway/trace/serve.py:546:      <span>真的启动一个确定性策略 Agent（无 LLM）去查数据，看着它一步步走；关掉网关再跑一遍就是对照组。</span>
+
+## 4. FAQ Q13 schema unit (characters, not bytes)
+docs/faq.md:85:30 个工具的 schema 是 14578 **字符**（`len(json.dumps(...))` 字符数口径，下同），每轮都塞给模型，其中绝大多数与当前问题无关。D14 之后每轮只递 K=5（稳定性合并后最多 2K），实测每热轮 1920 **字符**（**少 87%**；热轮 offered 窗口均值口径，冷启动全量轮排除。**不是字节、token 或传输量**），窗口均值 5.3 个工具，而 Accuracy@5 没有下降（`DESIGN` A1 的曲线表；30 工具目录为自写语料口径）。
+-- remaining '字节' mentions in docs/faq.md are unrelated literal-byte wording only:
+docs/faq.md:43:能防：任何一条记录的任何一个字节被改动（哈希覆盖全部字段，包括本版本不认识的 `_extra`）；插入、删除、重排（`seq` 连续 + `prev_hash` 链接）。
+docs/faq.md:49:`latency_ms` 有，墙钟时间没有——时间戳会让同一份输入产生不同的字节，跨 run 的字节级对比当场失效，而"两条轨迹差在哪"正是这套东西的用法。顺序由 `seq` 和哈希链承担，那是更强的证据。
+docs/faq.md:51:同理，回放视图（D15）也刻意不写生成时间：同样一份轨迹渲染两次，必须是同一份字节。
+docs/faq.md:53:### 9. 已经有 `schema_version` 了，为什么哈希还要覆盖全部字节？
+docs/faq.md:55:版本号解释**语义**，哈希覆盖**字节**，两件事（`DESIGN` 2.8）。如果哈希只覆盖本版本认识的字段，那么"旧代码读到新字段、默默丢了"就不可检出——而那正是加字段最常引发的破坏。所以 `from_dict` 保留未知字段，`to_dict` 原样还回去。
+docs/faq.md:63:不会。`READABLE_SCHEMA_VERSIONS = (1, 2, 3)`，旧版本永远可读、永不写入（`seal()` 拒绝用旧版本封新记录）。v2 加 `stop_check.state_hash`、v3 加 `task_id`，两次都遵守同一条规则：**新字段缺省时不出现**，所以旧记录读进来再写出去字节不变。
+docs/faq.md:67:不会——这是 D16 专门撞出来并修掉的一类。校验器按定义就是在读"可能已经损坏的字节"，所以它只有两种回答，绝不抛异常：
+docs/faq.md:71:| 某行不是合法 UTF-8（写到一半被杀、被别的工具转过码） | `not_utf8`，带**行号 + 字节偏移**，并报出坏行之前已验证的 `records=n` |
+docs/faq.md:85:30 个工具的 schema 是 14578 **字符**（`len(json.dumps(...))` 字符数口径，下同），每轮都塞给模型，其中绝大多数与当前问题无关。D14 之后每轮只递 K=5（稳定性合并后最多 2K），实测每热轮 1920 **字符**（**少 87%**；热轮 offered 窗口均值口径，冷启动全量轮排除。**不是字节、token 或传输量**），窗口均值 5.3 个工具，而 Accuracy@5 没有下降（`DESIGN` A1 的曲线表；30 工具目录为自写语料口径）。
+docs/faq.md:150:不能，而且这是刻意的：`_resume` 会先跑一遍真校验器，尾巴没换行、半截行、非 UTF-8 字节、链断了，一律拒绝启动并报行号，提示手工补一个换行。
+docs/faq.md:152:为什么宁可拒绝也不"_顺手修一下_"：**一个会修坏尾巴的追加器，就是能改写它没写过的字节的那个东西**——而这个模块全部的承诺只是"只追加"。D17 的审计撞出过它原来的样子：读最后一行取 `seq`，碰上丢换行的文件就把新记录贴在前一条的 `}` 后面，两条记录粘成一行，**前一条从可解析变成不可解析，而没有任何东西报错**。
+docs/faq.md:172:- 把「判停规则」关掉再跑一遍：同一条任务从 4 步变成 9 步，第 5 步会标出「和第 3 步一模一样」——那是两次调用的工具名与参数**逐字节相同**，不是"看起来差不多"。
+
+## Extra: positive '14578/1920 ... 字节' wording remains only in historical docs/progress.md log entries
+docs/progress.md:19:| D14（11-10） | 完成 | `gateway/selector.py`（BM25，`enriched` 索引，K=5、M=10、pin 占槽位不放宽）+ `mcp_servers/catalog_server.py` / `wiki_server.py` / `gh_server.py`（30 个工具）+ `agent/loop.py` 每轮重取 `tools/list`；`gating_demo.py` **16/16 PASS**：**Accuracy@5 全量 1.00 → 窗口 1.00（下降 0%）**、20/20 答案不变、`outside-window 0/65`、schema **14578 → 1920 字节/轮（省 87%）**、`pins 43/43`；`test_selector` 22 例 + `test_gating` 5 例；**495 tests**（裸解释器 355 / 140 skipped，0 error） | D15：回放视图 + README |
+docs/progress.md:368:| Accuracy@5 相对全量下降 ≤ 10% | `scripts/gating_demo.py`：全量（K=30）**1.00**，K=5 **1.00**（热轮也 1.00），**下降 0%**。整条曲线印在同一张表里：K=3 → 0.923（热轮 0.889）、K=2 → 0.800、K=1 → 0.785。三个索引进同一张表，不是为了好看——`name` 要到 K=10 才 1.00（窗口均值 10.0 个、3650 字节/轮），`description` 在 K=5 只有 0.892、K=10 也才 0.908（就算加宽也回不到 1.00，因为有些工具的描述里根本没有那个词），`enriched` 在 K=5 就 1.00（窗口 5.3 个、**1920 字节，比全量的 14578 少 87%**） |

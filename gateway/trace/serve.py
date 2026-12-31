@@ -480,7 +480,7 @@ def render_index(
             '<div class="kpis">'
             + _kpi(
                 f'{report.baseline_calls}<span class="arrow">→</span>{report.governed_calls}',
-                "AI 调工具的次数 · 没它 → 有它",
+                "确定性策略 Agent（无 LLM）调工具的次数 · 没它 → 有它",
             )
             + _kpi(
                 f"{report.saved_pct:.1f}%" if report.saved_pct is not None else "—",
@@ -529,11 +529,11 @@ def render_index(
 <body>
 <div class="wrap">
   <header class="hero glass rise">
-    <div class="eyebrow">MCP gateway · AI 干活时的监工</div>
-    <h1>让 AI 少走弯路，走完还得说得清</h1>
+    <div class="eyebrow">MCP gateway · 确定性策略 Agent（无 LLM）的监工</div>
+    <h1>让确定性策略 Agent（无 LLM）少走弯路，走完还得说得清</h1>
     <p class="lede">
-      AI 帮你查数据、翻文件时有两个老毛病：<b>绕远路</b>（3 步能查完，它查了 9 步），
-      和<b>没查完就说完了</b>。这个东西插在 AI 和工具中间，管住这两件事；
+      确定性策略 Agent（无 LLM）查数据、翻文件时有两个老毛病：<b>绕远路</b>（3 步能查完，它查了 9 步），
+      和<b>没查完就说完了</b>。这个东西插在 Agent 和工具中间，管住这两件事；
       它还会把每一步记成一笔改不掉的账——事后有人动过一个字节，它就能指出是哪一步。
     </p>
     <div class="explain">
@@ -543,7 +543,7 @@ def render_index(
     </div>
     <p class="play-cta">
       <a class="play-btn" href="/play">亲手跑一次 →</a>
-      <span>真的启动一个 AI 去查数据，看着它一步步走；关掉网关再跑一遍就是对照组。</span>
+      <span>真的启动一个确定性策略 Agent（无 LLM）去查数据，看着它一步步走；关掉网关再跑一遍就是对照组。</span>
     </p>
     {kpis}
   </header>
@@ -553,7 +553,7 @@ def render_index(
   <section class="card glass rise-3">
     <h2>每一次干活的记录</h2>
     <p class="hint"><code>{_e(root)}</code> · {_e(_verdict_counts(entries, total))} ·
-      点开任意一条，能看到 AI 每一步干了什么、什么时候被允许停、这中间有没有人动过手脚。</p>
+      点开任意一条，能看到它每一步干了什么、什么时候被允许停、这中间有没有人动过手脚。</p>
     {table}
   </section>
 

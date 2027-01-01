@@ -1,0 +1,31 @@
+{
+  "node": "C:\\Users\\k'k\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.EXE",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "ok": true,
+  "url": "http://127.0.0.1:18766/",
+  "title": "MCP Gateway 控制台",
+  "viewport": {
+    "path": "results\\d7-distribution\\screenshots\\console-quickstart.png",
+    "bytes": 241342
+  },
+  "full": {
+    "path": "results\\d7-distribution\\screenshots\\console-cleanroom-full.png",
+    "bytes": 240918
+  },
+  "cdp_responses": {
+    "navigate_title": "MCP Gateway 控制台",
+    "viewport_keys": [
+      "bytes",
+      "clip",
+      "path"
+    ],
+    "full_keys": [
+      "bytes",
+      "clip",
+      "path"
+    ]
+  },
+  "readme_copy": "docs\\images\\console-quickstart.png",
+  "readme_copy_sha256": "4ec629222c2b913f1cbeaf464520bd85228f2eb45ac9d964bfeb03567b03dd1d",
+  "readme_copy_bytes": 241342
+}

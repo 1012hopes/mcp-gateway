@@ -1,5 +1,58 @@
 # mcp-gateway
 
+**本地 MCP 治理网关**：坐在 Agent 与 MCP server 之间，治理危险动作（写操作分级审批、密钥文件拦截、确定性判停）并留下可校验的审计轨迹。**它管的是「动作」与「审计」，不检测恶意意图**（不做提示词注入 / 越狱 / 内容安全 / 恶意软件检测，也不做语义风控）。
+
+## 快速开始（两条命令）
+
+要求：Python ≥ 3.11、[uv](https://docs.astral.sh/uv/)（提供 `uvx`）、Node.js（上游官方 filesystem server 通过 `npx` 启动）。
+
+```powershell
+uvx --from mcp-gateway-cli mcp-gateway setup   # ① 向导：选允许目录（默认当前项目）→ 检测并接入已装客户端 → 起服务 → 打开控制台 → 自检连通与读文件
+uvx --from mcp-gateway-cli mcp-gateway start   # ② 确保网关在跑（幂等；setup 完成后通常已在运行）
+```
+
+> 分发名暂定 `mcp-gateway-cli`（PyPI 的 `mcp-gateway` 已被其他项目占用，发布前待确认）；安装后的命令始终是 `mcp-gateway`。也可以 `uv tool install mcp-gateway-cli` 固定命令，之后直接用 `mcp-gateway setup` / `mcp-gateway status`。`setup` 不会覆盖已有配置，重复运行不会重复添加客户端条目。
+
+![MCP Gateway 控制台（干净环境 setup 后）](docs/images/console-quickstart.png)
+
+**向导会做什么**
+
+- 允许目录默认是**运行命令时所在的项目目录**，治理模式默认 `enforce`。
+- 自动检测已装客户端，按勾选写入配置。写前备份为 `<文件名>.mcp-gateway.bak-<时间戳>`，只加 `mcp-gateway` 条目，可重复运行不重复添加：
+  - **Codex**：`~/.codex/config.toml` 的 `[mcp_servers.mcp_gateway]`（令牌只经环境变量 `MCP_GATEWAY_TOKEN`，不写进 TOML）
+  - **Cursor**：`~/.cursor/mcp.json` 的 `mcpServers.mcp-gateway`（`url` + `headers`）
+  - **Claude Code**：`~/.claude.json` 的 `mcpServers.mcp-gateway`（`type: http` + `headers`）
+  - **豆包桌面端**：没有本地 MCP 配置文件（连接器需在界面新建，无 Header 编辑入口），向导打印 URL / 传输 / Header 与「复制令牌到剪贴板」命令
+- 启动本地网关（`http://127.0.0.1:8765/mcp`，仅回环）与后台控制台（`http://127.0.0.1:8766/`，仅回环），最后自检：未鉴权请求 401 → MCP 初始化与工具目录 → 经网关读取允许目录里的探针文件并比对内容。
+- 卸载：`mcp-gateway uninstall --yes` 停网关与控制台、撤回上面写入的客户端条目（保留其它条目），本地配置 / 令牌 / 轨迹保留。
+
+**三档规则一句话**：写操作按风险分三档——低风险直接放行、中风险先进入本机待审批（`mcp-gateway approve <approval_id>` 批准后由客户端原样重发才执行）、高风险（含删除）默认拒绝；另有 R1 重复调用、R2 无进展、R3 预算三条确定性判停规则与 R1 重复回填缓存。
+
+**兼容矩阵**
+
+| 客户端 / 环境 | 接入方式 | 验证口径 |
+| --- | --- | --- |
+| 豆包桌面端 | Streamable HTTP 连接器（URL + `Authorization: Bearer`）；`setup` 打印参数，界面手动新建 | D1–D6 人工连接器流程；无可自动写入的本地配置 |
+| Codex CLI | `setup` 写 `~/.codex/config.toml`，令牌经 `MCP_GATEWAY_TOKEN` | D7 干净环境：真实 Codex app-server 按写入配置完成读 / 写审批 / 删除拒绝 |
+| Cursor | `setup` 写 `~/.cursor/mcp.json` | D7 干净环境：按写入配置完成同样流程 |
+| Claude Code | `setup` 写 `~/.claude.json` | D7 干净环境：按写入配置完成同样流程 |
+| Windows 10/11 | 完整支持（含任务计划自启 `mcp-gateway autostart`） | 本地实跑 + clean-room 证据 `results/d7-distribution/` |
+| Linux / macOS | 服务、向导、客户端写入按同一代码路径实现；Linux 跑 CI 单测 | 未做真机端到端验证；开机自启仅 Windows |
+| Python / Node | Python ≥ 3.11（3.12.1 验证）；Node.js 运行 `npx -y @modelcontextprotocol/server-filesystem@2.6.0`（首次联网下载） | 上游版本固定 2.6.0 |
+
+**能力边界（如实）**
+
+- **治理危险动作与审计**：R5 写分级（低放行 / 中审批 / 高拒绝）、密钥文件读取拦截（转发上游前拒绝 `.env`、令牌、密钥类文件）、R1 重复调用回填、R2 无进展判停、R3 预算治理、脱敏哈希链轨迹与审批链校验（`mcp-gateway verify`）。
+- **不检测恶意意图**：不判断提示词注入、越狱、社工话术、内容安全或恶意软件，不做语义 / 情绪 / 意图风控；所有放行与拦截都是确定性规则加本机人工审批，不替代 LLM，也不让 LLM 判停。
+- 仅绑定 `127.0.0.1`，单机单用户；无多租户、无高可用、无云托管；上游当前固定为官方 filesystem server 2.6.0。
+- 证据与已知局限见 [`results/d7-distribution/summary.md`](results/d7-distribution/summary.md) 与 [`docs/D7-发布清单.md`](docs/D7-发布清单.md)。
+
+---
+
+## 研究档案与实验数字（M0–D6，保留原始口径）
+
+> 以下为项目的研究与阶段验证档案。D7 分发门面只新增首屏，不改动下方数字、口径、负结果（含 M2 v1 负结果）与已知局限。
+
 ## 30 秒版
 
 **问题定义**：Agent 接的工具越来越多，问题从「会不会调用」变成「什么时候该停、证据够不够、危险动作能不能执行、事后能不能审计」。本项目坐在 Agent 与 MCP server 之间做运行时治理：五条确定性判停规则（R1 重复调用 / R2 无进展 / R3 超预算 / R4 证据完备 / R6 证据不可得）+ 脱敏哈希链轨迹，可校验、可定位停步与命中规则。R5 写治理未实现；不替代 LLM，也不让 LLM 判停。
@@ -11,6 +64,8 @@
 - **698 tests（M3 实跑）**：2026-12-31 M3 实跑 `python -m unittest discover -s tests -t . -v`：Ran 698 tests — 697 passed / 0 failed / 1 skipped（skip 为本机 Windows 符号链接权限，平台相关），246.57s，Python 3.12.1 + mcp 2.3.0。原始日志：`results/llm-2026-12-31/m3/unittest.log`。（M0 时静态对账为 589 个定义 + 继承净增 45 = 634 tests，系当时口径，不代表当前总数。）
 
 **协议与传输（如实）**：MCP 官方 Python SDK `mcp>=2.3,<3.0`（实测 2.3.0）。**仅 stdio 双向传输**（server 侧 `list_tools`/`call_tool`，client 侧以子进程连上游）；属于**握手时代形态**（客户端 `initialize()` 握手）。**尚未实现** MCP `2026-07-28` 无状态时代（`server/discover`、每请求 `_meta`）与 Streamable HTTP；也没有鉴权、多租户、高可用。
+
+> D7 注：上段描述的是**研究任务运行器**（`python -m gateway`，stdio）；首屏的本地网关命令 `mcp-gateway` 自 D1 起为 **Streamable HTTP + Bearer 鉴权**（仅 `127.0.0.1`），两者并存、互不替代。
 
 **demo（可复算）**
 

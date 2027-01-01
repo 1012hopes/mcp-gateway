@@ -1,0 +1,32 @@
+{
+  "artifacts": [
+    {
+      "file": ".gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "file": "mcp_gateway_cli-0.1.0-py3-none-any.whl",
+      "bytes": 308137,
+      "sha256": "37674d12797672e8d8e1eab60c20248aa45602cd103c811db896eaac76b0d283"
+    },
+    {
+      "file": "mcp_gateway_cli-0.1.0.tar.gz",
+      "bytes": 308878,
+      "sha256": "ef22cad9d4a8fc8904413c200f949da1c100985d44529e8a843bfd6381f0d4bd"
+    }
+  ],
+  "wheel_required_files": [
+    "gateway/ctl.py",
+    "gateway/clients.py",
+    "gateway/proxy_server.py",
+    "gateway/selfcheck.py",
+    "gateway/home.py",
+    "gateway/console_ui.html",
+    "gateway/_data/r5-write-classification.json",
+    "gateway/_data/gateway-d1-proxy.example.json"
+  ],
+  "wheel_missing": [],
+  "entry_points": "[console_scripts]\nmcp-gateway = gateway.ctl:main\nmcp-gateway-cli = gateway.ctl:main\nmcpctl = gateway.ctl:main\n",
+  "sdist_file_count": 59
+}

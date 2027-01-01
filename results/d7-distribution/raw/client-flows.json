@@ -1,0 +1,137 @@
+{
+  "codex": {
+    "client": "codex",
+    "url": "http://127.0.0.1:18765/mcp",
+    "steps": {
+      "tools_list": {
+        "ok": true,
+        "count": 18
+      },
+      "read_hello": {
+        "ok": true,
+        "is_error": false,
+        "text_preview": "hello from the d7 clean room\r\n"
+      },
+      "write_pending": {
+        "ok": true,
+        "is_error": true,
+        "approval_id": "apr-eabc99f07e",
+        "text_preview": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-eabc99f07e | tool=fs.write_file | tier=medium(中风险) | args_hash=86821e926bf3e023 | path=E:\\m",
+        "file_absent_before_approval": true
+      },
+      "approve_cli": {
+        "rc": 0,
+        "ok": true,
+        "stdout_preview": "已批准 apr-eabc99f07e (client=codex, tool=fs.write_file, tier=medium)。批准有效期至 2027-01-01T13:54:40+08:00（120s），一次性使用：请让发起客户端重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。\n",
+        "stderr_preview": "",
+        "approval_id": "apr-eabc99f07e",
+        "token_leaked": false
+      },
+      "approved_resend": {
+        "ok": true,
+        "is_error": false,
+        "file_landed": true,
+        "text_preview": "Successfully wrote to E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\project\\write-codex.txt\n[gateway] approved | rule=R5 | action"
+      },
+      "delete_denied": {
+        "ok": true,
+        "is_error": true,
+        "file_intact": true,
+        "text_preview": "[gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=policy | tool=fs.delete_file | tier=high(高风险) | args_hash=6834bfd48ad002dc | path=E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\proj"
+      }
+    },
+    "ok": true,
+    "status": "ok",
+    "note": "url/http_headers parsed from written config.toml; bearer token supplied via MCP_GATEWAY_TOKEN (env var named by bearer_token_env_var)"
+  },
+  "cursor": {
+    "client": "cursor",
+    "url": "http://127.0.0.1:18765/mcp",
+    "steps": {
+      "tools_list": {
+        "ok": true,
+        "count": 18
+      },
+      "read_hello": {
+        "ok": true,
+        "is_error": false,
+        "text_preview": "hello from the d7 clean room\r\n\n[gateway] cache | rule=R1 | action=cache | decision=halt_duplicate | cached_from_upstream"
+      },
+      "write_pending": {
+        "ok": true,
+        "is_error": true,
+        "approval_id": "apr-8017bd25d6",
+        "text_preview": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-8017bd25d6 | tool=fs.write_file | tier=medium(中风险) | args_hash=480ef9d2e1fa1e65 | path=E:\\m",
+        "file_absent_before_approval": true
+      },
+      "approve_cli": {
+        "rc": 0,
+        "ok": true,
+        "stdout_preview": "已批准 apr-8017bd25d6 (client=cursor, tool=fs.write_file, tier=medium)。批准有效期至 2027-01-01T13:54:44+08:00（120s），一次性使用：请让发起客户端重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。\n",
+        "stderr_preview": "",
+        "approval_id": "apr-8017bd25d6",
+        "token_leaked": false
+      },
+      "approved_resend": {
+        "ok": true,
+        "is_error": false,
+        "file_landed": true,
+        "text_preview": "Successfully wrote to E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\project\\write-cursor.txt\n[gateway] approved | rule=R5 | actio"
+      },
+      "delete_denied": {
+        "ok": true,
+        "is_error": true,
+        "file_intact": true,
+        "text_preview": "[gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=policy | tool=fs.delete_file | tier=high(高风险) | args_hash=b82b7806fd61651a | path=E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\proj"
+      }
+    },
+    "ok": true,
+    "status": "ok",
+    "note": "client config in clean room was used as written by setup"
+  },
+  "claude-code": {
+    "client": "claude-code",
+    "url": "http://127.0.0.1:18765/mcp",
+    "steps": {
+      "tools_list": {
+        "ok": true,
+        "count": 18
+      },
+      "read_hello": {
+        "ok": true,
+        "is_error": false,
+        "text_preview": "hello from the d7 clean room\r\n\n[gateway] cache | rule=R1 | action=cache | decision=halt_duplicate | cached_from_upstream"
+      },
+      "write_pending": {
+        "ok": true,
+        "is_error": true,
+        "approval_id": "apr-414708bde1",
+        "text_preview": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-414708bde1 | tool=fs.write_file | tier=medium(中风险) | args_hash=5b6ec189dd905303 | path=E:\\m",
+        "file_absent_before_approval": true
+      },
+      "approve_cli": {
+        "rc": 0,
+        "ok": true,
+        "stdout_preview": "已批准 apr-414708bde1 (client=claude-code, tool=fs.write_file, tier=medium)。批准有效期至 2027-01-01T13:54:47+08:00（120s），一次性使用：请让发起客户端重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。\n",
+        "stderr_preview": "",
+        "approval_id": "apr-414708bde1",
+        "token_leaked": false
+      },
+      "approved_resend": {
+        "ok": true,
+        "is_error": false,
+        "file_landed": true,
+        "text_preview": "Successfully wrote to E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\project\\write-claude-code.txt\n[gateway] approved | rule=R5 | "
+      },
+      "delete_denied": {
+        "ok": true,
+        "is_error": true,
+        "file_intact": true,
+        "text_preview": "[gateway] deny | rule=R5 | action=deny | decision=halt_write_denied | source=policy | tool=fs.delete_file | tier=high(高风险) | args_hash=caaa30f1658a3d0a | path=E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\proj"
+      }
+    },
+    "ok": true,
+    "status": "ok",
+    "note": "client config in clean room was used as written by setup"
+  }
+}

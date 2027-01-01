@@ -1,0 +1,17 @@
+{
+  "base": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom",
+  "home": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\home",
+  "project": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\project",
+  "data_home": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\data",
+  "proxy_port": 18765,
+  "console_port": 18766,
+  "original_sha256": {
+    ".codex/config.toml": "73272c481f588747b4865567dc102978b3c52bc330deef32fb86c918e85c74de",
+    ".cursor/mcp.json": "ae3ce3a9d94ec93e0207f069a23efe1b9d488c121d74dec2564cc8ebcbc7c9c4",
+    ".claude.json": "b2db0640e86ce8968a84cd9a0c7801d21f024e0dd6248c2f946b6717674d337e"
+  },
+  "project_files": [
+    "hello.txt",
+    "notes.md"
+  ]
+}

@@ -90,8 +90,20 @@ __all__ = [
     "write_args_digest",
 ]
 
-ROOT = Path(__file__).resolve().parents[1]
+from .home import ROOT
+
 CLASSIFICATION_FILE = ROOT / "config" / "r5-write-classification.json"
+#: Copy bundled into the wheel/sdist by hatchling from ``config/`` (single
+#: source of truth stays the repository file).
+BUNDLED_CLASSIFICATION_FILE = Path(__file__).resolve().parent / "_data" / "r5-write-classification.json"
+
+
+def _default_classification_file() -> Path:
+    if CLASSIFICATION_FILE.is_file():
+        return CLASSIFICATION_FILE
+    if BUNDLED_CLASSIFICATION_FILE.is_file():
+        return BUNDLED_CLASSIFICATION_FILE
+    return CLASSIFICATION_FILE
 
 R5_TIERS = ("low", "medium", "high")
 R5_ACTIONS = ("allow", "confirm", "deny")
@@ -151,7 +163,7 @@ class WriteToolSpec:
 
 def load_classification(path: Optional[str | Path] = None) -> Dict[str, WriteToolSpec]:
     """Read the tier table JSON (the single source of truth for write tiers)."""
-    source = Path(path) if path is not None else CLASSIFICATION_FILE
+    source = Path(path) if path is not None else _default_classification_file()
     data = json.loads(source.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or not isinstance(data.get("tools"), list):
         raise ValueError(f"write classification must be an object with a tools list: {source}")

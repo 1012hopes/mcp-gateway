@@ -1,0 +1,32 @@
+{
+  "command": "uvx --from <wheel> mcp-gateway --port 18765 setup --yes --no-env-write --no-open --console-port 18766",
+  "rc": 0,
+  "elapsed_s": 36.65,
+  "selfcheck_pass": true,
+  "upstream": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-filesystem@2.6.0"
+    ],
+    "allowed_dirs": [
+      "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\project"
+    ]
+  },
+  "token_length": 43,
+  "console": {
+    "port": 18766,
+    "pid": 36496
+  },
+  "backups": {
+    "codex": [
+      "config.toml.mcp-gateway.bak-20270101-135225"
+    ],
+    "cursor": [
+      "mcp.json.mcp-gateway.bak-20270101-135225"
+    ],
+    "claude": [
+      ".claude.json.mcp-gateway.bak-20270101-135225"
+    ]
+  }
+}

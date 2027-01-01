@@ -1,0 +1,257 @@
+{
+  "step": "D7 open-source distribution",
+  "recorded_at": "2027-01-01T13:51:29+08:00",
+  "version": "0.1.0",
+  "distribution_name": "mcp-gateway-cli",
+  "entry_command": "mcp-gateway",
+  "passed": 65,
+  "failed": [],
+  "checks": {
+    "pypi_mcp_gateway_occupied": true,
+    "pypi_provisional_name_available": true,
+    "uv_build_rc0": true,
+    "wheel_built": true,
+    "sdist_built": true,
+    "wheel_has_runtime_modules_and_data": true,
+    "wheel_entry_points_mcp_gateway": true,
+    "wheel_metadata_name_version": true,
+    "sdist_has_pyproject_and_config": true,
+    "setup_first_rc0": true,
+    "setup_selfcheck_all_pass": true,
+    "setup_detected_four_clients": true,
+    "setup_config_written": true,
+    "config_allowed_dir_is_current_project": true,
+    "config_upstream_is_npx_pinned": true,
+    "config_governance_mode_enforce": true,
+    "token_file_created": true,
+    "token_value_not_in_setup_stdout": true,
+    "codex_block_written": true,
+    "codex_existing_entry_kept": true,
+    "codex_no_token_in_toml": true,
+    "codex_backup_equals_original": true,
+    "cursor_entry_written": true,
+    "cursor_existing_kept": true,
+    "cursor_auth_header_matches_file_token": true,
+    "cursor_backup_equals_original": true,
+    "claude_entry_written": true,
+    "claude_existing_kept": true,
+    "claude_backup_equals_original": true,
+    "doubao_manual_instructions_printed": true,
+    "doubao_no_token_printed": true,
+    "proxy_port_open": true,
+    "console_port_open": true,
+    "console_background_state_recorded": true,
+    "output_isolation_single_launcher": true,
+    "setup_second_rc0": true,
+    "second_run_config_unchanged": true,
+    "second_run_client_files_byte_identical": true,
+    "second_run_no_new_backups": true,
+    "second_run_does_not_overwrite_config": true,
+    "second_run_three_clients_unchanged": true,
+    "second_run_reuses_service_and_console": true,
+    "second_run_single_gateway_block": true,
+    "second_run_selfcheck_pass": true,
+    "client_flow_codex_all_ok": true,
+    "client_flow_codex_no_token": true,
+    "client_flow_cursor_all_ok": true,
+    "client_flow_cursor_no_token": true,
+    "client_flow_claude-code_all_ok": true,
+    "client_flow_claude-code_no_token": true,
+    "console_page_live": true,
+    "real_codex_uses_cleanroom_codex_home": true,
+    "real_codex_config_write_flow_all_ok": true,
+    "console_screenshot_captured": true,
+    "uninstall_rc0": true,
+    "uninstall_console_stopped": true,
+    "uninstall_proxy_stopped": true,
+    "uninstall_console_port_closed": true,
+    "uninstall_codex_entry_removed_rest_kept": true,
+    "uninstall_cursor_entry_removed_rest_kept": true,
+    "uninstall_claude_entry_removed_rest_kept": true,
+    "uninstall_keeps_local_data": true,
+    "uninstall_console_state_cleared": true,
+    "uninstall_token_not_printed": true,
+    "token_not_in_evidence": true
+  },
+  "summary": {
+    "build": {
+      "artifacts": [
+        {
+          "file": ".gitignore",
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "file": "mcp_gateway_cli-0.1.0-py3-none-any.whl",
+          "bytes": 308137,
+          "sha256": "37674d12797672e8d8e1eab60c20248aa45602cd103c811db896eaac76b0d283"
+        },
+        {
+          "file": "mcp_gateway_cli-0.1.0.tar.gz",
+          "bytes": 308878,
+          "sha256": "ef22cad9d4a8fc8904413c200f949da1c100985d44529e8a843bfd6381f0d4bd"
+        }
+      ],
+      "wheel_required_files": [
+        "gateway/ctl.py",
+        "gateway/clients.py",
+        "gateway/proxy_server.py",
+        "gateway/selfcheck.py",
+        "gateway/home.py",
+        "gateway/console_ui.html",
+        "gateway/_data/r5-write-classification.json",
+        "gateway/_data/gateway-d1-proxy.example.json"
+      ],
+      "wheel_missing": [],
+      "entry_points": "[console_scripts]\nmcp-gateway = gateway.ctl:main\nmcp-gateway-cli = gateway.ctl:main\nmcpctl = gateway.ctl:main\n",
+      "sdist_file_count": 59
+    },
+    "first_setup": {
+      "command": "uvx --from <wheel> mcp-gateway --port 18765 setup --yes --no-env-write --no-open --console-port 18766",
+      "rc": 0,
+      "elapsed_s": 36.65,
+      "selfcheck_pass": true,
+      "upstream": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem@2.6.0"
+        ],
+        "allowed_dirs": [
+          "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\project"
+        ]
+      },
+      "token_length": 43,
+      "console": {
+        "port": 18766,
+        "pid": 36496
+      },
+      "backups": {
+        "codex": [
+          "config.toml.mcp-gateway.bak-20270101-135225"
+        ],
+        "cursor": [
+          "mcp.json.mcp-gateway.bak-20270101-135225"
+        ],
+        "claude": [
+          ".claude.json.mcp-gateway.bak-20270101-135225"
+        ]
+      }
+    },
+    "idempotency": {
+      "config_sha_same": true,
+      "client_files_sha_same": true,
+      "backup_counts_same": true,
+      "unchanged_client_lines": 3,
+      "single_gateway_block": true
+    },
+    "client_flows": {
+      "codex": {
+        "client": "codex",
+        "url": "http://127.0.0.1:18765/mcp",
+        "ok": true,
+        "status": "ok",
+        "note": "url/http_headers parsed from written config.toml; bearer token supplied via MCP_GATEWAY_TOKEN (env var named by bearer_token_env_var)",
+        "steps_ok": {
+          "tools_list": true,
+          "read_hello": true,
+          "write_pending": true,
+          "approve_cli": true,
+          "approved_resend": true,
+          "delete_denied": true
+        }
+      },
+      "cursor": {
+        "client": "cursor",
+        "url": "http://127.0.0.1:18765/mcp",
+        "ok": true,
+        "status": "ok",
+        "note": "client config in clean room was used as written by setup",
+        "steps_ok": {
+          "tools_list": true,
+          "read_hello": true,
+          "write_pending": true,
+          "approve_cli": true,
+          "approved_resend": true,
+          "delete_denied": true
+        }
+      },
+      "claude-code": {
+        "client": "claude-code",
+        "url": "http://127.0.0.1:18765/mcp",
+        "ok": true,
+        "status": "ok",
+        "note": "client config in clean room was used as written by setup",
+        "steps_ok": {
+          "tools_list": true,
+          "read_hello": true,
+          "write_pending": true,
+          "approve_cli": true,
+          "approved_resend": true,
+          "delete_denied": true
+        }
+      }
+    },
+    "real_codex": {
+      "attempted": true,
+      "ok": true,
+      "steps_ok": {
+        "status": true,
+        "read": true,
+        "write_pending": true,
+        "approve": true,
+        "resend": true,
+        "delete_denied": true
+      },
+      "error": null
+    },
+    "screenshot": {
+      "node": "C:\\Users\\k'k\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.EXE",
+      "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "ok": true,
+      "url": "http://127.0.0.1:18766/",
+      "title": "MCP Gateway 控制台",
+      "viewport": {
+        "path": "results\\d7-distribution\\screenshots\\console-quickstart.png",
+        "bytes": 241342
+      },
+      "full": {
+        "path": "results\\d7-distribution\\screenshots\\console-cleanroom-full.png",
+        "bytes": 240918
+      },
+      "cdp_responses": {
+        "navigate_title": "MCP Gateway 控制台",
+        "viewport_keys": [
+          "bytes",
+          "clip",
+          "path"
+        ],
+        "full_keys": [
+          "bytes",
+          "clip",
+          "path"
+        ]
+      },
+      "readme_copy": "docs\\images\\console-quickstart.png",
+      "readme_copy_sha256": "4ec629222c2b913f1cbeaf464520bd85228f2eb45ac9d964bfeb03567b03dd1d",
+      "readme_copy_bytes": 241342
+    },
+    "uninstall": {
+      "rc": 0,
+      "proxy_stopped": true,
+      "console_stopped": true,
+      "codex_kept_other": true,
+      "cursor_kept_existing": true,
+      "claude_kept_existing": true,
+      "local_data_retained": true
+    },
+    "secret_scan": {
+      "scanned_files": 17,
+      "token_length": 43,
+      "hits": [],
+      "clean": true
+    }
+  },
+  "published": false,
+  "note": "Nothing was published to PyPI or any registry; awaiting maintainer confirmation."
+}

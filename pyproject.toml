@@ -1,10 +1,27 @@
 [project]
-name = "mcp-gateway"
-version = "0.1.0"
-description = "Termination control and verifiable trajectory for MCP tool calls"
+# PyPI distribution name: `mcp-gateway` is already taken by an unrelated
+# project (PyPI v1.2.1). `mcp-gateway-cli` was verified available on
+# 2027-01-01 and is the provisional name pending maintainer confirmation;
+# the installed command is always `mcp-gateway` regardless of this field.
+name = "mcp-gateway-cli"
+dynamic = ["version"]
+description = "Local MCP governance gateway: stop rules, write approvals, auditable hash-chain traces"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "mcp-gateway contributors" }]
+keywords = ["mcp", "model-context-protocol", "gateway", "governance", "audit", "agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: System :: Monitoring",
+]
 dependencies = [
     # Only the transport layer needs the SDK. `gateway.trace` stays stdlib-only,
     # so chain verification never depends on a third-party package resolving.
@@ -18,14 +35,43 @@ dependencies = [
 dev = ["pytest>=8.0"]
 
 [project.scripts]
+# Primary command (always `mcp-gateway`); the distribution-name alias makes
+# `uvx mcp-gateway-cli ...` work without `--from`; `mcpctl` stays for D3-D6 docs.
+mcp-gateway = "gateway.ctl:main"
+mcp-gateway-cli = "gateway.ctl:main"
 mcpctl = "gateway.ctl:main"
 
+[project.urls]
+Homepage = "https://github.com/1012hopes/mcp-gateway"
+Repository = "https://github.com/1012hopes/mcp-gateway"
+Issues = "https://github.com/1012hopes/mcp-gateway/issues"
+
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "gateway/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["gateway"]
+
+# Single source of truth stays under config/; the wheel receives packaged
+# copies so an installed gateway never depends on a repository checkout.
+[tool.hatch.build.targets.wheel.force-include]
+"config/r5-write-classification.json" = "gateway/_data/r5-write-classification.json"
+"config/gateway-d1-proxy.example.json" = "gateway/_data/gateway-d1-proxy.example.json"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "gateway",
+    "config/r5-write-classification.json",
+    "config/gateway-d1-proxy.example.json",
+    "LICENSE",
+    "README.md",
+    "server.json",
+    "pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

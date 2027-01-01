@@ -1,0 +1,89 @@
+{
+  "before": {
+    "config": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\data\\config\\local.d1-proxy.json",
+      "exists": true,
+      "sha256": "8561ddc63147f033dc22c7472ccdc41af3db5e0766b1771d6ba2b69e92ca981d"
+    },
+    "codex": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\home\\.codex\\config.toml",
+      "exists": true,
+      "sha256": "bca524afc36522ac25a7a041ef710faa7239bff7f4b0daab2832310a4094fcf8"
+    },
+    "cursor": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\home\\.cursor\\mcp.json",
+      "exists": true,
+      "sha256": "909dba639a0f5ccddfe48670a16e1b07d7361719086d1c2643e455521608d0bb"
+    },
+    "claude": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\home\\.claude.json",
+      "exists": true,
+      "sha256": "225f362d21ad6fdf7f499812ce12d09d1fd77d633aa6a3fd52583350547935da"
+    },
+    "codex_backups": {
+      "count": 1,
+      "names": [
+        "config.toml.mcp-gateway.bak-20270101-135225"
+      ]
+    },
+    "cursor_backups": {
+      "count": 1,
+      "names": [
+        "mcp.json.mcp-gateway.bak-20270101-135225"
+      ]
+    },
+    "claude_backups": {
+      "count": 1,
+      "names": [
+        ".claude.json.mcp-gateway.bak-20270101-135225"
+      ]
+    }
+  },
+  "after": {
+    "config": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\data\\config\\local.d1-proxy.json",
+      "exists": true,
+      "sha256": "8561ddc63147f033dc22c7472ccdc41af3db5e0766b1771d6ba2b69e92ca981d"
+    },
+    "codex": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\home\\.codex\\config.toml",
+      "exists": true,
+      "sha256": "bca524afc36522ac25a7a041ef710faa7239bff7f4b0daab2832310a4094fcf8"
+    },
+    "cursor": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\home\\.cursor\\mcp.json",
+      "exists": true,
+      "sha256": "909dba639a0f5ccddfe48670a16e1b07d7361719086d1c2643e455521608d0bb"
+    },
+    "claude": {
+      "path": "E:\\mcp-gateway\\var\\d7-dist\\cleanroom\\home\\.claude.json",
+      "exists": true,
+      "sha256": "225f362d21ad6fdf7f499812ce12d09d1fd77d633aa6a3fd52583350547935da"
+    },
+    "codex_backups": {
+      "count": 1,
+      "names": [
+        "config.toml.mcp-gateway.bak-20270101-135225"
+      ]
+    },
+    "cursor_backups": {
+      "count": 1,
+      "names": [
+        "mcp.json.mcp-gateway.bak-20270101-135225"
+      ]
+    },
+    "claude_backups": {
+      "count": 1,
+      "names": [
+        ".claude.json.mcp-gateway.bak-20270101-135225"
+      ]
+    }
+  },
+  "assertions": {
+    "config_sha_same": true,
+    "client_files_sha_same": true,
+    "backup_counts_same": true,
+    "unchanged_client_lines": 3,
+    "single_gateway_block": true
+  }
+}

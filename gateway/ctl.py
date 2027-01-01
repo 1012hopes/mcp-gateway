@@ -1,23 +1,22 @@
-"""D3 packaging layer: one local CLI for the daily Doubao MCP proxy.
+"""Local CLI for mcp-gateway: setup, lifecycle, approvals, console and uninstall.
 
-``scripts/mcpctl.py`` (or ``python -m gateway.ctl``) is the single entry point
-for the everyday proxy lifecycle:
+The console script ``mcp-gateway`` (alias ``mcpctl``; also
+``python -m gateway.ctl`` / ``scripts/mcpctl.py`` in a checkout) is the single
+entry point:
 
-* persistent token: generated once into a gitignored file and reused across
-  restarts; an explicit ``rotate-token`` writes a new value and prints the
-  Doubao connector rebuild reminder. The token value is never printed, logged
-  or written into state/evidence files;
-* one command for ``start`` / ``stop`` / ``restart`` / ``status`` / ``list`` /
-  ``approve`` / ``deny`` / ``verify`` / ``logs`` (``start`` is idempotent,
-  port conflicts produce a readable diagnosis, ``stop`` waits for the port to
-  be released);
-* ``setup`` interactive config wizard (allowed dirs, governance mode, write
-  tier confirmation) that never overwrites an existing local config; the
-  generated document matches ``config/gateway-d1-proxy.example.json``;
-* optional Windows Task Scheduler autostart (``autostart install|uninstall|
-  status``); nothing is registered unless the user explicitly runs install,
-  and both install failures and task-run failures append to log files under
-  the state directory.
+* ``setup`` — interactive wizard: allowed directories (default: current
+  project), governance mode, write tier; detects installed clients (豆包 /
+  Codex / Cursor / Claude Code) and patches only the gateway entry into each
+  config file (backup first, idempotent); starts the proxy, opens the local
+  console and finishes with a connectivity + read-file self-check;
+* ``start`` / ``stop`` / ``restart`` / ``status`` / ``list`` / ``approve`` /
+  ``deny`` / ``verify`` / ``logs`` / ``rotate-token`` / ``console`` /
+  ``autostart`` — everyday lifecycle (``start`` is idempotent, port conflicts
+  produce a readable diagnosis, ``stop`` waits for the port to be released);
+* ``uninstall`` — stop proxy and console, withdraw the gateway entries setup
+  added to client configs, unregister autostart; local data stays on disk;
+* persistent token: generated once, reused across restarts, never printed or
+  written into logs/traces/state. Only an explicit ``rotate-token`` changes it.
 
 Governance semantics (R1/R2/R3/R5) are untouched: this module only wraps the
 existing proxy server, approval engine and trace verifier.
@@ -37,10 +36,14 @@ import subprocess
 import sys
 import time
 import traceback
+import webbrowser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from . import __version__ as PACKAGE_VERSION
+from . import clients as client_config
+from . import home as gateway_home
 from .client_tag import CLIENT_HEADER as CODEX_HEADER_NAME, DEFAULT_CLIENT, normalize_client
 from .daily_metrics import (
     daily_rows,
@@ -57,21 +60,27 @@ from .proxy import (
     token_file_permission_summary,
 )
 from .secret_guard import default_secret_guard_document
+from .selfcheck import format_selfcheck, run_selfcheck
 from .trace.verify import verify_path
+from .version import GATEWAY_VERSION
 from .write_governance import WriteGovernanceEngine, format_summary_line, preview_root_for
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = gateway_home.ROOT
 DEFAULT_CONFIG = ROOT / "config" / "local.d1-proxy.json"
 EXAMPLE_CONFIG = ROOT / "config" / "gateway-d1-proxy.example.json"
 DEFAULT_STATE_DIR = ROOT / "var" / "mcpctl"
 DEFAULT_PORT = 8765
 PROXY_HOST = "127.0.0.1"
 PROXY_PATH = "/mcp"
+DEFAULT_CONSOLE_PORT = 8766
 DEFAULT_TASK_NAME = "MCPGatewayDaily"
 STATE_SCHEMA = "mcpctl-state-v1"
+CONSOLE_STATE_SCHEMA = "mcpctl-console-v1"
 TASK_RUNNER_SCRIPT = ROOT / "scripts" / "mcpctl.py"
 CST = timezone(timedelta(hours=8))
 GOVERNANCE_MODES = ("enforce", "observe-only", "off")
+#: Upstream filesystem server: the same pinned version every earlier stage used.
+FILESYSTEM_SERVER_PACKAGE = "@modelcontextprotocol/server-filesystem@2.6.0"
 
 
 # ---------------------------------------------------------------------------
@@ -162,37 +171,66 @@ class WizardCancelled(Exception):
     pass
 
 
+def _default_upstream_kind() -> str:
+    """Which filesystem upstream the generated config launches.
+
+    In a repository checkout the documented example config launches the
+    vendored official server under ``var/m3-official`` with ``node`` (the
+    canonical document every D1-D6 selftest pinned). An installed wheel is not
+    a checkout and has no ``var/`` directory, so it launches the same pinned
+    package through ``npx`` (Node.js required).
+    """
+    return "node" if gateway_home.is_repo_checkout(gateway_home.PACKAGE_PARENT) else "npx"
+
+
 def default_config_document(
     allowed_dirs: Sequence[str],
     mode: str = "enforce",
     tools: Optional[Mapping[str, str]] = None,
+    *,
+    upstream: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Canonical local config document; must match gateway-d1-proxy.example.json.
 
     The example file is the same document with ``<ALLOWED_DIR>`` as the allowed
     directory placeholder (rejected by load_proxy_config on purpose).
+    ``upstream`` selects ``"node"`` (vendored server in this repository) or
+    ``"npx"`` (installed distribution: ``npx -y @modelcontextprotocol/server-filesystem@2.6.0``).
     """
     if mode not in GOVERNANCE_MODES:
         raise ValueError(f"governance mode must be one of {GOVERNANCE_MODES}, got {mode!r}")
+    kind = upstream or _default_upstream_kind()
+    if kind == "node":
+        upstream_doc: Dict[str, Any] = {
+            "name": "fs",
+            "server": FILESYSTEM_SERVER_PACKAGE,
+            "command": "node",
+            "args": [
+                "var/m3-official/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js"
+            ],
+            "allowed_dirs": [str(item) for item in allowed_dirs],
+            "cwd": "{root}",
+            "call_timeout_s": 30,
+        }
+    elif kind == "npx":
+        upstream_doc = {
+            "name": "fs",
+            "server": FILESYSTEM_SERVER_PACKAGE,
+            "command": "npx",
+            "args": ["-y", FILESYSTEM_SERVER_PACKAGE],
+            "allowed_dirs": [str(item) for item in allowed_dirs],
+            "cwd": "{root}",
+            "call_timeout_s": 30,
+        }
+    else:
+        raise ValueError(f"upstream must be 'node' or 'npx', got {kind!r}")
     return {
         "gateway": {
             "name": "mcp-gateway-d1-proxy",
             "mode": "observe-only",
             "trace_dir": "traces/d1-proxy",
         },
-        "upstreams": [
-            {
-                "name": "fs",
-                "server": "@modelcontextprotocol/server-filesystem@2.6.0",
-                "command": "node",
-                "args": [
-                    "var/m3-official/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js"
-                ],
-                "allowed_dirs": [str(item) for item in allowed_dirs],
-                "cwd": "{root}",
-                "call_timeout_s": 30,
-            }
-        ],
+        "upstreams": [upstream_doc],
         "governance": {
             "mode": mode,
             "rules": {
@@ -228,36 +266,54 @@ def _prompt(
     return answer
 
 
+def _resolve_from(base: Path, value: str | Path) -> Path:
+    path = Path(str(value)).expanduser()
+    if not path.is_absolute():
+        path = Path(base) / path
+    return path.resolve()
+
+
 def run_wizard(
     config_path: Path,
     *,
     input_fn: Callable[[str], str] = input,
     output_fn: Callable[[str], None] = print,
     assume_yes: bool = False,
+    base_dir: Optional[Path] = None,
+    default_dir: Optional[str] = None,
 ) -> int:
-    """Interactive first-run config wizard. Existing config is never overwritten."""
+    """Interactive first-run config wizard. Existing config is never overwritten.
+
+    The allowed-directory default is the project the user is standing in
+    (``base_dir`` or the current working directory), not a directory inside the
+    gateway's own installation. Relative answers resolve against the same base.
+    """
     target = Path(config_path)
-    output_fn("MCP Gateway 本地配置向导（D3）")
+    base = Path(base_dir).resolve() if base_dir is not None else Path.cwd().resolve()
+    output_fn("MCP Gateway 本地配置向导")
     output_fn(f"目标配置文件: {target}")
     if target.exists():
         output_fn("本地配置已存在，不覆盖（如需重建，请先手动备份并删除该文件后重新运行 setup）。")
         return 0
 
-    default_dir = "var/d1-proxy-allowed"
+    default_dir_text = str(default_dir) if default_dir is not None else str(base)
     if assume_yes:
-        resolved_dir = _resolve(default_dir)
-        try:
-            resolved_dir.mkdir(parents=True, exist_ok=True)
-        except OSError as exc:
-            output_fn(f"创建默认允许目录失败: {exc}")
-            return 2
+        resolved_dir = _resolve_from(base, default_dir_text)
+        if not resolved_dir.is_dir():
+            try:
+                resolved_dir.mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                output_fn(f"创建默认允许目录失败: {exc}")
+                return 2
         mode = "enforce"
         tighten = False
     else:
         try:
             while True:
-                raw_dir = _prompt("允许目录（读写范围，必须存在）", input_fn, default_dir)
-                resolved_dir = _resolve(raw_dir)
+                raw_dir = _prompt(
+                    "允许目录（读写范围，必须存在；默认当前项目）", input_fn, default_dir_text
+                )
+                resolved_dir = _resolve_from(base, raw_dir)
                 if resolved_dir.is_dir():
                     break
                 output_fn(f"目录不存在: {resolved_dir}")
@@ -413,9 +469,13 @@ def _process_cmdline(pid: int) -> str:
     return raw.replace(b"\x00", b" ").decode("utf-8", "replace").strip()
 
 
+def _is_our_proxy_cmdline(cmdline: str) -> bool:
+    lowered = (cmdline or "").lower()
+    return "d1_proxy_server.py" in lowered or "gateway.proxy_server" in lowered
+
+
 def _looks_like_our_proxy(pid: int) -> bool:
-    cmdline = _process_cmdline(pid).lower()
-    return "d1_proxy_server.py" in cmdline
+    return _is_our_proxy_cmdline(_process_cmdline(pid))
 
 
 def _port_listener_pid(port: int) -> Optional[int]:
@@ -661,9 +721,11 @@ def cmd_start(args: argparse.Namespace) -> int:
     stdout_log = logs_dir / "server-stdout.log"
     stderr_log = logs_dir / "server-stderr.log"
 
+    ROOT.mkdir(parents=True, exist_ok=True)
     cmd = [
         sys.executable,
-        str(ROOT / "scripts" / "d1_proxy_server.py"),
+        "-m",
+        "gateway.proxy_server",
         "--config",
         str(config_path),
         "--port",
@@ -702,7 +764,7 @@ def cmd_start(args: argparse.Namespace) -> int:
         out_handle.close()
         err_handle.close()
 
-    timeout = float(getattr(args, "start_timeout", 30.0) or 30.0)
+    timeout = float(getattr(args, "start_timeout", None) or 120.0)
     deadline = time.time() + timeout
     ready = False
     while time.time() < deadline:
@@ -800,7 +862,7 @@ def cmd_stop(args: argparse.Namespace) -> int:
             pid = int(runtime.get(key) or state.get(key) or 0)
             if pid and pid not in pids and _pid_alive(pid):
                 cmdline = _process_cmdline(pid)
-                if not cmdline or "d1_proxy_server.py" in cmdline.lower():
+                if not cmdline or _is_our_proxy_cmdline(cmdline):
                     pids.append(pid)
     elif kind == "running_legacy":
         listener = int(runtime.get("listener_pid") or 0)
@@ -1448,11 +1510,17 @@ def cmd_logs(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 
+def _cli_runner_parts(python_exe: str) -> List[str]:
+    """How a fresh process invokes this CLI: checkout script or installed module."""
+    if TASK_RUNNER_SCRIPT.is_file():
+        return [str(python_exe), str(TASK_RUNNER_SCRIPT)]
+    return [str(python_exe), "-m", "gateway.ctl"]
+
+
 def build_autostart_task_args(args: argparse.Namespace, python_exe: str) -> List[str]:
-    """Arguments the scheduled task runs: mcpctl ... autostart-run."""
+    """Arguments the scheduled task runs: mcp-gateway ... autostart-run."""
     parts = [
-        str(python_exe),
-        str(TASK_RUNNER_SCRIPT),
+        *_cli_runner_parts(python_exe),
         "--config",
         str(_resolve(args.config)),
         "--port",
@@ -1794,10 +1862,499 @@ def cmd_config(args: argparse.Namespace) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# D7: setup orchestrator and uninstall
+# ---------------------------------------------------------------------------
+
+
+def _proxy_url(port: int) -> str:
+    return f"http://{PROXY_HOST}:{int(port)}{PROXY_PATH}"
+
+
+def parse_client_selection(
+    raw: Optional[str], clients: Sequence[client_config.ClientInfo]
+) -> Optional[List[client_config.ClientInfo]]:
+    """Parse ``--clients`` / prompt answers into ClientInfo objects.
+
+    Accepts ``all``, ``none``, keys (``codex,cursor,claude-code,doubao``) and
+    the 1-based numbers printed by the interactive list. Returns ``None`` for
+    ``raw is None`` (caller decides: prompt or default).
+    """
+    installed = [c for c in clients if c.installed]
+    if raw is None:
+        return None
+    text = str(raw).strip().lower()
+    if text in {"", "none", "skip"}:
+        return []
+    if text == "all":
+        return list(installed)
+    by_key = {c.key: c for c in clients}
+    selected: List[client_config.ClientInfo] = []
+    for token in [part.strip() for part in text.replace(" ", ",").split(",") if part.strip()]:
+        if token.isdigit():
+            index = int(token) - 1
+            if index < 0 or index >= len(installed):
+                raise ValueError(f"编号超出范围: {token}")
+            client = installed[index]
+        elif token in by_key:
+            client = by_key[token]
+            if not client.installed:
+                raise ValueError(f"未检测到客户端: {token}")
+        else:
+            raise ValueError(f"未知客户端: {token}")
+        if client not in selected:
+            selected.append(client)
+    return selected
+
+
+def _print_detected_clients(clients: Sequence[client_config.ClientInfo], output_fn: Callable[[str], None]) -> None:
+    installed = [c for c in clients if c.installed]
+    if not installed:
+        output_fn("未检测到已安装客户端（豆包 / Codex / Cursor / Claude Code），跳过客户端配置。")
+        return
+    output_fn("检测到已安装客户端:")
+    for index, client in enumerate(installed, 1):
+        mode = "写配置" if client.mode == "auto" else "需界面手动新建连接器（向导打印参数）"
+        output_fn(f"  [{index}] {client.label} — {mode} — {client.config_path or '无本地配置文件'}")
+
+
+def _choose_clients(
+    args: argparse.Namespace,
+    clients: Sequence[client_config.ClientInfo],
+    *,
+    input_fn: Callable[[str], str] = input,
+    output_fn: Callable[[str], None] = print,
+) -> Optional[List[client_config.ClientInfo]]:
+    """Resolve which detected clients to configure.
+
+    Explicit flags win: ``--no-clients`` → none; ``--clients ...`` → parsed.
+    Interactive terminal → numbered checkbox prompt (default all detected).
+    Non-interactive without ``--yes`` → skip (never patch user configs by
+    accident); ``--yes`` → all detected clients.
+    """
+    installed = [c for c in clients if c.installed]
+    if getattr(args, "no_clients", False):
+        output_fn("客户端配置: 已跳过（--no-clients）。")
+        return []
+    if getattr(args, "clients", None) is not None:
+        try:
+            return parse_client_selection(str(args.clients), clients)
+        except ValueError as exc:
+            output_fn(f"客户端选择无效: {exc}")
+            return None
+    if not installed:
+        _print_detected_clients(clients, output_fn)
+        return []
+    if getattr(args, "yes", False):
+        return list(installed)
+    if not sys.stdin.isatty():
+        output_fn("检测到客户端但当前不是交互终端：未改动任何客户端配置（使用 --clients all 或 --yes 选择接入）。")
+        return []
+    _print_detected_clients(clients, output_fn)
+    while True:
+        try:
+            answer = _prompt(
+                "要接入的客户端（编号逗号分隔 / all / none；豆包需手动建连接器）",
+                input_fn,
+                "all",
+            )
+        except WizardCancelled:
+            output_fn("未读取到客户端选择，跳过客户端配置。")
+            return []
+        try:
+            return parse_client_selection(answer, clients)
+        except ValueError as exc:
+            output_fn(f"选择无效: {exc}")
+
+
+def _http_get_local(port: int, path: str = "/", timeout: float = 1.0) -> Optional[Tuple[int, bytes]]:
+    conn = http.client.HTTPConnection(PROXY_HOST, int(port), timeout=timeout)
+    try:
+        conn.request("GET", path, headers={"Host": f"{PROXY_HOST}:{int(port)}"})
+        response = conn.getresponse()
+        data = response.read(4096)
+        return int(response.status), data
+    except OSError:
+        return None
+    finally:
+        try:
+            conn.close()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def _is_our_console_on_port(port: int) -> bool:
+    result = _http_get_local(int(port))
+    return bool(result and result[0] == 200 and b"MCP Gateway" in result[1])
+
+
+def console_state_path(state_dir: Path) -> Path:
+    return Path(state_dir) / "console.json"
+
+
+def load_console_state(state_dir: Path) -> Optional[Dict[str, Any]]:
+    path = console_state_path(state_dir)
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def save_console_state(state_dir: Path, state: Mapping[str, Any]) -> None:
+    directory = Path(state_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = console_state_path(directory)
+    temp = path.with_name(path.name + ".tmp")
+    temp.write_text(
+        json.dumps(dict(state), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    os.replace(temp, path)
+
+
+def clear_console_state(state_dir: Path) -> None:
+    try:
+        console_state_path(state_dir).unlink()
+    except OSError:
+        pass
+
+
+def _console_cmdline_is_ours(pid: int) -> bool:
+    cmdline = _process_cmdline(pid).lower()
+    return ("gateway.ctl" in cmdline or "mcpctl.py" in cmdline) and "console" in cmdline
+
+
+def start_console_background(
+    args: argparse.Namespace,
+    *,
+    console_port: Optional[int] = None,
+    open_browser: bool = True,
+    output_fn: Callable[[str], None] = print,
+) -> Optional[str]:
+    """Ensure the local console is running (reuse or spawn detached) and optionally open it."""
+    state_dir = _resolve(getattr(args, "state_dir", DEFAULT_STATE_DIR))
+    config_path = _resolve(getattr(args, "config", DEFAULT_CONFIG))
+    token_file = _resolve(getattr(args, "token_file", DEFAULT_TOKEN_FILE))
+    requested = int(
+        console_port
+        if console_port is not None
+        else getattr(args, "console_port", None) or DEFAULT_CONSOLE_PORT
+    )
+    recorded = load_console_state(state_dir) or {}
+    if recorded.get("url") and recorded.get("port") and _is_our_console_on_port(int(recorded["port"])):
+        url = str(recorded["url"])
+        output_fn(f"控制台已在运行: {url}")
+        if open_browser:
+            try:
+                webbrowser.open(url)
+            except Exception:  # noqa: BLE001 - opening a browser is best effort
+                pass
+        return url
+    chosen: Optional[int] = None
+    for candidate in range(requested, requested + 20):
+        if _is_our_console_on_port(candidate):
+            url = f"http://{PROXY_HOST}:{candidate}/"
+            listener = _port_listener_pid(candidate)
+            save_console_state(
+                state_dir,
+                {
+                    "schema": CONSOLE_STATE_SCHEMA,
+                    "pid": listener,
+                    "port": candidate,
+                    "url": url,
+                    "started_at": _now_iso(),
+                    "reused": True,
+                },
+            )
+            output_fn(f"控制台已在运行: {url}")
+            if open_browser:
+                try:
+                    webbrowser.open(url)
+                except Exception:  # noqa: BLE001
+                    pass
+            return url
+        if not _port_open(PROXY_HOST, candidate):
+            chosen = candidate
+            break
+    if chosen is None:
+        output_fn(
+            f"控制台未启动：{requested} 起连续端口都被占用；可稍后运行 mcp-gateway console --port <端口>。"
+        )
+        return None
+    logs_dir = state_dir / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    stdout_log = logs_dir / "console-stdout.log"
+    stderr_log = logs_dir / "console-stderr.log"
+    cmd = [
+        sys.executable,
+        "-m",
+        "gateway.ctl",
+        "--config",
+        str(config_path),
+        "--port",
+        str(int(getattr(args, "port", DEFAULT_PORT))),
+        "--token-file",
+        str(token_file),
+        "--state-dir",
+        str(state_dir),
+    ]
+    if getattr(args, "trace_dir", None):
+        cmd += ["--trace-dir", str(_resolve(args.trace_dir))]
+    if getattr(args, "task_name", None):
+        cmd += ["--task-name", str(args.task_name)]
+    cmd += ["console", "--port", str(chosen), "--no-open"]
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    try:
+        out_handle = open(stdout_log, "a", encoding="utf-8", newline="\n")
+        err_handle = open(stderr_log, "a", encoding="utf-8", newline="\n")
+    except OSError as exc:
+        output_fn(f"控制台启动失败: {exc}")
+        return None
+    try:
+        out_handle.write(f"\n=== {_now_iso()} mcp-gateway console (setup) ===\n")
+        out_handle.flush()
+        popen_kwargs: Dict[str, Any] = dict(
+            cwd=str(ROOT),
+            stdin=subprocess.DEVNULL,
+            stdout=out_handle,
+            stderr=err_handle,
+            env=env,
+            close_fds=True,
+        )
+        if os.name == "nt":
+            popen_kwargs["creationflags"] = (
+                subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
+            )
+        else:
+            popen_kwargs["start_new_session"] = True
+        proc = subprocess.Popen(cmd, **popen_kwargs)
+    except OSError as exc:
+        output_fn(f"控制台启动失败: {exc}")
+        return None
+    finally:
+        out_handle.close()
+        err_handle.close()
+    deadline = time.time() + 15.0
+    ready = False
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            break
+        if _is_our_console_on_port(chosen):
+            ready = True
+            break
+        time.sleep(0.2)
+    if not ready:
+        _terminate_tree(proc.pid)
+        output_fn(f"控制台启动失败：{PROXY_HOST}:{chosen} 未就绪（日志: {stderr_log}）")
+        return None
+    url = f"http://{PROXY_HOST}:{chosen}/"
+    save_console_state(
+        state_dir,
+        {
+            "schema": CONSOLE_STATE_SCHEMA,
+            "pid": proc.pid,
+            "port": chosen,
+            "url": url,
+            "started_at": _now_iso(),
+            "config": str(config_path),
+            "state_dir": str(state_dir),
+            "stdout_log": str(stdout_log),
+            "stderr_log": str(stderr_log),
+        },
+    )
+    output_fn(f"控制台: {url}（后台运行；mcp-gateway uninstall 会一并停止）")
+    if open_browser:
+        try:
+            webbrowser.open(url)
+        except Exception:  # noqa: BLE001
+            pass
+    return url
+
+
+def stop_console_background(
+    state_dir: Path, *, output_fn: Callable[[str], None] = print
+) -> bool:
+    """Stop the console started by setup (only when its command line is ours)."""
+    directory = _resolve(state_dir)
+    state = load_console_state(directory) or {}
+    pids: List[int] = []
+    pid = int(state.get("pid") or 0)
+    if pid and _pid_alive(pid) and _console_cmdline_is_ours(pid):
+        pids.append(pid)
+    elif state.get("port"):
+        listener = _port_listener_pid(int(state["port"])) or 0
+        if listener and _pid_alive(listener) and _console_cmdline_is_ours(listener):
+            pids.append(listener)
+    stopped = False
+    for candidate in pids:
+        _terminate_tree(candidate)
+        stopped = True
+    if stopped:
+        port = int(state.get("port") or 0)
+        if port:
+            _wait_port_closed(port, timeout=5.0)
+        output_fn("控制台已停止。")
+    if console_state_path(directory).exists():
+        clear_console_state(directory)
+    return stopped
+
+
+def cmd_setup(args: argparse.Namespace) -> int:
+    """D7 one-shot setup: wizard → clients → start → console → self-check."""
+    config_path = _resolve(args.config)
+    rc = run_wizard(config_path, assume_yes=bool(getattr(args, "yes", False)))
+    if rc != 0:
+        return rc
+    if getattr(args, "config_only", False):
+        return 0
+    try:
+        cfg = load_proxy_config(config_path)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"配置错误: {exc}")
+        return 2
+    clients = client_config.detect_clients()
+    selected = _choose_clients(args, clients)
+    if selected is None:
+        return 2
+    rc = cmd_start(args)
+    if rc != 0:
+        return rc
+    port = int(getattr(args, "port", DEFAULT_PORT))
+    url = _proxy_url(port)
+    token_file = _resolve(getattr(args, "token_file", DEFAULT_TOKEN_FILE))
+    if selected:
+        print("客户端配置:")
+        for client in selected:
+            if client.key == "doubao":
+                info = client_config.connector_instructions(url, token_file, port=port)
+                print("  豆包: 已检测到安装，但没有本地 MCP 配置文件（需在豆包界面新建连接器）:")
+                print(f"    URL: {info['url']} | 传输: {info['transport']}")
+                print(f"    Header: {info['header']}（令牌不显示，先复制到剪贴板）")
+                print(f"    复制令牌: {info['clipboard_command']}")
+                continue
+            result = client_config.apply_client(
+                client,
+                url=url,
+                token_file=token_file,
+                persist_env=not bool(getattr(args, "no_env_write", False)),
+            )
+            if result["action"] == "error":
+                print(f"  {client.label}: 写入失败 — {result['error']}（{result['config_path']}）")
+                continue
+            label = {
+                "created": "已写入（新建）",
+                "updated": "已更新",
+                "unchanged": "已是最新（未改动，未新增备份）",
+            }.get(result["action"], result["action"])
+            backup_text = f"；写前备份: {result['backup']}" if result.get("backup") else ""
+            print(f"  {client.label}: {label} {result['config_path']}{backup_text}")
+            if client.key == "codex":
+                if result.get("env_persisted"):
+                    print(
+                        f"    环境变量 {client_config.CODEX_ENV_VAR}: 已写入当前用户环境变量（新开终端或重启 Codex 后生效）"
+                    )
+                else:
+                    hint = client_config.shell_env_hint(client_config.CODEX_ENV_VAR, token_file)
+                    reason = "按 --no-env-write 跳过" if getattr(args, "no_env_write", False) else "未能自动写入"
+                    print(f"    环境变量 {client_config.CODEX_ENV_VAR}: {reason}；可手动设置: {hint}")
+    else:
+        print("客户端配置: 未选择任何客户端（可再次运行 setup 选择）。")
+    if not getattr(args, "no_console", False):
+        start_console_background(
+            args,
+            console_port=getattr(args, "console_port", None),
+            open_browser=not bool(getattr(args, "no_open", False)),
+        )
+    allowed_dirs = [d for spec in cfg.upstreams for d in spec.allowed_dirs]
+    try:
+        token = token_file.read_text(encoding="utf-8").strip()
+    except OSError:
+        token = ""
+    if not token:
+        print("自检失败：读取不到令牌文件。")
+        return 1
+    print("运行自检（连通性 + 读文件）...")
+    result = run_selfcheck(url, token, allowed_dirs[0] if allowed_dirs else str(ROOT))
+    for line in format_selfcheck(result):
+        print(line)
+    if result.ok:
+        print(
+            "完成：网关已启动，控制台在本机 127.0.0.1。写操作会先进入待审批，"
+            "本机执行 mcp-gateway approve <approval_id> 后由客户端原样重发才会执行。"
+        )
+    else:
+        print("setup 已完成配置，但自检未通过；请查看上方失败项与 mcp-gateway logs。")
+    return 0 if result.ok else 1
+
+
+def cmd_uninstall(args: argparse.Namespace) -> int:
+    """Stop services, withdraw gateway entries from client configs; keep local data."""
+    if not bool(getattr(args, "yes", False)) and sys.stdin.isatty():
+        try:
+            answer = input(
+                "确认卸载 mcp-gateway？将停止网关/控制台并移除客户端配置里的网关条目"
+                "（本地配置/令牌/轨迹保留）[y/N]: "
+            ).strip().lower()
+        except EOFError:
+            answer = "n"
+        if answer not in {"y", "yes"}:
+            print("已取消卸载。")
+            return 1
+    print("卸载 mcp-gateway（撤回配置 + 停止服务）")
+    state_dir = _resolve(getattr(args, "state_dir", DEFAULT_STATE_DIR))
+    rc = 0
+    stop_console_background(state_dir)
+    rc_stop = cmd_stop(args)
+    if rc_stop != 0:
+        rc = rc_stop
+    if os.name == "nt":
+        registered, _detail = query_autostart(getattr(args, "task_name", DEFAULT_TASK_NAME))
+        if registered:
+            rc_auto = uninstall_autostart(args)
+            if rc_auto != 0:
+                rc = rc_auto
+        else:
+            print("开机自启: 未注册（跳过）")
+    print("撤回客户端网关条目:")
+    changed_any = False
+    for client in client_config.detect_clients():
+        if client.mode != "auto" or not client.config_path:
+            continue
+        result = client_config.revert_client(client)
+        action = result.get("action")
+        if action == "absent":
+            if os.path.exists(client.config_path):
+                print(f"  {client.label}: 无网关条目（未改动）")
+            continue
+        changed_any = True
+        if action == "error":
+            print(f"  {client.label}: 撤回失败 — {result.get('error')}")
+            rc = 1
+        else:
+            backup_text = f"；撤回前备份: {result['backup']}" if result.get("backup") else ""
+            print(f"  {client.label}: 已移除网关条目 {result['config_path']}{backup_text}")
+    if not changed_any:
+        print("  (没有需要撤回的客户端配置)")
+    print("豆包: 没有本地配置文件可撤回；如界面里建过网关连接器，请在豆包中手动删除。")
+    print(f"本地数据保留: {ROOT}（配置 / 令牌 / 轨迹；确认不再需要可手动删除该目录）")
+    print("卸载完成。")
+    return rc
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="mcpctl",
-        description="MCP Gateway 日常命令（D4）：启动/停止/状态/审批/误伤标记/校验/日志/令牌轮换",
+        prog="mcp-gateway",
+        description="mcp-gateway：本地 MCP 治理网关（安装向导 / 启停 / 审批 / 控制台 / 卸载）",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"mcp-gateway {PACKAGE_VERSION} (gateway {GATEWAY_VERSION})",
     )
     parser.add_argument("--config", default=str(DEFAULT_CONFIG), help="本地代理配置路径")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="监听端口（默认 8765）")
@@ -1811,13 +2368,52 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--task-name", default=DEFAULT_TASK_NAME, help="Windows 自启任务名")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("setup", aliases=["init"], help="首次运行配置向导（已有配置不覆盖）")
-    p.add_argument("--yes", action="store_true", help="使用默认值非交互生成")
-    p.set_defaults(func=lambda a: run_wizard(_resolve(a.config), assume_yes=bool(a.yes)))
+    p = sub.add_parser(
+        "setup",
+        aliases=["init"],
+        help="首次运行向导：选允许目录 → 检测并写入客户端配置 → 起服务 → 打开控制台 → 自检",
+    )
+    p.add_argument("--yes", action="store_true", help="使用默认值非交互（允许目录=当前项目，接入全部已检测客户端）")
+    p.add_argument("--no-open", action="store_true", help="不自动打开浏览器")
+    p.add_argument("--no-console", action="store_true", help="不启动后台控制台")
+    p.add_argument("--no-clients", action="store_true", help="不改动任何客户端配置")
+    p.add_argument(
+        "--clients",
+        default=None,
+        help="接入哪些客户端：all / none / 逗号分隔 codex,cursor,claude-code,doubao",
+    )
+    p.add_argument(
+        "--console-port",
+        type=int,
+        default=None,
+        help="控制台监听端口（默认 8766；被占用时自动顺延）",
+    )
+    p.add_argument(
+        "--no-env-write",
+        action="store_true",
+        help="不写入用户级环境变量 MCP_GATEWAY_TOKEN（由调用方自行提供）",
+    )
+    p.add_argument(
+        "--config-only",
+        action="store_true",
+        help="只生成配置文件后退出（不起服务、不写客户端配置）",
+    )
+    p.add_argument(
+        "--start-timeout",
+        type=float,
+        default=120.0,
+        help="等待代理就绪的秒数（默认 120：首次 npx 下载上游可能较慢）",
+    )
+    p.set_defaults(func=cmd_setup)
 
     p = sub.add_parser("start", help="启动代理（幂等；已在运行不重复起；端口占用给诊断）")
     p.add_argument("--no-wizard", action="store_true", help="配置缺失时不进入向导")
-    p.add_argument("--start-timeout", type=float, default=30.0)
+    p.add_argument(
+        "--start-timeout",
+        type=float,
+        default=120.0,
+        help="等待代理就绪的秒数（默认 120：首次 npx 下载上游可能较慢）",
+    )
     p.set_defaults(func=cmd_start)
 
     p = sub.add_parser("stop", help="干净停止代理并确认端口释放")
@@ -1889,6 +2485,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("autostart-run", help="内部入口：Windows 任务计划程序登录触发时调用")
     p.set_defaults(func=cmd_autostart_run)
+
+    p = sub.add_parser(
+        "uninstall",
+        help="卸载：停止网关与控制台，撤回客户端配置里的网关条目（本地数据保留）",
+    )
+    p.add_argument("--yes", action="store_true", help="不询问确认，直接卸载")
+    p.set_defaults(func=cmd_uninstall)
 
     return parser
 

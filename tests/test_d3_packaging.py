@@ -260,7 +260,7 @@ class ConfigWizardTests(unittest.TestCase):
             allowed.mkdir()
             target = base / "local.json"
             proc = _run_cli(
-                ["--config", str(target), "setup"],
+                ["--config", str(target), "setup", "--config-only"],
                 stdin_text=f"{allowed}\nenforce\nn\n",
             )
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.1012hopes/mcp-gateway",
+  "title": "mcp-gateway",
+  "description": "Local MCP governance gateway: deterministic stop rules, host-approved writes, and auditable hash-chain traces for MCP tool calls.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/1012hopes/mcp-gateway",
+    "source": "github",
+    "id": "1451096624"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "mcp-gateway-cli",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8765/mcp",
+        "headers": [
+          {
+            "name": "Authorization",
+            "description": "Bearer token created by `mcp-gateway setup` (stored locally in the gateway data directory, never printed).",
+            "isRequired": true,
+            "isSecret": true
+          }
+        ]
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "start",
+          "valueHint": "command",
+          "description": "Start the local gateway (idempotent). Run `setup` once first to choose allowed directories and register clients."
+        }
+      ]
+    }
+  ]
+}

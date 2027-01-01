@@ -29,6 +29,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import time
@@ -103,7 +104,9 @@ __all__ = [
     "write_token",
 ]
 
-ROOT = Path(__file__).resolve().parents[1]
+from .home import ROOT as HOME_ROOT  # noqa: E402  (data root: checkout or per-user dir)
+
+ROOT = HOME_ROOT
 PROXY_HOST = "127.0.0.1"
 PROXY_PORT = 8765
 PROXY_PATH = "/mcp"
@@ -150,6 +153,23 @@ _INVALID_PLACEHOLDER = re.compile(r"^<[^>]+>$")
 
 def _resolve_value(value: str) -> str:
     return value.replace("{python}", sys.executable).replace("{root}", str(ROOT))
+
+
+def resolve_local_command(command: str) -> str:
+    """Resolve a bare command for the local platform.
+
+    On Windows ``npx`` / ``npm`` are ``.cmd`` shims: CreateProcess will not run
+    a bare ``npx`` from PATH, so resolve it to the full ``.cmd`` path (the
+    command embedded in the generated config stays portable across systems).
+    """
+    if os.name != "nt" or not command:
+        return command
+    if Path(command).is_absolute() or any(sep in command for sep in ("\\", "/")):
+        return command
+    found = shutil.which(command)
+    if found and found.lower().endswith((".cmd", ".bat")):
+        return found
+    return command
 
 
 def _resolve_path(value: str, *, base: Optional[Path] = None) -> Path:
@@ -223,7 +243,7 @@ def load_proxy_config(path: Optional[str | Path] = None) -> ProxyConfig:
         if upstream_name in seen:
             raise ValueError(f"duplicate upstream name: {upstream_name!r}")
         seen.add(upstream_name)
-        command = _resolve_value(str(raw["command"]))
+        command = resolve_local_command(_resolve_value(str(raw["command"])))
         raw_args = raw.get("args") or []
         if not isinstance(raw_args, list):
             raise ValueError(f"upstream {upstream_name}: args must be a list")

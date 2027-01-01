@@ -1,0 +1,9 @@
+$ C:\Users\k'k\.local\bin\uvx.exe --from E:\mcp-gateway\dist\mcp_gateway_cli-0.1.0-py3-none-any.whl mcp-gateway --port 18765 approve apr-1a90b24d22 --note "d7 clean-room codex"
+# cwd=E:\mcp-gateway\var\d7-dist\cleanroom\project
+# env overrides: USERPROFILE/HOME/APPDATA/LOCALAPPDATA=<clean room home>, MCP_GATEWAY_HOME=<clean room data>
+# elapsed=2.93s rc=0
+--- stdout ---
+已批准 apr-1a90b24d22 (client=codex, tool=fs.write_file, tier=medium)。批准有效期至 2027-01-01T13:54:51+08:00（120s），一次性使用：请让发起客户端重新发起同一条调用（工具名和参数必须完全一致），执行一次后凭据立即失效；改参数或换工具都需要重新审批。
+
+--- stderr ---
+

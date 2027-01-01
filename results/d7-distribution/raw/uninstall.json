@@ -1,0 +1,9 @@
+{
+  "rc": 0,
+  "proxy_stopped": true,
+  "console_stopped": true,
+  "codex_kept_other": true,
+  "cursor_kept_existing": true,
+  "claude_kept_existing": true,
+  "local_data_retained": true
+}

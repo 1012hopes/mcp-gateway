@@ -1,0 +1,19 @@
+$ C:\Users\k'k\.local\bin\uvx.exe --from E:\mcp-gateway\dist\mcp_gateway_cli-0.1.0-py3-none-any.whl mcp-gateway --port 18765 uninstall --yes
+# cwd=E:\mcp-gateway\var\d7-dist\cleanroom\project
+# env overrides: USERPROFILE/HOME/APPDATA/LOCALAPPDATA=<clean room home>, MCP_GATEWAY_HOME=<clean room data>
+# elapsed=7.8s rc=0
+--- stdout ---
+卸载 mcp-gateway（撤回配置 + 停止服务）
+控制台已停止。
+MCP Gateway 已停止（PID 36160, 37152），端口 127.0.0.1:18765 已释放。
+开机自启: 未注册（跳过）
+撤回客户端网关条目:
+  Codex: 已移除网关条目 E:\mcp-gateway\var\d7-dist\cleanroom\home\.codex\config.toml；撤回前备份: E:\mcp-gateway\var\d7-dist\cleanroom\home\.codex\config.toml.mcp-gateway.bak-20270101-135303
+  Cursor: 已移除网关条目 E:\mcp-gateway\var\d7-dist\cleanroom\home\.cursor\mcp.json；撤回前备份: E:\mcp-gateway\var\d7-dist\cleanroom\home\.cursor\mcp.json.mcp-gateway.bak-20270101-135303
+  Claude Code: 已移除网关条目 E:\mcp-gateway\var\d7-dist\cleanroom\home\.claude.json；撤回前备份: E:\mcp-gateway\var\d7-dist\cleanroom\home\.claude.json.mcp-gateway.bak-20270101-135303
+豆包: 没有本地配置文件可撤回；如界面里建过网关连接器，请在豆包中手动删除。
+本地数据保留: E:\mcp-gateway\var\d7-dist\cleanroom\data（配置 / 令牌 / 轨迹；确认不再需要可手动删除该目录）
+卸载完成。
+
+--- stderr ---
+

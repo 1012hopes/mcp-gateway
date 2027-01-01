@@ -1,0 +1,31 @@
+$ C:\Users\k'k\.local\bin\uvx.exe --from E:\mcp-gateway\dist\mcp_gateway_cli-0.1.0-py3-none-any.whl mcp-gateway --port 18765 setup --yes --no-env-write --no-open --console-port 18766
+# cwd=E:\mcp-gateway\var\d7-dist\cleanroom\project
+# env overrides: USERPROFILE/HOME/APPDATA/LOCALAPPDATA=<clean room home>, MCP_GATEWAY_HOME=<clean room data>
+# elapsed=4.5s rc=0
+--- stdout ---
+MCP Gateway 本地配置向导
+目标配置文件: E:\mcp-gateway\var\d7-dist\cleanroom\data\config\local.d1-proxy.json
+本地配置已存在，不覆盖（如需重建，请先手动备份并删除该文件后重新运行 setup）。
+MCP Gateway 已在运行（幂等：不重复启动）。
+  PID: 36160 | 地址: http://127.0.0.1:18765/mcp
+  启动时间: 2027-01-01T13:52:25+08:00
+  令牌文件: E:\mcp-gateway\var\d7-dist\cleanroom\data\.d1-probe-token（持久化，重启不换）
+客户端配置:
+  豆包: 已检测到安装，但没有本地 MCP 配置文件（需在豆包界面新建连接器）:
+    URL: http://127.0.0.1:18765/mcp | 传输: Streamable HTTP
+    Header: Authorization: Bearer <token>（令牌不显示，先复制到剪贴板）
+    复制令牌: Set-Clipboard -Value "Bearer $((Get-Content -Raw -LiteralPath 'E:\mcp-gateway\var\d7-dist\cleanroom\data\.d1-probe-token').Trim())"
+  Codex: 已是最新（未改动，未新增备份） E:\mcp-gateway\var\d7-dist\cleanroom\home\.codex\config.toml
+    环境变量 MCP_GATEWAY_TOKEN: 按 --no-env-write 跳过；可手动设置: $env:MCP_GATEWAY_TOKEN = (Get-Content -Raw -LiteralPath 'E:\mcp-gateway\var\d7-dist\cleanroom\data\.d1-probe-token').Trim()
+  Cursor: 已是最新（未改动，未新增备份） E:\mcp-gateway\var\d7-dist\cleanroom\home\.cursor\mcp.json
+  Claude Code: 已是最新（未改动，未新增备份） E:\mcp-gateway\var\d7-dist\cleanroom\home\.claude.json
+控制台已在运行: http://127.0.0.1:18766/
+运行自检（连通性 + 读文件）...
+  [OK] unauthenticated_401: HTTP 401
+  [OK] mcp_tools_list: 18 tools
+  [OK] read_file_roundtrip: 读取 .mcp-gateway-selftest-b5bbe664.txt 内容匹配
+自检结果: 全部通过
+完成：网关已启动，控制台在本机 127.0.0.1。写操作会先进入待审批，本机执行 mcp-gateway approve <approval_id> 后由客户端原样重发才会执行。
+
+--- stderr ---
+

@@ -1,0 +1,12 @@
+{
+  "approval_id": "apr-482cafdd30",
+  "tool": "fs.write_file",
+  "tier": "medium",
+  "tier_label": "中风险",
+  "client": "codex",
+  "client_label": "Codex",
+  "path": "E:\\mcp-gateway\\var\\d1-proxy-allowed\\d6-codex-20270101-124224.txt",
+  "args_hash": "0515c60dea642edf2d3351aa43f0372172261b51b833a4007aafe178e972fe56",
+  "expires_in_s": 299.9,
+  "preview_available": true
+}

@@ -198,7 +198,14 @@
 
   /* 轨迹 */
   .trace-section{margin-top:36px}
-  .filters{display:flex;gap:2px;flex-wrap:wrap}
+  .filters{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+  .client-select{font-family:inherit;font-size:12.5px;color:var(--ink-2);background:var(--surface);
+    border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;max-width:150px}
+  .client-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .t-client{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);border:1px solid var(--line);
+    border-radius:4px;padding:0 5px;margin-left:7px;vertical-align:1px;background:var(--surface-2)}
+  .t-client.codex{color:var(--blue);border-color:#bfdbfe;background:var(--accent-bg)}
+  .t-client.doubao{color:var(--green);border-color:#bbf7d0;background:var(--green-bg)}
   .chip{font-size:12.5px;color:var(--ink-2);padding:4px 11px;border-radius:999px}
   .chip:hover{color:var(--ink);background:var(--surface-2)}
   .chip[aria-pressed="true"]{background:var(--btn-ink);color:var(--btn-ink-text)}
@@ -331,6 +338,15 @@
   .kv .v.mono{font-size:12px;font-variant-numeric:tabular-nums}
   .kv .v .dot{display:inline-block;vertical-align:1px;margin-right:6px}
   .kv .v.bad{color:var(--red)}
+  .client-summary{margin-top:2px}
+  .client-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;
+    padding:7px 0;border-top:1px solid var(--line);font-size:12.5px;text-align:left}
+  .client-row:hover{background:var(--surface-2)}
+  .client-row.selected{color:var(--accent)}
+  .client-row .cr-name{font-weight:500;white-space:nowrap}
+  .client-row .cr-nums{font-size:11.5px;color:var(--ink-3);text-align:right}
+  .client-row .dot{display:inline-block;vertical-align:1px;margin-right:6px}
+  .client-empty{font-size:12px;color:var(--ink-3);padding:7px 0;border-top:1px solid var(--line)}
   .ops-note{margin-top:10px;font-size:12.5px;color:var(--ink-2);line-height:1.65}
   .ops-note b{color:var(--ink);font-weight:600}
 
@@ -401,7 +417,7 @@
   </div>
 
   <section class="stats" aria-label="今日概览">
-    <div class="stat"><div class="lab">今日调用</div><div class="num" id="kpiTotal">0</div><div class="sub">豆包经网关</div></div>
+    <div class="stat"><div class="lab">今日调用</div><div class="num" id="kpiTotal">0</div><div class="sub">经本机网关</div></div>
     <div class="stat green"><div class="lab">转发上游</div><div class="num" id="kpiForward">0</div><div class="sub">正常放行</div></div>
     <div class="stat"><div class="lab">缓存回填</div><div class="num" id="kpiCache">0</div><div class="sub">省下重复读取</div></div>
     <div class="stat red"><div class="lab">拦截</div><div class="num" id="kpiBlock">0</div><div class="sub">无进展 / 预算 / 密钥 / 写拒绝</div></div>
@@ -414,7 +430,7 @@
       <section aria-label="待审批写操作">
         <div class="section-head">
           <h2>待审批 <span class="count" id="pendingCount">0</span></h2>
-          <span class="section-note">批准 ≠ 执行：批准后卡片消失，回豆包重发同一条才落盘 · 一次一用 · 进展看下方轨迹</span>
+          <span class="section-note">批准 ≠ 执行：批准后卡片消失，回原客户端重发同一条才落盘 · 一次一用 · 进展看下方轨迹</span>
         </div>
         <div id="approvals"></div>
       </section>
@@ -429,6 +445,9 @@
             <button class="chip" data-filter="cache" aria-pressed="false">缓存</button>
             <button class="chip" data-filter="block" aria-pressed="false">拦截</button>
             <button class="chip" data-filter="approval" aria-pressed="false">审批</button>
+            <select class="client-select" id="clientFilter" aria-label="按客户端筛选">
+              <option value="all">全部客户端</option>
+            </select>
           </div>
           <span class="live-note" id="liveNote"><i></i>实时数据 · 自动刷新</span>
           <button class="btn-live" id="btnLive" aria-pressed="false">暂停刷新</button>
@@ -484,6 +503,7 @@
         <div class="kv"><span class="k">上游 server</span><span class="v" id="kvUpstream">—</span></div>
         <div class="kv"><span class="k">暴露工具</span><span class="v" id="kvTools">—</span></div>
         <div class="kv"><span class="k">客户端</span><span class="v" id="kvClient">—</span></div>
+        <div class="client-summary" id="clientSummary"></div>
         <div class="kv"><span class="k">调用延迟 p50</span><span class="v mono" id="kvLatency">—</span></div>
         <div class="kv"><span class="k">轨迹链校验</span><span class="v" id="chainVerify">—</span></div>
         <p class="ops-note" id="opsNote"></p>
@@ -523,7 +543,7 @@
     loaded:false, paused:false, offline:false, state:null,
     offset:0, knownTraceKeys:{}, expanded:{}, closing:{}, justOpened:null,
     fpFormKey:null, fpDrafts:{},
-    filter:"all", cardEls:{}, cardData:{}, busyIds:{}, expiredIds:{},
+    filter:"all", clientFilter:"all", cardEls:{}, cardData:{}, busyIds:{}, expiredIds:{},
     selectedDay:6, chartBuilt:false, chartDays:[], chartSig:"",
     tracesSig:"", dailySig:"", dirsSig:"",
     pollTimer:null, fetching:false, serviceBusy:false, serviceLabel:"",
@@ -654,9 +674,9 @@
       var res = r.data || {};
       S.serviceBusy = false; S.serviceLabel = "";
       if(res.ok){
-        toast(action==="restart" ? "重启完成，令牌不变，豆包连接器无需重建"
-          : action==="start" ? "服务已启动，令牌不变，连接器直接可用"
-          : "服务已停止，豆包连接器暂时连不上");
+        toast(action==="restart" ? "重启完成，令牌不变，已接入客户端无需重建"
+          : action==="start" ? "服务已启动，令牌不变，已接入客户端直接可用"
+          : "服务已停止，已接入客户端暂时连不上");
       } else {
         toast("操作失败：" + String(res.output || res.error || ("rc=" + res.rc)).split("\n").slice(-1)[0]);
       }
@@ -715,15 +735,15 @@
       + '<span class="ap-id">' + esc(a.approval_id) + "</span>"
       + '<span class="countdown" data-countdown="' + esc(a.approval_id) + '">' + fmtRemain(a.expires_in_s) + " 后过期</span></div>"
       + '<div class="ap-body">'
-      + '<div class="ap-why"><b>' + esc(a.client) + "发起</b> · " + esc(a.why) + "</div>"
+      + '<div class="ap-why"><b>' + esc(a.client_label || a.client || "未打标（unknown）") + " 发起</b> · " + esc(a.why) + "</div>"
       + '<div class="ap-path"><span class="dir-part">' + esc(dir) + "</span>" + esc(base) + "</div>"
-      + '<div class="ap-facts"><span>发起时间 <span class="mono">' + esc(created) + "</span></span>" + factsHtml(a) + "</div>"
+      + '<div class="ap-facts"><span>客户端 <span class="mono">' + esc(a.client || "unknown") + "</span></span><span>发起时间 <span class=\"mono\">" + esc(created) + "</span></span>" + factsHtml(a) + "</div>"
       + previewHtml(a)
       + '<div class="progress" data-progress="' + esc(a.approval_id) + '" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, a.expires_in_s / a.ttl_s * 100)) + '%"></i></div>'
       + '<div class="ap-actions">'
       + '<button class="btn-approve" data-approve="' + esc(a.approval_id) + '">批准</button>'
       + '<button class="btn-deny" data-deny="' + esc(a.approval_id) + '">拒绝</button>'
-      + '<span class="ap-note">批准只对这一组精确参数生效，批准后回豆包重发同一条</span>'
+      + '<span class="ap-note">批准只对这一组精确参数生效，批准后回原客户端重发同一条</span>'
       + "</div></div>";
   }
   function updateEmptyState(){
@@ -776,7 +796,7 @@
       var note = el.querySelector(".ap-note");
       if(note){
         note.textContent = !running ? "服务已停止，先启动再审批"
-          : "批准只对这一组精确参数生效，批准后回豆包重发同一条";
+          : "批准只对这一组精确参数生效，批准后回原客户端重发同一条";
       }
     });
   }
@@ -821,7 +841,7 @@
     div.className = "ap-confirm " + (kind === "ok" ? "ok" : "no");
     div.setAttribute("role", "status");
     div.innerHTML = kind === "ok"
-      ? '<span class="mark" aria-hidden="true">✓</span><span class="word">已批准</span><span class="sub">回豆包重发同一条才执行，进展看下方轨迹</span>'
+      ? '<span class="mark" aria-hidden="true">✓</span><span class="word">已批准</span><span class="sub">回原客户端重发同一条才执行，进展看下方轨迹</span>'
       : '<span class="mark" aria-hidden="true">✕</span><span class="word">已拒绝</span><span class="sub">文件未改动</span>';
     el.appendChild(div);
   }
@@ -857,7 +877,7 @@
       var res = r.data || {};
       if(res.ok){
         showConfirm(el, "ok");
-        toast("已批准，回豆包重发同一条才执行");
+        toast("已批准，回原客户端重发同一条才执行");
         setTimeout(function(){
           S.busyIds[id] = false;
           dismissCard(id, "right");
@@ -915,10 +935,78 @@
     for(var i=0;i<rows.length;i++) if(rows[i].key === key) return rows[i];
     return null;
   }
+  function clientDisplayLabel(key){
+    key = String(key || "unknown");
+    var list = (S.state && S.state.clients) || [];
+    for(var i=0;i<list.length;i++){
+      if(list[i].client === key && list[i].label) return list[i].label;
+    }
+    if(key === "codex") return "Codex";
+    if(key === "doubao") return "豆包";
+    if(key === "unknown") return "未打标（unknown）";
+    return key;
+  }
+  function renderClientFilter(st){
+    var sel = $("clientFilter"); if(!sel) return;
+    var counts = {}, labels = {};
+    var rows = (st.traces && st.traces.rows) || [];
+    rows.forEach(function(t){
+      var k = t.client || "unknown";
+      counts[k] = (counts[k] || 0) + 1;
+      labels[k] = t.client_label || clientDisplayLabel(k);
+    });
+    (st.clients || []).forEach(function(c){
+      if(!c || !c.client) return;
+      if(!labels[c.client]) labels[c.client] = c.label || clientDisplayLabel(c.client);
+    });
+    if(S.clientFilter !== "all" && !labels[S.clientFilter]) labels[S.clientFilter] = clientDisplayLabel(S.clientFilter);
+    var keys = Object.keys(labels).sort();
+    var html = '<option value="all">全部客户端</option>' + keys.map(function(k){
+      return '<option value="' + esc(k) + '">' + esc(labels[k] || k) + (counts[k] !== undefined ? " (" + counts[k] + ")" : "") + "</option>";
+    }).join("");
+    if(sel._sig !== html){ sel.innerHTML = html; sel._sig = html; }
+    sel.value = S.clientFilter;
+  }
+  function renderClientSummary(st){
+    var host = $("clientSummary"); if(!host) return;
+    var list = st.clients || [];
+    var running = !!(st.service && st.service.running);
+    if(!list.length){
+      host.innerHTML = '<div class="client-empty">今日暂无按客户端归属的调用</div>';
+      return;
+    }
+    host.innerHTML = list.map(function(c){
+      var selected = S.clientFilter === c.client ? " selected" : "";
+      return '<button type="button" class="client-row' + selected + '" data-client-filter="' + esc(c.client)
+        + '" title="点击按此客户端筛选轨迹">'
+        + '<span class="cr-name"><span class="dot' + (running ? "" : " stopped") + '"></span>' + esc(c.label || c.client) + "</span>"
+        + '<span class="cr-nums mono">共 ' + (c.total || 0) + " · 转发 " + (c.forwarded || 0)
+        + " · 缓存 " + (c.cache || 0) + " · 拦截 " + (c.blocked || 0) + " · 待批 " + (c.pending || 0) + "</span></button>";
+    }).join("");
+  }
+  function applyClientFilter(value){
+    value = value || "all";
+    if(S.clientFilter === value) return;
+    S.clientFilter = value;
+    var sel = $("clientFilter"); if(sel) sel.value = value;
+    if(S.state) renderClientSummary(S.state);
+    if(reducedMotion){ renderTraces({}); return; }
+    var list = $("traceList");
+    list.classList.add("switching");
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(function(){
+      renderTraces({});
+      list.classList.remove("switching");
+    }, 150);
+  }
   function renderTraces(newKeys){
     var st = S.state; if(!st) return;
     var rows = (st.traces && st.traces.rows) || [];
-    var shown = rows.filter(function(t){ return S.filter === "all" || t.act === S.filter; }).slice(0, 30);
+    var shown = rows.filter(function(t){
+      var okAct = S.filter === "all" || t.act === S.filter;
+      var okClient = S.clientFilter === "all" || (t.client || "unknown") === S.clientFilter;
+      return okAct && okClient;
+    }).slice(0, 30);
     var list = $("traceList");
     if(!shown.length){
       list.innerHTML = '<div class="trace-empty">这个分类下还没有记录</div>';
@@ -939,6 +1027,7 @@
         + '<span class="t-time" title="' + (String(t.time_label).charAt(0) === "#" ? "轨迹序号（历史记录不含调用时间；控制台启动后到达的记录显示观测时间）" : "记录时间") + '">' + esc(t.time_label) + "</span>"
         + '<span class="t-act act-' + esc(t.act) + '">' + esc(t.act_label) + "</span>"
         + '<span class="t-main"><span class="t-tool">' + esc(t.tool) + "</span>"
+        + '<span class="t-client ' + esc(t.client || "unknown") + '" title="发起客户端">' + esc(t.client_label || t.client || "未打标（unknown）") + "</span>"
         + (t.rule ? '<span class="t-rule">' + esc(t.rule) + "</span>" : "")
         + '<span class="t-desc">' + esc(t.desc) + "</span></span>"
         + '<span class="t-side"><span class="t-lat">' + esc(t.latency_label) + '</span><span class="chev-t" aria-hidden="true">▾</span></span></div>';
@@ -956,6 +1045,7 @@
         }
         h += '<div class="trace-detail"><div class="trace-detail-inner"><dl class="detail-grid">'
           + '<dt>为什么</dt><dd>' + esc(t.reason) + "</dd>"
+          + '<dt>客户端</dt><dd><span class="mono">' + esc(t.client || "unknown") + "</span> · " + esc(t.client_label || t.client || "未打标（unknown）") + "（仅观测打标，不改变权限）</dd>"
           + '<dt>参数哈希</dt><dd class="mono">args_hash ' + esc(t.args_hash || "—") + "</dd>"
           + '<dt>决策</dt><dd class="mono">' + esc(t.decision || "—") + (t.state ? " · " + esc(t.state) : "") + "</dd>"
           + '<dt>结果</dt><dd>' + esc(t.result) + " · 延迟 " + esc(t.latency_label) + "</dd>"
@@ -1034,6 +1124,11 @@
   })();
 
   var filterTimer = null;
+  $("clientFilter").addEventListener("change", function(){ applyClientFilter(this.value); });
+  $("clientSummary").addEventListener("click", function(ev){
+    var row = ev.target.closest ? ev.target.closest("[data-client-filter]") : null;
+    if(row) applyClientFilter(row.getAttribute("data-client-filter"));
+  });
   Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(chip){
     chip.addEventListener("click", function(){
       if(S.filter === chip.getAttribute("data-filter")) return;
@@ -1078,9 +1173,13 @@
     var extra = "R1 缓存 " + (c.r1_cache || 0) + " · R2 " + (c.r2_blocks || 0) + " · R3 " + (c.r3_blocks || 0)
       + " · 密钥 " + (c.secret_blocks || 0) + " · R5 拒绝 " + ((c.r5_denied || 0) + (c.r5_delete_denied || 0))
       + " · R5 待审批 " + (c.r5_pending || 0);
+    var clientBits = Object.keys(d.by_client || {}).map(function(k){
+      return clientDisplayLabel(k) + " " + (((d.by_client[k] || {}).total_calls) || 0);
+    });
     detail.innerHTML = "<div>" + esc(d.label) + ' <span class="cd-weekday">' + esc(d.weekday) + "</span>：共 <b>" + d.total
       + "</b> 次 · 转发 <b>" + d.forwarded + "</b> · 拦截/回填 <b>" + d.other + "</b>"
-      + (d.is_today ? "（含待审批与缓存）" : "") + '</div><div class="chart-sub">' + esc(extra) + "</div>";
+      + (d.is_today ? "（含待审批与缓存）" : "") + '</div><div class="chart-sub">' + esc(extra)
+      + (clientBits.length ? " · 客户端 " + esc(clientBits.join(" / ")) : "") + "</div>";
     if(d.is_today && !reducedMotion){
       detail.classList.remove("flash"); void detail.offsetWidth; detail.classList.add("flash");
     }
@@ -1142,7 +1241,16 @@
     $("kvUpstream").title = ups.map(function(u){ return u.name + " (" + u.server + ")"; }).join("\n");
 
     var running = !!(st.service && st.service.running);
-    $("kvClient").innerHTML = '<span class="dot' + (running ? "" : " stopped") + '"></span>豆包连接器 · 本机回环';
+    var clientList = st.clients || [];
+    if(clientList.length){
+      $("kvClient").innerHTML = '<span class="dot' + (running ? "" : " stopped") + '"></span>'
+        + esc(clientList.map(function(c){ return c.label || c.client; }).join(" / "));
+      $("kvClient").title = "按请求头 X-MCP-Client 打标（缺省 unknown）；只用于观测与本地审批归属，不授予权限";
+    } else {
+      $("kvClient").innerHTML = '<span class="dot' + (running ? "" : " stopped") + '"></span>本机回环 · X-MCP-Client 打标';
+      $("kvClient").title = "按请求头 X-MCP-Client 打标（缺省 unknown）";
+    }
+    renderClientSummary(st);
 
     var cv = $("chainVerify");
     cv.textContent = side.chain.label;
@@ -1207,6 +1315,7 @@
     renderService(initial);
     renderCounts(st, initial);
     renderApprovals(st);
+    renderClientFilter(st);
     renderTracesFromState(st, initial);
     renderChart(st, initial);
     renderSide(st);

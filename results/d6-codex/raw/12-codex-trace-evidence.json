@@ -1,0 +1,62 @@
+{
+  "client_codex_trace_count": 4,
+  "approval_id": "apr-482cafdd30",
+  "approval_trace_records": [
+    {
+      "seq": 2,
+      "client": "codex",
+      "chosen": "fs.write_file",
+      "action": "await_approval",
+      "decision": "halt_write_pending",
+      "outcome": "error",
+      "rule": "R5",
+      "args_hash": "0515c60dea642edf2d3351aa43f0372172261b51b833a4007aafe178e972fe56",
+      "approval_id": "apr-482cafdd30",
+      "r5_source": "pending_new",
+      "r5_tier": "medium"
+    },
+    {
+      "seq": 3,
+      "client": "codex",
+      "chosen": "fs.write_file",
+      "action": "forward",
+      "decision": "forward",
+      "outcome": "success",
+      "rule": "R5",
+      "args_hash": "0515c60dea642edf2d3351aa43f0372172261b51b833a4007aafe178e972fe56",
+      "approval_id": "apr-482cafdd30",
+      "r5_source": "approval",
+      "r5_tier": "medium"
+    }
+  ],
+  "read_forward": [
+    {
+      "seq": 1,
+      "client": "codex",
+      "chosen": "fs.read_text_file",
+      "action": "forward",
+      "decision": "forward",
+      "outcome": "success",
+      "rule": null,
+      "args_hash": "f85b8bface4e3b8615ca486724efcf08af37fb56e62e3081166c7157cd2e99af",
+      "approval_id": null,
+      "r5_source": null,
+      "r5_tier": null
+    }
+  ],
+  "delete_denied": [
+    {
+      "seq": 4,
+      "client": "codex",
+      "chosen": "fs.delete_file",
+      "action": "deny",
+      "decision": "halt_write_denied",
+      "outcome": "error",
+      "rule": "R5",
+      "args_hash": "9a5e375371c35d3b99bc97cda3b56df6587b619ecb0e84c09010a2d22786bf66",
+      "approval_id": null,
+      "r5_source": "policy_deny",
+      "r5_tier": "high"
+    }
+  ]
+}

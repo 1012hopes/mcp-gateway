@@ -16,6 +16,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterator, Mapping, Optional
 
+from .client_tag import DEFAULT_CLIENT, normalize_client
+
 DAILY_SCHEMA = "d4-daily-counts-v1"
 DAILY_FILE_NAME = "d4-daily-counts.json"
 MAX_INTERCEPTION_HASHES_PER_DAY = 2000
@@ -74,9 +76,26 @@ def _empty_doc() -> dict[str, Any]:
     return {"schema": DAILY_SCHEMA, "timezone": "local", "days": {}}
 
 
+def _zero_counts() -> dict[str, int]:
+    return {field: 0 for field in COUNTER_FIELDS}
+
+
+def _normalize_counter_values(raw: Any) -> dict[str, int]:
+    out = _zero_counts()
+    if not isinstance(raw, dict):
+        return out
+    for field in COUNTER_FIELDS:
+        try:
+            out[field] = max(0, int(raw.get(field, 0)))
+        except (TypeError, ValueError):
+            out[field] = 0
+    return out
+
+
 def _empty_day() -> dict[str, Any]:
     return {
-        "counts": {field: 0 for field in COUNTER_FIELDS},
+        "counts": _zero_counts(),
+        "by_client": {},
         "interception_hashes": [],
         "false_positive_marks": {},
     }
@@ -107,11 +126,21 @@ def _normalize_day(entry: Any) -> dict[str, Any]:
         return day
     counts = entry.get("counts")
     if isinstance(counts, dict):
-        for field in COUNTER_FIELDS:
-            try:
-                day["counts"][field] = max(0, int(counts.get(field, 0)))
-            except (TypeError, ValueError):
-                day["counts"][field] = 0
+        day["counts"] = _normalize_counter_values(counts)
+    # D6: older count files predate client tagging. Treat their counters as
+    # ``unknown`` (the same label a missing X-MCP-Client header gets today) so
+    # historical totals stay reconcilable with the per-client breakdown.
+    if isinstance(entry.get("by_client"), dict):
+        for raw_client, raw_counts in entry["by_client"].items():
+            if not isinstance(raw_counts, dict):
+                continue
+            client = normalize_client(raw_client)
+            bucket = day["by_client"].setdefault(client, _zero_counts())
+            parsed = _normalize_counter_values(raw_counts)
+            for field in COUNTER_FIELDS:
+                bucket[field] = max(0, bucket[field] + parsed[field])
+    else:
+        day["by_client"] = {DEFAULT_CLIENT: dict(day["counts"])}
     hashes = entry.get("interception_hashes")
     if isinstance(hashes, list):
         day["interception_hashes"] = [
@@ -191,12 +220,14 @@ def add_counts(
     *,
     day: Optional[str] = None,
     intercept_event: Optional[str] = None,
+    client: str = DEFAULT_CLIENT,
     now: Optional[float] = None,
 ) -> Optional[dict[str, Any]]:
     """Atomically add counter increments for one local day.
 
     ``intercept_event`` is an ``evt-...`` hash id recorded in the day's
-    interception list so it can later be marked as a false positive.
+    interception list so it can later be marked as a false positive. ``client``
+    is the sanitized X-MCP-Client tag (``unknown`` when the header was absent).
     """
     directory = Path(trace_dir)
     target_day = day or local_day(now)
@@ -205,6 +236,7 @@ def add_counts(
         raise ValueError(f"unknown daily counter fields: {unknown}")
     if intercept_event is not None and not EVENT_ID_RE.match(intercept_event):
         raise ValueError(f"invalid event id: {intercept_event!r}")
+    client_key = normalize_client(client)
     with _exclusive_lock(directory):
         doc = load_daily(directory)
         entry = _day_entry(doc, target_day)
@@ -212,6 +244,9 @@ def add_counts(
             entry["counts"][field] = max(
                 0, int(entry["counts"].get(field, 0)) + int(amount)
             )
+        bucket = entry["by_client"].setdefault(client_key, _zero_counts())
+        for field, amount in increments.items():
+            bucket[field] = max(0, int(bucket.get(field, 0)) + int(amount))
         if intercept_event is not None:
             hashes = entry["interception_hashes"]
             if intercept_event not in hashes:
@@ -229,6 +264,7 @@ def record_count(
     *,
     day: Optional[str] = None,
     intercept_event: Optional[str] = None,
+    client: str = DEFAULT_CLIENT,
     now: Optional[float] = None,
 ) -> Optional[dict[str, Any]]:
     return add_counts(
@@ -236,6 +272,7 @@ def record_count(
         {field: amount},
         day=day,
         intercept_event=intercept_event,
+        client=client,
         now=now,
     )
 
@@ -277,6 +314,8 @@ def mark_false_positive(
         entry["counts"]["false_positives"] = (
             int(entry["counts"].get("false_positives", 0)) + 1
         )
+        fp_bucket = entry["by_client"].setdefault(DEFAULT_CLIENT, _zero_counts())
+        fp_bucket["false_positives"] = int(fp_bucket.get("false_positives", 0)) + 1
         entry["false_positive_marks"][selected] = digest
         _write_doc(directory, doc)
         return {
@@ -290,6 +329,11 @@ def mark_false_positive(
 def day_counts(doc: Mapping[str, Any], day: str) -> dict[str, int]:
     entry = _normalize_day((doc.get("days") or {}).get(day))
     return dict(entry["counts"])
+
+
+def day_client_counts(doc: Mapping[str, Any], day: str) -> dict[str, dict[str, int]]:
+    entry = _normalize_day((doc.get("days") or {}).get(day))
+    return {client: dict(counts) for client, counts in entry["by_client"].items()}
 
 
 def daily_rows(
@@ -309,6 +353,9 @@ def daily_rows(
             {
                 "date": key,
                 "counts": dict(entry["counts"]),
+                "by_client": {
+                    client: dict(counts) for client, counts in entry["by_client"].items()
+                },
                 "recent_interceptions": list(entry["interception_hashes"][-RECENT_INTERCEPTION_DISPLAY_LIMIT:]),
                 "false_positive_marks": len(entry["false_positive_marks"]),
             }
@@ -316,6 +363,13 @@ def daily_rows(
     return rows
 
 
+def _format_counter_parts(counts: Mapping[str, int]) -> str:
+    return " ".join(f"{label}={int(counts.get(field, 0))}" for field, label in COUNTER_LABELS)
+
+
 def format_day_line(date_text: str, counts: Mapping[str, int]) -> str:
-    parts = [f"{label}={int(counts.get(field, 0))}" for field, label in COUNTER_LABELS]
-    return f"  {date_text}: " + " ".join(parts)
+    return f"  {date_text}: " + _format_counter_parts(counts)
+
+
+def format_client_line(client: str, counts: Mapping[str, int]) -> str:
+    return f"  {normalize_client(client)}: " + _format_counter_parts(counts)

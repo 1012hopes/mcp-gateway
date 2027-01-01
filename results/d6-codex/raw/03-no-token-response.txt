@@ -1,0 +1,2 @@
+HTTP 401
+{"error":"unauthorized","detail":"Missing or invalid bearer token"}

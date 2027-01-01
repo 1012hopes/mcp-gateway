@@ -45,6 +45,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from . import ctl
+from .client_tag import client_label, normalize_client
 from .daily_metrics import COUNTER_FIELDS, daily_rows, load_daily, mark_false_positive
 from .trace.verify import verify_path
 from .write_governance import (
@@ -91,20 +92,20 @@ REASON_R2 = (
     "窗口内重复同类调用且没有带来新信息，判定为无进展循环，判停拦截，避免空转烧预算。"
 )
 REASON_R5_PENDING = (
-    "写操作进入 R5 本机带外审批队列：你批准且豆包原样重发同一参数（哈希一致）后才转发上游；"
+    "写操作进入 R5 本机带外审批队列：你批准且发起客户端原样重发同一参数（哈希一致）后才转发上游；"
     "批准一次一用，过期作废。"
 )
 REASON_R5_DENIED = "写操作被 R5 写治理拒绝，未转发上游，文件未改动。"
 REASON_R5_FORWARD = (
-    "豆包重发的参数哈希与批准凭据一致，放行转发上游，写操作落盘完成，凭据随即作废（一次性）。"
+    "发起客户端重发的参数哈希与批准凭据一致，放行转发上游，写操作落盘完成，凭据随即作废（一次性）。"
 )
 REASON_R5_ALLOW = "低风险写工具按策略直接放行，同时写入审批链 executed 记录。"
 REASON_FORWARD = "只读或低风险操作，未命中拦截规则，正常转发上游 {upstream}。"
 REASON_APPROVED = (
-    "你已批准该写操作，凭据绑定精确参数哈希、一次一用；豆包原样重发且哈希一致才放行执行。"
+    "你已批准该写操作，凭据绑定精确参数哈希、一次一用；发起客户端原样重发且哈希一致才放行执行。"
 )
-REASON_DENIED_LOCAL = "你拒绝了该写操作，网关未转发上游，文件未改动，豆包会收到拒绝回执。"
-REASON_EXPIRED = "审批在有效期内无人处理，编号自动作废；豆包若再发同一写操作会生成新编号重新等你确认。"
+REASON_DENIED_LOCAL = "你拒绝了该写操作，网关未转发上游，文件未改动，发起客户端会收到拒绝回执。"
+REASON_EXPIRED = "审批在有效期内无人处理，编号自动作废；若再发同一写操作会生成新编号重新等你确认。"
 
 APPROVAL_ID_RE = re.compile(r"^apr-[0-9a-f]{6,32}$")
 EVENT_ID_RE = re.compile(r"^evt-[0-9a-f]{12}$")
@@ -406,6 +407,7 @@ def _proxy_row(
     window = rec.get("window_summary") if isinstance(rec.get("window_summary"), dict) else {}
     tier = str(r5.get("tier") or "")
     source = str(r5.get("source") or "")
+    client = normalize_client(rec.get("client") or r5.get("client"))
 
     act = "forward"
     rule_label: Optional[str] = rule
@@ -556,6 +558,8 @@ def _proxy_row(
         "markable": markable and act in {"cache", "block"},
         "marked_fp": marked,
         "approval_id": approval_id or None,
+        "client": client,
+        "client_label": client_label(client),
     }
 
 
@@ -577,6 +581,9 @@ def _chain_row(
     path = str(path_info.get("path") or "")
     decision = str(item["record"].get("decision") or "")
     state = str(item["record"].get("state") or "")
+    client = normalize_client(
+        item["record"].get("client") or ev.get("client")
+    )
     base = {
         "key": f"ch:{name}:{aid}:{item['index']}",
         "source": "chain",
@@ -593,13 +600,15 @@ def _chain_row(
         "markable": False,
         "marked_fp": False,
         "approval_id": aid or None,
+        "client": client,
+        "client_label": client_label(client),
     }
     if name == "approved":
         return {
             **base,
             "act": "approval",
             "act_label": "审批",
-            "desc": f"已批准 {aid}，等待豆包重发",
+            "desc": f"已批准 {aid}，等待原客户端重发",
             "reason": REASON_APPROVED,
             "result": "已批准，未执行（等重发）",
         }
@@ -895,6 +904,18 @@ class ConsoleApp:
                     label = f"{day_obj.day}日"
                 else:
                     label = str(row.get("date"))[-2:]
+                counts_for_client = {
+                    field: _int(counts.get(field), 0) for field in COUNTER_FIELDS
+                }
+                by_client_for_day = {}
+                raw_by_client = row.get("by_client") if isinstance(row.get("by_client"), dict) else {}
+                for raw_client, raw_counts in raw_by_client.items():
+                    if not isinstance(raw_counts, dict):
+                        continue
+                    key_client = normalize_client(raw_client)
+                    by_client_for_day[key_client] = {
+                        field: _int(raw_counts.get(field), 0) for field in COUNTER_FIELDS
+                    }
                 daily_entries.append(
                     {
                         "date": str(row.get("date")),
@@ -904,7 +925,8 @@ class ConsoleApp:
                         "total": total,
                         "forwarded": forwarded,
                         "other": max(0, total - forwarded),
-                        "counts": {field: _int(counts.get(field), 0) for field in COUNTER_FIELDS},
+                        "counts": counts_for_client,
+                        "by_client": by_client_for_day,
                     }
                 )
             today_counts_raw = daily_entries[-1]["counts"] if daily_entries else {
@@ -993,6 +1015,7 @@ class ConsoleApp:
                     facts.append(["替换", f"{_int(summary.get('edits_count'), 0)} 处"])
                 facts.append(["args_hash", _short_hash(str(row.get("args_hash") or ""))])
                 preview = _read_preview(preview_root, aid)
+                client = normalize_client(row.get("client"))
                 pending_payload.append(
                     {
                         "approval_id": aid,
@@ -1011,7 +1034,8 @@ class ConsoleApp:
                         "facts": facts,
                         "why": why,
                         "rationale": str(entry.get("rationale") or ""),
-                        "client": "豆包连接器 · 本机回环",
+                        "client": client,
+                        "client_label": client_label(client),
                         "preview": preview,
                         "preview_available": preview is not None,
                     }
@@ -1198,6 +1222,36 @@ class ConsoleApp:
                 "tiers": tiers,
             }
 
+            # ---- per-client summary (today) ----
+            today_by_client = (
+                dict(daily_entries[-1].get("by_client") or {}) if daily_entries else {}
+            )
+            clients_payload: List[Dict[str, Any]] = []
+            for client_key, client_counts in today_by_client.items():
+                cc = {field: _int(client_counts.get(field), 0) for field in COUNTER_FIELDS}
+                client_blocked = (
+                    cc.get("r2_blocks", 0)
+                    + cc.get("r3_blocks", 0)
+                    + cc.get("secret_blocks", 0)
+                    + cc.get("r5_denied", 0)
+                    + cc.get("r5_delete_denied", 0)
+                )
+                clients_payload.append(
+                    {
+                        "client": client_key,
+                        "label": client_label(client_key),
+                        "counts": cc,
+                        "total": cc.get("total_calls", 0),
+                        "forwarded": cc.get("forwarded", 0),
+                        "cache": cc.get("r1_cache", 0),
+                        "blocked": client_blocked,
+                        "pending": cc.get("r5_pending", 0),
+                        "approved": cc.get("r5_approved", 0),
+                        "denied": cc.get("r5_denied", 0) + cc.get("r5_delete_denied", 0),
+                    }
+                )
+            clients_payload.sort(key=lambda item: (-int(item["total"]), str(item["client"])))
+
             # ---- today block ----
             blocked = (
                 today_counts_raw.get("r2_blocks", 0)
@@ -1215,6 +1269,7 @@ class ConsoleApp:
                 "blocked": blocked,
                 "pending_live": len(pending_payload),
                 "fp": today_counts_raw.get("false_positives", 0),
+                "by_client": today_by_client,
             }
 
             return {
@@ -1223,6 +1278,7 @@ class ConsoleApp:
                 "server_time": _iso_local(now),
                 "service": service,
                 "today": today,
+                "clients": clients_payload,
                 "daily": daily_entries,
                 "governance": governance,
                 "rules": rules,
@@ -1242,10 +1298,11 @@ class ConsoleApp:
 
     def _record_decision_count(self, result: Mapping[str, Any]) -> None:
         try:
+            client = normalize_client(result.get("client"))
             if result.get("action") == "approved":
                 from .daily_metrics import record_count
 
-                record_count(self.trace_dir, "r5_approved")
+                record_count(self.trace_dir, "r5_approved", client=client)
             else:
                 bare = _bare_tool(result.get("tool"))
                 from .daily_metrics import record_count
@@ -1253,6 +1310,7 @@ class ConsoleApp:
                 record_count(
                     self.trace_dir,
                     "r5_delete_denied" if bare in {"delete_file", "delete_directory"} else "r5_denied",
+                    client=client,
                 )
         except Exception:  # noqa: BLE001 - counters must not fail a decision
             pass

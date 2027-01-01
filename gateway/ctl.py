@@ -41,8 +41,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from .client_tag import CLIENT_HEADER as CODEX_HEADER_NAME, DEFAULT_CLIENT, normalize_client
 from .daily_metrics import (
     daily_rows,
+    format_client_line,
     format_day_line,
     mark_false_positive,
     record_count,
@@ -957,6 +959,7 @@ def _r5_live_summary(db_path: Path) -> Optional[Dict[str, Any]]:
             pending.append(
                 {
                     "approval_id": row["approval_id"],
+                    "client": normalize_client(row["client"]) if "client" in row.keys() else DEFAULT_CLIENT,
                     "tool": row["tool"],
                     "tier": row["tier"],
                     "summary_line": format_summary_line(summary),
@@ -1115,8 +1118,9 @@ def render_status(args: argparse.Namespace) -> Tuple[int, str]:
             )
             for item in pending[:8]:
                 lines.append(
-                    "  - {} tool={} tier={} 剩余={}s 摘要: {}".format(
+                    "  - {} client={} tool={} tier={} 剩余={}s 摘要: {}".format(
                         item["approval_id"],
+                        item.get("client", DEFAULT_CLIENT),
                         item["tool"],
                         item["tier"],
                         item["expires_in_s"],
@@ -1138,6 +1142,14 @@ def render_status(args: argparse.Namespace) -> Tuple[int, str]:
     if rows:
         for row in rows:
             lines.append(format_day_line(row["date"], row["counts"]))
+        today_clients = rows[-1].get("by_client") or {}
+        if isinstance(today_clients, dict) and today_clients:
+            lines.append("按客户端（今日；缺省/历史未打标归 unknown）:")
+            for client_key in sorted(
+                today_clients,
+                key=lambda key: (-int((today_clients.get(key) or {}).get("total_calls", 0)), str(key)),
+            ):
+                lines.append(format_client_line(client_key, today_clients.get(client_key) or {}))
         today_events = rows[-1].get("recent_interceptions") or []
         if today_events:
             lines.append(
@@ -1232,8 +1244,9 @@ def _print_pending(payload: Dict[str, Any], as_json: bool = False) -> int:
         print("  (无)")
     for item in pending:
         print(
-            "  {}  tool={} tier={} 创建={} 过期={} 剩余={}s 重发={} expired={}".format(
+            "  {}  client={}  tool={} tier={} 创建={} 过期={} 剩余={}s 重发={} expired={}".format(
                 item["approval_id"],
+                item.get("client", DEFAULT_CLIENT),
                 item["tool"],
                 item["tier"],
                 item["created_at"],
@@ -1245,13 +1258,14 @@ def _print_pending(payload: Dict[str, Any], as_json: bool = False) -> int:
         )
         print(f"    摘要: {item['summary_line'] or '(无)'}")
         print(f"    args_hash: {item['args_hash']}")
-    print(f"已批准待豆包重发 ({len(approved)} 条，一次性凭据):")
+    print(f"已批准待原客户端重发 ({len(approved)} 条，一次性凭据):")
     if not approved:
         print("  (无)")
     for item in approved:
         print(
-            "  {}  tool={} 批准时间={} 有效期至={} 剩余={}s".format(
+            "  {}  client={}  tool={} 批准时间={} 有效期至={} 剩余={}s".format(
                 item["approval_id"],
+                item.get("client", DEFAULT_CLIENT),
                 item["tool"],
                 item["approved_at"],
                 item["approval_expires_at"],
@@ -1283,8 +1297,9 @@ def _decide(args: argparse.Namespace, approve: bool) -> int:
         return 2
     trace_dir = _effective_trace_dir(cfg, args)
     try:
+        decision_client = normalize_client(result.get("client"))
         if result["action"] == "approved":
-            record_count(trace_dir, "r5_approved")
+            record_count(trace_dir, "r5_approved", client=decision_client)
         else:
             bare = str(result.get("tool") or "").split(".")[-1]
             record_count(
@@ -1292,15 +1307,17 @@ def _decide(args: argparse.Namespace, approve: bool) -> int:
                 "r5_delete_denied"
                 if bare in {"delete_file", "delete_directory"}
                 else "r5_denied",
+                client=decision_client,
             )
     except Exception:  # noqa: BLE001 - approvals must not fail on counter write
         pass
     if result["action"] == "approved":
         print(
-            "已批准 {id} (tool={tool}, tier={tier})。批准有效期至 {exp}（{ttl:g}s），"
-            "一次性使用：请让豆包重新发起同一条调用（工具名和参数必须完全一致），"
+            "已批准 {id} (client={client}, tool={tool}, tier={tier})。批准有效期至 {exp}（{ttl:g}s），"
+            "一次性使用：请让发起客户端重新发起同一条调用（工具名和参数必须完全一致），"
             "执行一次后凭据立即失效；改参数或换工具都需要重新审批。".format(
                 id=result["approval_id"],
+                client=normalize_client(result.get("client")),
                 tool=result["tool"],
                 tier=result["tier"],
                 exp=result["approval_expires_at"],
@@ -1309,9 +1326,10 @@ def _decide(args: argparse.Namespace, approve: bool) -> int:
         )
     else:
         print(
-            "已拒绝 {id} (tool={tool}, tier={tier})。拒绝有效期至 {exp}（{ttl:g}s）："
-            "豆包重发同一条调用仍会被拒绝；需要新审批请彻底停止该调用或换新路径。".format(
+            "已拒绝 {id} (client={client}, tool={tool}, tier={tier})。拒绝有效期至 {exp}（{ttl:g}s）："
+            "发起客户端重发同一条调用仍会被拒绝；需要新审批请彻底停止该调用或换新路径。".format(
                 id=result["approval_id"],
+                client=normalize_client(result.get("client")),
                 tool=result["tool"],
                 tier=result["tier"],
                 exp=result["deny_until"],
@@ -1679,6 +1697,103 @@ def cmd_console(args: argparse.Namespace) -> int:
     return run_console(args)
 
 
+# ---------------------------------------------------------------------------
+# D6: client config generator (Codex / Streamable HTTP)
+# ---------------------------------------------------------------------------
+
+CODEX_SERVER_NAME = "mcp_gateway"
+CODEX_ENV_VAR = "MCP_GATEWAY_TOKEN"
+CODEX_CLIENT_NAME = "codex"
+
+
+def _ps_literal(value: str) -> str:
+    """Single-quoted PowerShell literal (escapes embedded single quotes)."""
+    return "'" + str(value).replace("'", "''") + "'"
+
+
+def render_codex_config(
+    *,
+    port: int = DEFAULT_PORT,
+    token_file: str | Path = DEFAULT_TOKEN_FILE,
+) -> Dict[str, Any]:
+    """Render paste-ready Codex config and env commands WITHOUT reading the token.
+
+    The token value is never loaded, printed, or embedded here: both the TOML
+    snippet and the PowerShell commands reference the gitignored token file or
+    the environment variable by name only.
+    """
+    token_path = _resolve(token_file)
+    url = f"http://{PROXY_HOST}:{int(port)}{PROXY_PATH}"
+    snippet = "\n".join(
+        [
+            f"[mcp_servers.{CODEX_SERVER_NAME}]",
+            f'url = "{url}"',
+            f'bearer_token_env_var = "{CODEX_ENV_VAR}"',
+            f'http_headers = {{ "{CODEX_HEADER_NAME}" = "{CODEX_CLIENT_NAME}" }}',
+        ]
+    )
+    ps_path = _ps_literal(str(token_path))
+    session_command = (
+        f"$env:{CODEX_ENV_VAR} = (Get-Content -Raw -LiteralPath {ps_path}).Trim()"
+    )
+    user_command = (
+        f"[Environment]::SetEnvironmentVariable('{CODEX_ENV_VAR}', "
+        f"(Get-Content -Raw -LiteralPath {ps_path}).Trim(), 'User')"
+    )
+    return {
+        "client": CODEX_CLIENT_NAME,
+        "server_name": CODEX_SERVER_NAME,
+        "transport": "streamable-http",
+        "url": url,
+        "env_var": CODEX_ENV_VAR,
+        "header_name": CODEX_HEADER_NAME,
+        "header_value": CODEX_CLIENT_NAME,
+        "token_file": str(token_path),
+        "token_file_exists": token_path.exists(),
+        "snippet": snippet,
+        "powershell_session": session_command,
+        "powershell_user": user_command,
+    }
+
+
+def format_codex_config(info: Mapping[str, Any]) -> str:
+    lines = [
+        "# Codex 配置片段（Streamable HTTP，共用现有本机网关 127.0.0.1）",
+        "# 复制到 ~/.codex/config.toml（Windows: %USERPROFILE%\\.codex\\config.toml）；",
+        "# mcpctl 只打印，不直接修改你的 config.toml；令牌值不写进配置，只经环境变量。",
+        "",
+        info["snippet"],
+        "",
+        "# 在当前 PowerShell 会话设置环境变量（从 gitignored 令牌文件读取，不打印值）:",
+        info["powershell_session"],
+        "",
+        "# 可选：写入当前用户环境变量（新开终端生效；同样不把令牌值写进 config.toml）:",
+        info["powershell_user"],
+        "",
+        "# 自查：四件事 = list_tools 与豆包一致 / 读真实 README / 写被拦批准后重发成功 / 删默认拒绝。",
+        "# 终端里不要 echo $env:MCP_GATEWAY_TOKEN；不要提交 config.toml 或令牌文件。",
+    ]
+    if not info.get("token_file_exists"):
+        lines.append(
+            f"# 注意：令牌文件当前不存在（{info['token_file']}），先运行 mcpctl start 生成后再设置环境变量。"
+        )
+    lines.append(
+        "# 未实测说明：本命令只生成配置；真实 Codex CLI/IDE/桌面端接入需在安装 Codex 后实测，"
+        "当前只在仓库自测中模拟了 HTTP 客户端行为。"
+    )
+    return "\n".join(lines)
+
+
+def cmd_config(args: argparse.Namespace) -> int:
+    target = str(getattr(args, "target", "codex") or "codex").lower()
+    if target != "codex":
+        print(f"不支持的配置目标: {target}（当前仅支持 codex）", file=sys.stderr)
+        return 2
+    info = render_codex_config(port=int(getattr(args, "port", DEFAULT_PORT)), token_file=args.token_file)
+    print(format_codex_config(info))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mcpctl",
@@ -1727,6 +1842,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--no-open", action="store_true", help="不自动打开系统默认浏览器")
     p.set_defaults(func=cmd_console)
+
+    p = sub.add_parser("config", help="生成客户端接入配置片段（不直接修改用户配置，不输出令牌值）")
+    p.add_argument("target", choices=["codex"], help="配置目标客户端（当前仅 codex）")
+    p.set_defaults(func=cmd_config)
 
     p = sub.add_parser("list", help="列出待审批与已批准待重发的写调用")
     p.add_argument("--json", action="store_true")

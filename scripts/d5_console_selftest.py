@@ -733,7 +733,8 @@ def main() -> int:
             and bool(card.get("why"))
             and bool(card.get("args_hash"))
             and card.get("expires_in_s", 0) > 0
-            and card.get("client") == "豆包连接器 · 本机回环",
+            and card.get("client") == "unknown"
+            and card.get("client_label") == "未打标（unknown）",
             f"tool={card.get('tool')} tier={card.get('tier')} why_len={len(card.get('why') or '')} expires_in={card.get('expires_in_s')}",
         )
         fact_labels = [f[0] for f in card.get("facts") or []]

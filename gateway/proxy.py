@@ -46,6 +46,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from mcp.shared.exceptions import MCPError
 from starlette.responses import JSONResponse
 
+from .client_tag import CLIENT_HEADER, DEFAULT_CLIENT, normalize_client
 from .daily_metrics import add_counts as add_daily_counts
 from .daily_metrics import event_id_for
 from .governance import GovernanceConfig, GovernanceEngine
@@ -508,6 +509,7 @@ class ProxyTraceWriter:
         rules_version: str = "observe-only",
         r5: Optional[Mapping[str, Any]] = None,
         event_id: Optional[str] = None,
+        client: str = DEFAULT_CLIENT,
     ) -> TraceRecord:
         seq, prev_hash = self.sink.expected_next()
         if args_hash is None:
@@ -520,6 +522,7 @@ class ProxyTraceWriter:
             "rule": rule,
             "window_summary": dict(window_summary or {}),
             "enforced": bool(enforced),
+            "client": normalize_client(client),
         }
         if event_id is not None:
             extra["event_id"] = event_id
@@ -859,12 +862,14 @@ class ProxyRuntime:
         *,
         event_id: Optional[str] = None,
         intercept: bool = False,
+        client: str = DEFAULT_CLIENT,
     ) -> None:
         try:
             add_daily_counts(
                 self.trace.path.parent,
                 increments,
                 intercept_event=event_id if intercept else None,
+                client=client,
             )
         except Exception:  # noqa: BLE001 - counters are observability, never block calls
             pass
@@ -1036,10 +1041,25 @@ class ProxyRuntime:
         catalog = self.catalog or ProxyCatalog((), ())
         return types.ListToolsResult(tools=[tool.to_mcp() for tool in catalog.tools])
 
+    @staticmethod
+    def _request_client(ctx: Any) -> str:
+        """Read X-MCP-Client from the per-request HTTP metadata; default unknown."""
+        if ctx is None:
+            return DEFAULT_CLIENT
+        try:
+            request = getattr(ctx, "request", None)
+            headers = getattr(request, "headers", None)
+            if headers is None:
+                return DEFAULT_CLIENT
+            return normalize_client(headers.get(CLIENT_HEADER))
+        except Exception:  # noqa: BLE001 - tagging must never break a tool call
+            return DEFAULT_CLIENT
+
     async def handle_call_tool(
         self, ctx: Any, params: types.CallToolRequestParams
     ) -> types.CallToolResult:
         async with self._lock:
+            client = self._request_client(ctx)
             exposed_name = str(params.name)
             arguments = dict(params.arguments or {})
             catalog = self.catalog or ProxyCatalog((), ())
@@ -1050,14 +1070,14 @@ class ProxyRuntime:
             args_hash = call_args_hash(exposed_name, arguments)
             start = time.monotonic()
             if self._trace_broken:
-                self._daily({"total_calls": 1})
+                self._daily({"total_calls": 1}, client=client)
                 return _proxy_error_result(
                     "[gateway] trace is broken; refusing call (fail-closed); "
                     "请停下并告知用户网关轨迹写入失败，不要重试同一调用"
                 )
             next_seq, _next_prev = self.trace.sink.expected_next()
             event_id = event_id_for(self.trace.run_id, next_seq)
-            self._daily({"total_calls": 1})
+            self._daily({"total_calls": 1}, client=client)
             if entry is None:
                 filtered_reasons = {
                     resolve_exposed_name(item.upstream, item.upstream_name): item.reason
@@ -1077,6 +1097,7 @@ class ProxyRuntime:
                 await self._record_or_fail(
                     offered=offered,
                     chosen=exposed_name,
+                    client=client,
                     arguments=arguments,
                     result=result,
                     latency_ms=int(round((time.monotonic() - start) * 1000)),
@@ -1108,6 +1129,7 @@ class ProxyRuntime:
                 await self._record_or_fail(
                     offered=offered,
                     chosen=exposed_name,
+                    client=client,
                     arguments=arguments,
                     result=result,
                     latency_ms=int(round((time.monotonic() - start) * 1000)),
@@ -1125,7 +1147,7 @@ class ProxyRuntime:
                     event_id=event_id,
                 )
                 self._daily(
-                    {"secret_blocks": 1}, event_id=event_id, intercept=True
+                    {"secret_blocks": 1}, event_id=event_id, intercept=True, client=client
                 )
                 return result
 
@@ -1137,6 +1159,7 @@ class ProxyRuntime:
                     offered=offered,
                     start=start,
                     event_id=event_id,
+                    client=client,
                 )
 
             plan = governance.pre_call(exposed_name, args_hash)
@@ -1145,6 +1168,7 @@ class ProxyRuntime:
                 await self._record_or_fail(
                     offered=offered,
                     chosen=exposed_name,
+                    client=client,
                     arguments=arguments,
                     result=result,
                     latency_ms=int(round((time.monotonic() - start) * 1000)),
@@ -1176,7 +1200,9 @@ class ProxyRuntime:
                     increments["r3_blocks"] = 1
                     intercept = True
                 if increments:
-                    self._daily(increments, event_id=event_id, intercept=intercept)
+                    self._daily(
+                        increments, event_id=event_id, intercept=intercept, client=client
+                    )
                 return result
 
             upstream = self._by_name.get(entry.upstream)
@@ -1188,6 +1214,7 @@ class ProxyRuntime:
                 await self._record_or_fail(
                     offered=offered,
                     chosen=exposed_name,
+                    client=client,
                     arguments=arguments,
                     result=result,
                     latency_ms=int(round((time.monotonic() - start) * 1000)),
@@ -1207,7 +1234,7 @@ class ProxyRuntime:
                 )
                 return result
 
-            self._daily({"forwarded": 1})
+            self._daily({"forwarded": 1}, client=client)
             try:
                 result = await upstream.call_tool(entry.upstream_name, arguments)
             except UpstreamFailure as exc:
@@ -1219,7 +1246,7 @@ class ProxyRuntime:
                 entry.upstream_name, arguments, result
             )
             if secret_hidden:
-                self._daily({"secret_filtered": 1})
+                self._daily({"secret_filtered": 1}, client=client)
             result_payload = _tool_result_payload(result)
             plan = governance.finish_forward(
                 plan,
@@ -1232,6 +1259,7 @@ class ProxyRuntime:
             await self._record_or_fail(
                 offered=offered,
                 chosen=exposed_name,
+                client=client,
                 arguments=arguments,
                 result=result,
                 latency_ms=latency_ms,
@@ -1261,6 +1289,7 @@ class ProxyRuntime:
         offered: Sequence[str],
         start: float,
         event_id: str,
+        client: str = DEFAULT_CLIENT,
     ) -> types.CallToolResult:
         """D2.2 R5: write calls go through tiered policy + out-of-band approval.
 
@@ -1275,7 +1304,7 @@ class ProxyRuntime:
         # read identity: approvals bind the exact bytes the user approved.
         args_hash = write_args_digest(exposed_name, arguments)
         decision = r5.evaluate_write(
-            exposed_name, entry.upstream_name, arguments, args_hash
+            exposed_name, entry.upstream_name, arguments, args_hash, client=client
         )
         r5_payload = decision.trace_payload()
         if decision.action in {"await_approval", "deny"}:
@@ -1285,6 +1314,7 @@ class ProxyRuntime:
             await self._record_or_fail(
                 offered=offered,
                 chosen=exposed_name,
+                client=client,
                 arguments=arguments,
                 result=result,
                 latency_ms=int(round((time.monotonic() - start) * 1000)),
@@ -1318,7 +1348,9 @@ class ProxyRuntime:
                         increments["r5_denied"] = 1
                     intercept = True
             if increments:
-                self._daily(increments, event_id=event_id, intercept=intercept)
+                self._daily(
+                    increments, event_id=event_id, intercept=intercept, client=client
+                )
             governance.refresh_status()
             return result
 
@@ -1332,10 +1364,12 @@ class ProxyRuntime:
                 decision,
                 result_payload=_tool_result_payload(result),
                 is_error=True,
+                client=client,
             )
             await self._record_or_fail(
                 offered=offered,
                 chosen=exposed_name,
+                client=client,
                 arguments=arguments,
                 result=result,
                 latency_ms=int(round((time.monotonic() - start) * 1000)),
@@ -1358,7 +1392,7 @@ class ProxyRuntime:
             governance.refresh_status()
             return result
 
-        self._daily({"forwarded": 1})
+        self._daily({"forwarded": 1}, client=client)
         try:
             result = await upstream.call_tool(entry.upstream_name, arguments)
         except UpstreamFailure as exc:
@@ -1370,6 +1404,7 @@ class ProxyRuntime:
             decision,
             result_payload=_tool_result_payload(result),
             is_error=result.is_error,
+            client=client,
         )
         notice = decision.forward_notice()
         if notice:
@@ -1380,6 +1415,7 @@ class ProxyRuntime:
         await self._record_or_fail(
             offered=offered,
             chosen=exposed_name,
+            client=client,
             arguments=arguments,
             result=result,
             latency_ms=latency_ms,
@@ -1426,11 +1462,13 @@ class ProxyRuntime:
         trace_payload: Optional[Mapping[str, Any]] = None,
         r5: Optional[Mapping[str, Any]] = None,
         event_id: Optional[str] = None,
+        client: str = DEFAULT_CLIENT,
     ) -> None:
         try:
             self.trace.record(
                 offered=offered,
                 chosen=chosen,
+                client=client,
                 arguments=arguments,
                 result_payload=(
                     trace_payload

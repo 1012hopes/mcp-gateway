@@ -52,6 +52,7 @@ from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Seque
 
 from mcp import types
 
+from .client_tag import DEFAULT_CLIENT, normalize_client
 from .trace.canonical import digest_of
 from .trace.record import StopCheck, TraceRecord, genesis_hash
 from .trace.verify import verify_path
@@ -696,7 +697,10 @@ class ApprovalChain:
                 state=state,
                 latency_ms=0,
                 prev_hash=prev_hash,
-                _extra={"r5_event": dict(event)},
+                _extra={
+                    "r5_event": dict(event),
+                    "client": normalize_client(event.get("client")),
+                },
             ).seal()
             line = record.to_json_line() + "\n"
             with open(self.path, "a", encoding="utf-8", newline="\n") as handle:
@@ -748,7 +752,8 @@ CREATE TABLE IF NOT EXISTS approvals (
     consumed_at REAL,
     deny_until REAL,
     last_resend_at REAL,
-    resend_count INTEGER NOT NULL DEFAULT 0
+    resend_count INTEGER NOT NULL DEFAULT 0,
+    client TEXT NOT NULL DEFAULT 'unknown'
 );
 CREATE INDEX IF NOT EXISTS idx_approvals_binding
     ON approvals(tool, args_hash, status);
@@ -775,6 +780,13 @@ class ApprovalStore:
         conn = self._connect()
         try:
             conn.executescript(_SCHEMA)
+            # D6: migrate older approval databases in place; historical rows
+            # predate client tagging and belong to the default bucket.
+            columns = {str(row["name"]) for row in conn.execute("PRAGMA table_info(approvals)")}
+            if "client" not in columns:
+                conn.execute(
+                    "ALTER TABLE approvals ADD COLUMN client TEXT NOT NULL DEFAULT 'unknown'"
+                )
         finally:
             conn.close()
 
@@ -902,6 +914,8 @@ class WriteDecision:
         for key in ("content_len", "content_sha256", "path_sha256", "expires_at", "approval_expires_at"):
             if key in self.extra:
                 payload[key] = self.extra[key]
+        if "client" in self.extra:
+            payload["client"] = normalize_client(self.extra["client"])
         return payload
 
     def forward_notice(self) -> str:
@@ -1175,6 +1189,7 @@ class WriteGovernanceEngine:
         decision: str,
         state: str,
         now: float,
+        client: str = DEFAULT_CLIENT,
         extra: Optional[Mapping[str, Any]] = None,
     ) -> Dict[str, Any]:
         payload: Dict[str, Any] = {
@@ -1182,6 +1197,7 @@ class WriteGovernanceEngine:
             "at": _iso(now),
             "at_epoch": round(float(now), 3),
             "approval_id": approval_id,
+            "client": normalize_client(client),
             "tool": exposed_tool,
             "upstream_tool": upstream_tool,
             "tier": tier,
@@ -1221,7 +1237,10 @@ class WriteGovernanceEngine:
         upstream_tool: str,
         arguments: Mapping[str, Any],
         args_hash: str,
+        *,
+        client: str = DEFAULT_CLIENT,
     ) -> WriteDecision:
+        client_key = normalize_client(client)
         now = self._now()
         entry = self.policy.entry_for(upstream_tool)
         tier = entry.tier if entry is not None else "unknown"
@@ -1239,7 +1258,7 @@ class WriteGovernanceEngine:
                 source="off",
                 enforced=False,
                 summary=summary,
-                extra={"exposed_tool": exposed_tool},
+                extra={"exposed_tool": exposed_tool, "client": client_key},
             )
 
         if self.mode == "observe-only":
@@ -1266,7 +1285,7 @@ class WriteGovernanceEngine:
                 would_action=would,
                 summary=summary,
                 reason=f"R5 仅观察：按策略本应 {would}（tier={tier}），observe-only 下未拦截",
-                extra={"exposed_tool": exposed_tool},
+                extra={"exposed_tool": exposed_tool, "client": client_key},
             )
 
         # enforce ---------------------------------------------------------
@@ -1299,6 +1318,7 @@ class WriteGovernanceEngine:
                 decision="halt_write_denied",
                 state="HALTED_DENIED",
                 now=now,
+                client=client_key,
                 extra={"source": "policy_deny"},
             )
             self._record_recent(
@@ -1324,6 +1344,7 @@ class WriteGovernanceEngine:
                 summary=summary,
                 extra={
                     "exposed_tool": exposed_tool,
+                    "client": client_key,
                     **summary_trace_extra(summary),
                 },
             )
@@ -1342,6 +1363,7 @@ class WriteGovernanceEngine:
                 summary=summary,
                 extra={
                     "exposed_tool": exposed_tool,
+                    "client": client_key,
                     **summary_trace_extra(summary),
                 },
             )
@@ -1359,6 +1381,7 @@ class WriteGovernanceEngine:
             summary=summary,
             summary_line=summary_line,
             now=now,
+            client=client_key,
         )
         if decision.approval_id:
             if decision.action == "await_approval":
@@ -1379,7 +1402,9 @@ class WriteGovernanceEngine:
         summary: Mapping[str, Any],
         summary_line: str,
         now: float,
+        client: str = DEFAULT_CLIENT,
     ) -> WriteDecision:
+        client_key = normalize_client(client)
         with self.store.tx() as conn:
             rows = self.store.rows_for_binding(conn, exposed_tool, args_hash)
 
@@ -1421,6 +1446,7 @@ class WriteGovernanceEngine:
                         summary=dict(summary),
                         extra={
                             "exposed_tool": exposed_tool,
+                            "client": client_key,
                             "approved_at": _iso(float(row["decided_at"] or now)),
                             "approval_expires_at": _iso(float(row["approval_expires_at"])),
                             **summary_trace_extra(summary),
@@ -1449,6 +1475,7 @@ class WriteGovernanceEngine:
                         decision="expire_write",
                         state="HALTED_EXPIRED",
                         now=now,
+                        client=normalize_client(row.get("client")),
                         extra={"source": "approval_expired"},
                     )
                     expired_ids.append(row["approval_id"])
@@ -1490,6 +1517,7 @@ class WriteGovernanceEngine:
                         decision="deny_write",
                         state="HALTED_DENIED",
                         now=now,
+                        client=normalize_client(row.get("client")),
                         extra={
                             "source": "local_denied",
                             "attempt": "resend_after_denial",
@@ -1528,6 +1556,7 @@ class WriteGovernanceEngine:
                         summary=dict(summary),
                         extra={
                             "exposed_tool": exposed_tool,
+                            "client": client_key,
                             **summary_trace_extra(summary),
                         },
                     )
@@ -1551,6 +1580,7 @@ class WriteGovernanceEngine:
                         decision="halt_write_pending",
                         state="WAITING_APPROVAL",
                         now=now,
+                        client=normalize_client(row.get("client")),
                         extra={
                             "resent": True,
                             "expires_at": _iso(float(row["expires_at"])),
@@ -1593,6 +1623,7 @@ class WriteGovernanceEngine:
                         summary=dict(summary),
                         extra={
                             "exposed_tool": exposed_tool,
+                            "client": client_key,
                             "expires_at": _iso(float(row["expires_at"])),
                             **summary_trace_extra(summary),
                         },
@@ -1616,6 +1647,7 @@ class WriteGovernanceEngine:
                         decision="expire_write",
                         state="HALTED_EXPIRED",
                         now=now,
+                        client=normalize_client(row.get("client")),
                         extra={"source": "request_expired"},
                     )
                     expired_ids.append(row["approval_id"])
@@ -1671,6 +1703,7 @@ class WriteGovernanceEngine:
                     summary=dict(summary),
                     extra={
                         "exposed_tool": exposed_tool,
+                        "client": client_key,
                         **summary_trace_extra(summary),
                     },
                 )
@@ -1679,8 +1712,8 @@ class WriteGovernanceEngine:
             expires_at = now + self.config.request_ttl_s
             conn.execute(
                 "INSERT INTO approvals (approval_id, tool, upstream_tool, tier, policy_action, "
-                "args_hash, summary_json, status, created_at, expires_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)",
+                "args_hash, summary_json, status, created_at, expires_at, client) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)",
                 (
                     approval_id,
                     exposed_tool,
@@ -1691,6 +1724,7 @@ class WriteGovernanceEngine:
                     json.dumps(dict(summary), ensure_ascii=False, sort_keys=True),
                     now,
                     expires_at,
+                    client_key,
                 ),
             )
             previous_note = ""
@@ -1709,6 +1743,7 @@ class WriteGovernanceEngine:
                 decision="halt_write_pending",
                 state="WAITING_APPROVAL",
                 now=now,
+                client=client_key,
                 extra={
                     "reissued": bool(expired_ids),
                     "previous_expired_ids": ",".join(expired_ids) or None,
@@ -1753,6 +1788,7 @@ class WriteGovernanceEngine:
                 summary=dict(summary),
                 extra={
                     "exposed_tool": exposed_tool,
+                    "client": client_key,
                     "expires_at": _iso(expires_at),
                     **summary_trace_extra(summary),
                 },
@@ -1776,8 +1812,12 @@ class WriteGovernanceEngine:
         *,
         result_payload: Mapping[str, Any],
         is_error: bool,
+        client: Optional[str] = None,
     ) -> None:
         now = self._now()
+        event_client = normalize_client(
+            client if client is not None else decision.extra.get("client", DEFAULT_CLIENT)
+        )
         source = decision.source if decision.source in {"approval", "policy_allow"} else decision.source
         event_extra: Dict[str, Any] = {
             "outcome": "error" if is_error else "success",
@@ -1799,6 +1839,7 @@ class WriteGovernanceEngine:
             decision="execute_write",
             state="RUNNING",
             now=now,
+            client=event_client,
             extra={"source": decision.source, **event_extra},
         )
         self.counters["executed"] += 1
@@ -1812,6 +1853,7 @@ class WriteGovernanceEngine:
                 "args_hash": decision.args_hash,
                 "approval_id": decision.approval_id,
                 "outcome": "error" if is_error else "success",
+                "client": event_client,
             }
         )
         if source:  # keep attribute referenced for readability of source values
@@ -1846,6 +1888,7 @@ class WriteGovernanceEngine:
                     "record": row,
                 }
             if float(row["expires_at"]) <= now:
+                row_client = normalize_client(row.get("client"))
                 conn.execute(
                     "UPDATE approvals SET status = 'expired' WHERE approval_id = ? AND status = 'pending'",
                     (approval_id,),
@@ -1861,6 +1904,7 @@ class WriteGovernanceEngine:
                     decision="expire_write",
                     state="HALTED_EXPIRED",
                     now=now,
+                    client=row_client,
                     extra={"source": "request_expired", "discovered": "local_decide"},
                 )
                 self.counters["expired"] += 1
@@ -1869,10 +1913,11 @@ class WriteGovernanceEngine:
                     "ok": False,
                     "error": (
                         f"{approval_id} 的待审批请求已过期（request_ttl_s={self.config.request_ttl_s}），"
-                        "本次决定未生效；需要让豆包重新发起同一条调用以生成新的审批编号"
+                        "本次决定未生效；需要让发起客户端重新发起同一条调用以生成新的审批编号"
                     ),
                     "record": {**row, "status": "expired"},
                 }
+            row_client = normalize_client(row.get("client"))
             if approve:
                 approval_expires_at = now + self.config.approval_ttl_s
                 conn.execute(
@@ -1891,6 +1936,7 @@ class WriteGovernanceEngine:
                     decision="approve_write",
                     state="WAITING_APPROVAL",
                     now=now,
+                    client=row_client,
                     extra={
                         "source": "local_cli",
                         "approved_by": by,
@@ -1919,6 +1965,7 @@ class WriteGovernanceEngine:
                     "approved_at": _iso(now),
                     "approval_expires_at": _iso(approval_expires_at),
                     "approval_ttl_s": self.config.approval_ttl_s,
+                    "client": row_client,
                 }
             deny_until = now + self.config.denial_ttl_s
             conn.execute(
@@ -1937,6 +1984,7 @@ class WriteGovernanceEngine:
                 decision="deny_write",
                 state="HALTED_DENIED",
                 now=now,
+                client=row_client,
                 extra={
                     "source": "local_cli",
                     "denied_by": by,
@@ -1966,6 +2014,7 @@ class WriteGovernanceEngine:
                 "denied_at": _iso(now),
                 "deny_until": _iso(deny_until),
                 "denial_ttl_s": self.config.denial_ttl_s,
+                "client": row_client,
             }
 
     # -- observability ------------------------------------------------------
@@ -1977,6 +2026,7 @@ class WriteGovernanceEngine:
             pending.append(
                 {
                     "approval_id": row["approval_id"],
+                    "client": normalize_client(row.get("client")),
                     "tool": row["tool"],
                     "tier": row["tier"],
                     "args_hash": row["args_hash"],
@@ -1995,6 +2045,7 @@ class WriteGovernanceEngine:
                 approved_waiting.append(
                     {
                         "approval_id": row["approval_id"],
+                        "client": normalize_client(row.get("client")),
                         "tool": row["tool"],
                         "tier": row["tier"],
                         "args_hash": row["args_hash"],

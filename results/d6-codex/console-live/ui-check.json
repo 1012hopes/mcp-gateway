@@ -1,0 +1,50 @@
+{
+  "step1": {
+    "value": {
+      "title": "MCP Gateway 控制台",
+      "options": [
+        "全部客户端",
+        "Codex (5)",
+        "未打标（unknown） (74)"
+      ],
+      "summary": "未打标（unknown） 共 35 · 转发 12 · 缓存 4 · 拦截 7 · 待批 11 Codex 共 4 · 转发 2 · 缓存 0 · 拦截 1 · 待批 1",
+      "rowCount": 30,
+      "sampleRows": [
+        "12:42:50 拦截 fs.delete_fileCodexR5高风险删除，默认拒绝 31 ms ▾",
+        "12:42:50 转发 fs.write_fileCodexR5批准→执行成功 d6-codex-20270101-124224.txt 94 ms ▾",
+        "12:42:43 审批 fs.write_fileCodexR5已批准 apr-482cafdd30，等待原客户端重发 — ▾",
+        "12:42:43 审批 fs.write_fileCodexR5待审批 apr-482cafdd30 62 ms ▾"
+      ],
+      "pageErrors": null
+    }
+  },
+  "step2": {
+    "value": {
+      "rowCount": 5,
+      "sampleRows": [
+        "12:42:50 拦截 fs.delete_fileCodexR5高风险删除，默认拒绝 31 ms ▾",
+        "12:42:50 转发 fs.write_fileCodexR5批准→执行成功 d6-codex-20270101-124224.txt 94 ms ▾",
+        "12:42:43 审批 fs.write_fileCodexR5已批准 apr-482cafdd30，等待原客户端重发 — ▾",
+        "12:42:43 审批 fs.write_fileCodexR5待审批 apr-482cafdd30 62 ms ▾"
+      ],
+      "badges": [
+        "Codex",
+        "Codex",
+        "Codex",
+        "Codex",
+        "Codex"
+      ]
+    }
+  },
+  "shot": {
+    "path": "E:\\mcp-gateway\\results\\d6-codex\\console-live\\console-clients.png",
+    "bytes": 149955,
+    "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1633,
+      "scale": 1
+    }
+  }
+}

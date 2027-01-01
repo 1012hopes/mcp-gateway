@@ -1,0 +1,18 @@
+# Codex 配置片段（Streamable HTTP，共用现有本机网关 127.0.0.1）
+# 复制到 ~/.codex/config.toml（Windows: %USERPROFILE%\.codex\config.toml）；
+# mcpctl 只打印，不直接修改你的 config.toml；令牌值不写进配置，只经环境变量。
+
+[mcp_servers.mcp_gateway]
+url = "http://127.0.0.1:8765/mcp"
+bearer_token_env_var = "MCP_GATEWAY_TOKEN"
+http_headers = { "X-MCP-Client" = "codex" }
+
+# 在当前 PowerShell 会话设置环境变量（从 gitignored 令牌文件读取，不打印值）:
+$env:MCP_GATEWAY_TOKEN = (Get-Content -Raw -LiteralPath 'E:\mcp-gateway\.d1-probe-token').Trim()
+
+# 可选：写入当前用户环境变量（新开终端生效；同样不把令牌值写进 config.toml）:
+[Environment]::SetEnvironmentVariable('MCP_GATEWAY_TOKEN', (Get-Content -Raw -LiteralPath 'E:\mcp-gateway\.d1-probe-token').Trim(), 'User')
+
+# 自查：四件事 = list_tools 与豆包一致 / 读真实 README / 写被拦批准后重发成功 / 删默认拒绝。
+# 终端里不要 echo $env:MCP_GATEWAY_TOKEN；不要提交 config.toml 或令牌文件。
+# 未实测说明：本命令只生成配置；真实 Codex CLI/IDE/桌面端接入需在安装 Codex 后实测，当前只在仓库自测中模拟了 HTTP 客户端行为。

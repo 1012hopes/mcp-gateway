@@ -1,0 +1,9 @@
+{
+  "http": 200,
+  "ok": true,
+  "action": "approved",
+  "approval_id": "apr-5ff25c9773",
+  "client": "codex",
+  "tool": "fs.write_file",
+  "error": null
+}

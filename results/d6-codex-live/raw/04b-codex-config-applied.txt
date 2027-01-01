@@ -1,0 +1,11 @@
+# ~/.codex/config.toml 实际粘贴的片段（位于 [mcp_servers] 之后，与 [mcp_servers.cua_repl] 之前）
+[mcp_servers.mcp_gateway]
+url = "http://127.0.0.1:8765/mcp"
+bearer_token_env_var = "MCP_GATEWAY_TOKEN"
+http_headers = { "X-MCP-Client" = "codex" }
+# config.toml: sha256 before=bd49f872a837b48777b89d0881aa13cef97ff21b8892fa58bdc0d627aee33f39 len=6336
+# config.toml: sha256 after =05afdc46846b564aea86356189b86a980932a27d44d21bffa60f97429d709b4d len=6484
+# backup: C:\Users\k'k\.codex\config.toml.bak-d6-codex-20270101
+# token value in config.toml: False (checked by reading token file, not stored here)
+# TOML parse check: mcp_servers.mcp_gateway = {"url": "http://127.0.0.1:8765/mcp", "bearer_token_env_var": "MCP_GATEWAY_TOKEN", "http_headers": {"X-MCP-Client": "codex"}}
+# env var: session len=43, User len=43, equals token file: True (value not recorded)

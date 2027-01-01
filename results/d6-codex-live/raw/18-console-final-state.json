@@ -1,0 +1,338 @@
+{
+  "today": {
+    "date": "2027-01-01",
+    "counts": {
+      "total_calls": 51,
+      "forwarded": 19,
+      "r1_cache": 5,
+      "r2_blocks": 0,
+      "r3_blocks": 0,
+      "secret_blocks": 4,
+      "secret_filtered": 0,
+      "r5_pending": 15,
+      "r5_approved": 12,
+      "r5_denied": 3,
+      "r5_delete_denied": 4,
+      "false_positives": 0,
+      "gateway_off": 0
+    },
+    "total": 51,
+    "forwarded": 19,
+    "cache": 5,
+    "blocked": 11,
+    "pending_live": 0,
+    "fp": 0,
+    "by_client": {
+      "unknown": {
+        "total_calls": 35,
+        "forwarded": 12,
+        "r1_cache": 4,
+        "r2_blocks": 0,
+        "r3_blocks": 0,
+        "secret_blocks": 4,
+        "secret_filtered": 0,
+        "r5_pending": 11,
+        "r5_approved": 8,
+        "r5_denied": 3,
+        "r5_delete_denied": 0,
+        "false_positives": 0,
+        "gateway_off": 0
+      },
+      "codex": {
+        "total_calls": 16,
+        "forwarded": 7,
+        "r1_cache": 1,
+        "r2_blocks": 0,
+        "r3_blocks": 0,
+        "secret_blocks": 0,
+        "secret_filtered": 0,
+        "r5_pending": 4,
+        "r5_approved": 4,
+        "r5_denied": 0,
+        "r5_delete_denied": 4,
+        "false_positives": 0,
+        "gateway_off": 0
+      }
+    }
+  },
+  "clients": [
+    {
+      "client": "unknown",
+      "label": "未打标（unknown）",
+      "counts": {
+        "total_calls": 35,
+        "forwarded": 12,
+        "r1_cache": 4,
+        "r2_blocks": 0,
+        "r3_blocks": 0,
+        "secret_blocks": 4,
+        "secret_filtered": 0,
+        "r5_pending": 11,
+        "r5_approved": 8,
+        "r5_denied": 3,
+        "r5_delete_denied": 0,
+        "false_positives": 0,
+        "gateway_off": 0
+      },
+      "total": 35,
+      "forwarded": 12,
+      "cache": 4,
+      "blocked": 7,
+      "pending": 11,
+      "approved": 8,
+      "denied": 3
+    },
+    {
+      "client": "codex",
+      "label": "Codex",
+      "counts": {
+        "total_calls": 16,
+        "forwarded": 7,
+        "r1_cache": 1,
+        "r2_blocks": 0,
+        "r3_blocks": 0,
+        "secret_blocks": 0,
+        "secret_filtered": 0,
+        "r5_pending": 4,
+        "r5_approved": 4,
+        "r5_denied": 0,
+        "r5_delete_denied": 4,
+        "false_positives": 0,
+        "gateway_off": 0
+      },
+      "total": 16,
+      "forwarded": 7,
+      "cache": 1,
+      "blocked": 4,
+      "pending": 4,
+      "approved": 4,
+      "denied": 4
+    }
+  ],
+  "counts": {
+    "total_calls": 51,
+    "forwarded": 19,
+    "r1_cache": 5,
+    "r2_blocks": 0,
+    "r3_blocks": 0,
+    "secret_blocks": 4,
+    "secret_filtered": 0,
+    "r5_pending": 15,
+    "r5_approved": 12,
+    "r5_denied": 3,
+    "r5_delete_denied": 4,
+    "false_positives": 0,
+    "gateway_off": 0
+  },
+  "approvals_counts": {
+    "pending": 0,
+    "approved": 0,
+    "denied": 3,
+    "consumed": 14,
+    "expired": 3,
+    "total": 20
+  },
+  "pending_ids": [],
+  "codex_trace_rows": [
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:16",
+      "source": "trace",
+      "time_label": "13:16:08",
+      "tool": "fs.delete_file",
+      "act": "block",
+      "desc": "高风险删除，默认拒绝",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:15",
+      "source": "trace",
+      "time_label": "13:16:08",
+      "tool": "fs.write_file",
+      "act": "forward",
+      "desc": "批准→执行成功 d6-codex-live-20270101-131541.txt",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "ch:approved:apr-5ff25c9773:62",
+      "source": "chain",
+      "time_label": "13:16:01",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "已批准 apr-5ff25c9773，等待原客户端重发",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:14",
+      "source": "trace",
+      "time_label": "13:16:01",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "待审批 apr-5ff25c9773",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:13",
+      "source": "trace",
+      "time_label": "13:16:01",
+      "tool": "fs.read_text_file",
+      "act": "forward",
+      "desc": "读取成功",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:12",
+      "source": "trace",
+      "time_label": "13:11:23",
+      "tool": "fs.delete_file",
+      "act": "block",
+      "desc": "高风险删除，默认拒绝",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:11",
+      "source": "trace",
+      "time_label": "13:11:23",
+      "tool": "fs.write_file",
+      "act": "forward",
+      "desc": "批准→执行成功 d6-codex-live-20270101-131059.txt",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "ch:approved:apr-f35561bf67:58",
+      "source": "chain",
+      "time_label": "13:11:17",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "已批准 apr-f35561bf67，等待原客户端重发",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:9",
+      "source": "trace",
+      "time_label": "13:11:17",
+      "tool": "fs.read_text_file",
+      "act": "cache",
+      "desc": "重复读取，回填上次结果",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:10",
+      "source": "trace",
+      "time_label": "13:11:17",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "待审批 apr-f35561bf67",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:8",
+      "source": "trace",
+      "time_label": "13:10:40",
+      "tool": "fs.delete_file",
+      "act": "block",
+      "desc": "高风险删除，默认拒绝",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:7",
+      "source": "trace",
+      "time_label": "13:10:40",
+      "tool": "fs.write_file",
+      "act": "forward",
+      "desc": "批准→执行成功 d6-codex-live-20270101-131015.txt",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "ch:approved:apr-4a11987aff:54",
+      "source": "chain",
+      "time_label": "13:10:33",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "已批准 apr-4a11987aff，等待原客户端重发",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:6",
+      "source": "trace",
+      "time_label": "13:10:33",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "待审批 apr-4a11987aff",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:5",
+      "source": "trace",
+      "time_label": "13:10:33",
+      "tool": "fs.read_text_file",
+      "act": "forward",
+      "desc": "读取成功",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:4",
+      "source": "trace",
+      "time_label": "12:42:50",
+      "tool": "fs.delete_file",
+      "act": "block",
+      "desc": "高风险删除，默认拒绝",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:3",
+      "source": "trace",
+      "time_label": "12:42:50",
+      "tool": "fs.write_file",
+      "act": "forward",
+      "desc": "批准→执行成功 d6-codex-20270101-124224.txt",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "ch:approved:apr-482cafdd30:50",
+      "source": "chain",
+      "time_label": "12:42:43",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "已批准 apr-482cafdd30，等待原客户端重发",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:2",
+      "source": "trace",
+      "time_label": "12:42:43",
+      "tool": "fs.write_file",
+      "act": "approval",
+      "desc": "待审批 apr-482cafdd30",
+      "client": "codex",
+      "client_label": "Codex"
+    },
+    {
+      "key": "px:proxy-20270101T043955Z-dde70f68:1",
+      "source": "trace",
+      "time_label": "12:42:43",
+      "tool": "fs.read_text_file",
+      "act": "forward",
+      "desc": "读取成功",
+      "client": "codex",
+      "client_label": "Codex"
+    }
+  ]
+}

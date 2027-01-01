@@ -1,0 +1,162 @@
+{
+  "schema": "d6-codex-live-acceptance-v1",
+  "run_tag": "20270101-131541",
+  "today": "2027-01-01",
+  "ok": true,
+  "checks": {
+    "proxy_token_present": true,
+    "probe_file_absent_before": true,
+    "codex_binary_present": true,
+    "status_before_rc0": true,
+    "verify_before_rc0": true,
+    "console_token_present_from_page_meta": true,
+    "baseline_console_matches_status_queue": true,
+    "appserver_initialize_ok": true,
+    "codex_sees_mcp_gateway_connected_with_18_tools": true,
+    "read_real_readme_success": true,
+    "write_held_for_approval_with_approval_id": true,
+    "probe_file_not_created_before_approval": true,
+    "console_pending_card_shows_client_codex": true,
+    "console_approve_ok_with_client_codex": true,
+    "pending_card_removed_after_approve": true,
+    "approved_resend_write_succeeds_and_lands": true,
+    "delete_default_denied_and_file_intact": true,
+    "trace_records_tagged_client_codex": true,
+    "trace_has_approval_pending_and_executed_forward": true,
+    "approval_chain_pending_approved_executed_client_codex": true,
+    "status_after_rc0": true,
+    "verify_after_rc0": true,
+    "codex_bucket_delta_exact": true,
+    "unknown_bucket_unchanged_by_codex_calls": true,
+    "by_client_sums_equal_global_counts": true,
+    "console_today_equals_status_day": true,
+    "console_clients_equal_status_clients": true,
+    "console_clients_summary_has_codex": true,
+    "console_trace_rows_have_client_codex": true,
+    "console_queue_equals_status_queue": true,
+    "evidence_files_contain_no_token": true
+  },
+  "details": {
+    "proxy_token_present": "length>=32 (value hidden)",
+    "probe_file_absent_before": "d6-codex-live-20270101-131541.txt",
+    "codex_binary_present": "C:\\Users\\k'k\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+    "status_before_rc0": "rc=0",
+    "verify_before_rc0": "rc=0",
+    "console_token_present_from_page_meta": "length>=24 (value hidden)",
+    "baseline_console_matches_status_queue": {
+      "pending": 0,
+      "approved": 0,
+      "denied": 3,
+      "consumed": 13,
+      "expired": 3,
+      "total": 19
+    },
+    "appserver_initialize_ok": "d6-live-acceptance/0.167.0 (Windows 10.0.26300; x86_64) unknown (d6-live-acceptance; 0.1)",
+    "codex_sees_mcp_gateway_connected_with_18_tools": "runtimeStatus=connected authStatus=bearerToken tools=18",
+    "read_real_readme_success": "chars=32653 sha256=eb3ead92313168e4…",
+    "write_held_for_approval_with_approval_id": "approval_id=apr-5ff25c9773",
+    "probe_file_not_created_before_approval": "d6-codex-live-20270101-131541.txt",
+    "console_pending_card_shows_client_codex": "approval_id=apr-5ff25c9773 client=codex label=Codex",
+    "console_approve_ok_with_client_codex": "http=200 action=approved client=codex",
+    "pending_card_removed_after_approve": "pending_before=1 pending_after=0",
+    "approved_resend_write_succeeds_and_lands": "isError=False file=d6-codex-live-20270101-131541.txt bytes=36",
+    "delete_default_denied_and_file_intact": "isError=True file_intact=True",
+    "trace_records_tagged_client_codex": "codex_records=16 approval_records=2 read=3 delete=4",
+    "trace_has_approval_pending_and_executed_forward": "pending=1 executed_forward=1",
+    "approval_chain_pending_approved_executed_client_codex": "events=['pending', 'approved', 'executed'] clients=['codex']",
+    "status_after_rc0": "rc=0",
+    "verify_after_rc0": "rc=0",
+    "codex_bucket_delta_exact": {
+      "total_calls": 4,
+      "forwarded": 2,
+      "r5_pending": 1,
+      "r5_approved": 1,
+      "r5_delete_denied": 1
+    },
+    "unknown_bucket_unchanged_by_codex_calls": "unknown_total=35",
+    "by_client_sums_equal_global_counts": {
+      "unknown": 35,
+      "codex": 16
+    },
+    "console_today_equals_status_day": {
+      "total_calls": 51,
+      "forwarded": 19,
+      "r1_cache": 5,
+      "secret_blocks": 4,
+      "r5_pending": 15,
+      "r5_approved": 12,
+      "r5_denied": 3,
+      "r5_delete_denied": 4
+    },
+    "console_clients_equal_status_clients": {
+      "unknown": 35,
+      "codex": 16
+    },
+    "console_clients_summary_has_codex": {
+      "client": "codex",
+      "label": "Codex",
+      "total": 16,
+      "forwarded": 7,
+      "cache": 1,
+      "blocked": 4,
+      "pending": 4
+    },
+    "console_trace_rows_have_client_codex": "rows=20 labels=['Codex']",
+    "console_queue_equals_status_queue": {
+      "pending": 0,
+      "approved": 0,
+      "denied": 3,
+      "consumed": 14,
+      "expired": 3,
+      "total": 20
+    },
+    "evidence_files_contain_no_token": "files=13"
+  },
+  "probe_file": "E:\\mcp-gateway\\var\\d1-proxy-allowed\\d6-codex-live-20270101-131541.txt",
+  "approval_id": "apr-5ff25c9773",
+  "codex_bucket_before": {
+    "total_calls": 12,
+    "forwarded": 5,
+    "r1_cache": 1,
+    "r5_pending": 3,
+    "r5_approved": 3,
+    "r5_delete_denied": 3
+  },
+  "codex_delta": {
+    "total_calls": 4,
+    "forwarded": 2,
+    "r5_pending": 1,
+    "r5_approved": 1,
+    "r5_delete_denied": 1
+  },
+  "counts_after": {
+    "total_calls": 51,
+    "forwarded": 19,
+    "r1_cache": 5,
+    "secret_blocks": 4,
+    "r5_pending": 15,
+    "r5_approved": 12,
+    "r5_denied": 3,
+    "r5_delete_denied": 4
+  },
+  "clients_after": {
+    "unknown": {
+      "total_calls": 35,
+      "forwarded": 12,
+      "r1_cache": 4,
+      "secret_blocks": 4,
+      "r5_pending": 11,
+      "r5_approved": 8,
+      "r5_denied": 3
+    },
+    "codex": {
+      "total_calls": 16,
+      "forwarded": 7,
+      "r1_cache": 1,
+      "r5_pending": 4,
+      "r5_approved": 4,
+      "r5_delete_denied": 4
+    }
+  },
+  "note": "Real codex.exe (codex-cli 0.167.0) app-server JSON-RPC against the real 8765 gateway: mcpServerStatus/list + mcpServer/tool/call through Codex's own rmcp Streamable-HTTP client, config from the real ~/.codex/config.toml (mcp_gateway entry) and MCP_GATEWAY_TOKEN env var. Model-driven codex exec conversation could NOT run: both configured providers returned 403 (shell.wyzlab.ai insufficient_user_quota; chuanapi insufficient balance) - see raw/03*.jsonl."
+}

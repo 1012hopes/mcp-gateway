@@ -1,0 +1,41 @@
+{
+  "approval_id": "apr-5ff25c9773",
+  "events": [
+    "pending",
+    "approved",
+    "executed"
+  ],
+  "all_client_codex": true,
+  "records": [
+    {
+      "seq": 62,
+      "client": "codex",
+      "event": "pending",
+      "approval_id": "apr-5ff25c9773",
+      "tool": "fs.write_file",
+      "tier": "medium",
+      "outcome": null,
+      "event_client": "codex"
+    },
+    {
+      "seq": 63,
+      "client": "codex",
+      "event": "approved",
+      "approval_id": "apr-5ff25c9773",
+      "tool": "fs.write_file",
+      "tier": "medium",
+      "outcome": null,
+      "event_client": "codex"
+    },
+    {
+      "seq": 64,
+      "client": "codex",
+      "event": "executed",
+      "approval_id": "apr-5ff25c9773",
+      "tool": "fs.write_file",
+      "tier": "medium",
+      "outcome": "success",
+      "event_client": "codex"
+    }
+  ]
+}

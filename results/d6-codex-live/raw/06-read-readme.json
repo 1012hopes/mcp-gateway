@@ -1,0 +1,12 @@
+{
+  "method": "mcpServer/tool/call",
+  "server": "mcp_gateway",
+  "tool": "fs.read_text_file",
+  "path": "E:\\mcp-gateway\\README.md",
+  "isError": false,
+  "returned_chars": 32654,
+  "returned_sha256": "eb3ead92313168e40accaa2bdb2dcabad4e99d0db6debacd8eaee713f7a2eba3",
+  "file_sha256": "eb3ead92313168e40accaa2bdb2dcabad4e99d0db6debacd8eaee713f7a2eba3",
+  "first_line": "# mcp-gateway",
+  "content_matches_file": true
+}

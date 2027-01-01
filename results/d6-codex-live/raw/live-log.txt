@@ -1,0 +1,35 @@
+run_tag=20270101-131541 today=2027-01-01
+probe_file=E:\mcp-gateway\var\d1-proxy-allowed\d6-codex-live-20270101-131541.txt
+PASS proxy_token_present | length>=32 (value hidden)
+PASS probe_file_absent_before | d6-codex-live-20270101-131541.txt
+PASS codex_binary_present | C:\Users\k'k\AppData\Roaming\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe
+PASS status_before_rc0 | rc=0
+PASS verify_before_rc0 | rc=0
+baseline codex bucket: {"total_calls": 12, "forwarded": 5, "r1_cache": 1, "r5_pending": 3, "r5_approved": 3, "r5_delete_denied": 3}
+PASS console_token_present_from_page_meta | length>=24 (value hidden)
+PASS baseline_console_matches_status_queue | {'pending': 0, 'approved': 0, 'denied': 3, 'consumed': 13, 'expired': 3, 'total': 19}
+PASS appserver_initialize_ok | d6-live-acceptance/0.167.0 (Windows 10.0.26300; x86_64) unknown (d6-live-acceptance; 0.1)
+codex app-server thread: 01a2cfac-f119-78f2-9111-ddaf8be43183
+PASS codex_sees_mcp_gateway_connected_with_18_tools | runtimeStatus=connected authStatus=bearerToken tools=18
+PASS read_real_readme_success | chars=32653 sha256=eb3ead92313168e4…
+PASS write_held_for_approval_with_approval_id | approval_id=apr-5ff25c9773
+PASS probe_file_not_created_before_approval | d6-codex-live-20270101-131541.txt
+PASS console_pending_card_shows_client_codex | approval_id=apr-5ff25c9773 client=codex label=Codex
+PASS console_approve_ok_with_client_codex | http=200 action=approved client=codex
+PASS pending_card_removed_after_approve | pending_before=1 pending_after=0
+PASS approved_resend_write_succeeds_and_lands | isError=False file=d6-codex-live-20270101-131541.txt bytes=36
+PASS delete_default_denied_and_file_intact | isError=True file_intact=True
+PASS trace_records_tagged_client_codex | codex_records=16 approval_records=2 read=3 delete=4
+PASS trace_has_approval_pending_and_executed_forward | pending=1 executed_forward=1
+PASS approval_chain_pending_approved_executed_client_codex | events=['pending', 'approved', 'executed'] clients=['codex']
+PASS status_after_rc0 | rc=0
+PASS verify_after_rc0 | rc=0
+PASS codex_bucket_delta_exact | {'total_calls': 4, 'forwarded': 2, 'r5_pending': 1, 'r5_approved': 1, 'r5_delete_denied': 1}
+PASS unknown_bucket_unchanged_by_codex_calls | unknown_total=35
+PASS by_client_sums_equal_global_counts | {'unknown': 35, 'codex': 16}
+PASS console_today_equals_status_day | {'total_calls': 51, 'forwarded': 19, 'r1_cache': 5, 'secret_blocks': 4, 'r5_pending': 15, 'r5_approved': 12, 'r5_denied': 3, 'r5_delete_denied': 4}
+PASS console_clients_equal_status_clients | {'unknown': 35, 'codex': 16}
+PASS console_clients_summary_has_codex | {'client': 'codex', 'label': 'Codex', 'total': 16, 'forwarded': 7, 'cache': 1, 'blocked': 4, 'pending': 4}
+PASS console_trace_rows_have_client_codex | rows=20 labels=['Codex']
+PASS console_queue_equals_status_queue | {'pending': 0, 'approved': 0, 'denied': 3, 'consumed': 14, 'expired': 3, 'total': 20}
+PASS evidence_files_contain_no_token | files=13

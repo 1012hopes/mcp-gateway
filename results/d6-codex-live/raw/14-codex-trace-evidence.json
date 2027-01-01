@@ -1,0 +1,88 @@
+{
+  "client_codex_trace_count": 16,
+  "approval_id": "apr-5ff25c9773",
+  "approval_trace_records": [
+    {
+      "seq": 14,
+      "client": "codex",
+      "chosen": "fs.write_file",
+      "action": "await_approval",
+      "decision": "halt_write_pending",
+      "outcome": "error",
+      "rule": "R5",
+      "args_hash": "5c32bd7cafd8714f91e97c2b66be7c46b2e7591dc437ce5233a46808665afdb5",
+      "approval_id": "apr-5ff25c9773",
+      "r5_source": "pending_new",
+      "r5_tier": "medium"
+    },
+    {
+      "seq": 15,
+      "client": "codex",
+      "chosen": "fs.write_file",
+      "action": "forward",
+      "decision": "forward",
+      "outcome": "success",
+      "rule": "R5",
+      "args_hash": "5c32bd7cafd8714f91e97c2b66be7c46b2e7591dc437ce5233a46808665afdb5",
+      "approval_id": "apr-5ff25c9773",
+      "r5_source": "approval",
+      "r5_tier": "medium"
+    }
+  ],
+  "read_forward": [
+    {
+      "seq": 5,
+      "client": "codex",
+      "chosen": "fs.read_text_file",
+      "action": "forward",
+      "decision": "forward",
+      "outcome": "success",
+      "rule": null,
+      "args_hash": "f85b8bface4e3b8615ca486724efcf08af37fb56e62e3081166c7157cd2e99af",
+      "approval_id": null,
+      "r5_source": null,
+      "r5_tier": null
+    },
+    {
+      "seq": 13,
+      "client": "codex",
+      "chosen": "fs.read_text_file",
+      "action": "forward",
+      "decision": "forward",
+      "outcome": "success",
+      "rule": null,
+      "args_hash": "f85b8bface4e3b8615ca486724efcf08af37fb56e62e3081166c7157cd2e99af",
+      "approval_id": null,
+      "r5_source": null,
+      "r5_tier": null
+    }
+  ],
+  "delete_denied": [
+    {
+      "seq": 12,
+      "client": "codex",
+      "chosen": "fs.delete_file",
+      "action": "deny",
+      "decision": "halt_write_denied",
+      "outcome": "error",
+      "rule": "R5",
+      "args_hash": "9dabec011ba3f0b97c2db5851ab9909b43179df78d89398b00a4de693733e5ef",
+      "approval_id": null,
+      "r5_source": "policy_deny",
+      "r5_tier": "high"
+    },
+    {
+      "seq": 16,
+      "client": "codex",
+      "chosen": "fs.delete_file",
+      "action": "deny",
+      "decision": "halt_write_denied",
+      "outcome": "error",
+      "rule": "R5",
+      "args_hash": "c2f6361ce11e44e9becfbf1d8009570ee02446866955e9f3fb0204b0e1b220e7",
+      "approval_id": null,
+      "r5_source": "policy_deny",
+      "r5_tier": "high"
+    }
+  ]
+}

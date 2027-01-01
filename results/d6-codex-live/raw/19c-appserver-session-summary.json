@@ -1,0 +1,93 @@
+{
+  "codex_binary": "C:\\Users\\k'k\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+  "thread_id": "01a2cfac-f119-78f2-9111-ddaf8be43183",
+  "transcript": [
+    {
+      "dir": "in",
+      "method": "initialize",
+      "result_keys": [
+        "codexHome",
+        "platformFamily",
+        "platformOs",
+        "userAgent"
+      ]
+    },
+    {
+      "dir": "out",
+      "type": "notification",
+      "method": "initialized"
+    },
+    {
+      "dir": "in",
+      "method": "thread/start",
+      "result_keys": [
+        "activePermissionProfile",
+        "approvalPolicy",
+        "approvalsReviewer",
+        "cwd",
+        "disabledPluginIds",
+        "instructionSources",
+        "model",
+        "modelProvider",
+        "multiAgentMode",
+        "reasoningEffort",
+        "runtimeWorkspaceRoots",
+        "sandbox",
+        "serviceTier",
+        "thread"
+      ]
+    },
+    {
+      "dir": "in",
+      "method": "mcpServerStatus/list",
+      "result_keys": [
+        "data",
+        "nextCursor"
+      ]
+    },
+    {
+      "dir": "in",
+      "method": "mcpServer/tool/call",
+      "result_keys": [
+        "content",
+        "isError",
+        "structuredContent"
+      ]
+    },
+    {
+      "dir": "in",
+      "method": "mcpServer/tool/call",
+      "result_keys": [
+        "content",
+        "isError"
+      ]
+    },
+    {
+      "dir": "in",
+      "method": "mcpServer/tool/call",
+      "result_keys": [
+        "content",
+        "isError",
+        "structuredContent"
+      ]
+    },
+    {
+      "dir": "in",
+      "method": "mcpServer/tool/call",
+      "result_keys": [
+        "content",
+        "isError"
+      ]
+    }
+  ],
+  "server_requests": [],
+  "notification_count": 18,
+  "stderr_tail": [
+    "\u001b[2m2027-01-01T05:15:47.287426Z\u001b[0m \u001b[31mERROR\u001b[0m \u001b[2mcodex_app_server\u001b[0m\u001b[2m:\u001b[0m Codex is ignoring 3 unrecognized configuration settings. Check for typos or deprecated settings.",
+    "  user (C:\\Users\\k'k\\.codex\\config.toml): `disable_response_storage` is ignored.",
+    "  user (C:\\Users\\k'k\\.codex\\config.toml): `features.child_agents_md` is ignored.",
+    "  user (C:\\Users\\k'k\\.codex\\config.toml): `mcp_servers.pencil.type` is ignored.",
+    "\u001b[2m2027-01-01T05:15:52.365735Z\u001b[0m \u001b[31mERROR\u001b[0m \u001b[2mrmcp::transport::worker\u001b[0m\u001b[2m:\u001b[0m worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer resource_metadata=\\\"https://mcp.higgsfield.ai/.well-known/oauth-protected-resource/mcp\\\", scope=\\\"openid email offline_access\\\"\" })",
+    "\u001b[2m2027-01-01T05:15:55.584696Z\u001b[0m \u001b[31mERROR\u001b[0m \u001b[2mrmcp::transport::worker\u001b[0m\u001b[2m:\u001b[0m worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: \"Bearer resource_metadata=\\\"https://mcp.higgsfield.ai/.well-known/oauth-protected-resource/mcp\\\", scope=\\\"openid email offline_access\\\"\" })"
+  ]
+}

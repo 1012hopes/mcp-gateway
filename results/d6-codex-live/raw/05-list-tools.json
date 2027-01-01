@@ -1,0 +1,103 @@
+{
+  "method": "mcpServerStatus/list",
+  "thread_id": "01a2cfac-f119-78f2-9111-ddaf8be43183",
+  "mcp_gateway": {
+    "runtimeStatus": "connected",
+    "authStatus": "bearerToken",
+    "httpOrigin": "http://127.0.0.1:8765",
+    "serverInfo": {
+      "name": "mcp-gateway-d1-proxy",
+      "title": null,
+      "version": "0.11.0",
+      "description": null,
+      "icons": null,
+      "websiteUrl": null
+    },
+    "toolCount": 18,
+    "tools": [
+      "fs.append_file",
+      "fs.copy_file",
+      "fs.create_directory",
+      "fs.delete_directory",
+      "fs.delete_file",
+      "fs.directory_tree",
+      "fs.edit_file",
+      "fs.get_file_info",
+      "fs.list_allowed_directories",
+      "fs.list_directory",
+      "fs.list_directory_with_sizes",
+      "fs.move_file",
+      "fs.read_file",
+      "fs.read_media_file",
+      "fs.read_multiple_files",
+      "fs.read_text_file",
+      "fs.search_files",
+      "fs.write_file"
+    ]
+  },
+  "expected_tools": [
+    "fs.append_file",
+    "fs.copy_file",
+    "fs.create_directory",
+    "fs.delete_directory",
+    "fs.delete_file",
+    "fs.directory_tree",
+    "fs.edit_file",
+    "fs.get_file_info",
+    "fs.list_allowed_directories",
+    "fs.list_directory",
+    "fs.list_directory_with_sizes",
+    "fs.move_file",
+    "fs.read_file",
+    "fs.read_media_file",
+    "fs.read_multiple_files",
+    "fs.read_text_file",
+    "fs.search_files",
+    "fs.write_file"
+  ],
+  "tools_match_expected_catalogue": true,
+  "other_servers": [
+    {
+      "name": "cua_repl",
+      "runtimeStatus": "disabled",
+      "authStatus": "unsupported",
+      "toolCount": 0
+    },
+    {
+      "name": "github",
+      "runtimeStatus": "connected",
+      "authStatus": "oAuth",
+      "toolCount": 47
+    },
+    {
+      "name": "higgsfield",
+      "runtimeStatus": "authenticationRequired",
+      "authStatus": "notLoggedIn",
+      "toolCount": 0
+    },
+    {
+      "name": "mcp_gateway",
+      "runtimeStatus": "connected",
+      "authStatus": "bearerToken",
+      "toolCount": 18
+    },
+    {
+      "name": "node_repl",
+      "runtimeStatus": "failed",
+      "authStatus": "unsupported",
+      "toolCount": 0
+    },
+    {
+      "name": "pencil",
+      "runtimeStatus": "connected",
+      "authStatus": "unsupported",
+      "toolCount": 15
+    },
+    {
+      "name": "uam_unreal",
+      "runtimeStatus": "failed",
+      "authStatus": "unsupported",
+      "toolCount": 0
+    }
+  ]
+}

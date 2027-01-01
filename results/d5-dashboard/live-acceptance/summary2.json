@@ -1,0 +1,261 @@
+{
+  "approval_id": "apr-2fe91491f4",
+  "path": "E:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-20270101-114630.txt",
+  "content_len": 55,
+  "overlayDetectedMs": 65,
+  "shots": [
+    {
+      "at": 0,
+      "actualMs": 0,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0000 shear=0.0000 tx=0.0 ty=0.0",
+        "confirmOp": 0,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 110,
+      "actualMs": 125,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0000 shear=0.0000 tx=0.0 ty=0.0",
+        "confirmOp": 0.926645,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 220,
+      "actualMs": 234,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0000 shear=0.0000 tx=0.0 ty=0.0",
+        "confirmOp": 1,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 280,
+      "actualMs": 332,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 183,
+        "y": 267,
+        "w": 734,
+        "h": 261,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0022 shear=0.0012 tx=0.3 ty=-1.0",
+        "confirmOp": 1,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 340,
+      "actualMs": 421,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 180,
+        "y": 256,
+        "w": 746,
+        "h": 271,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0158 shear=0.0096 tx=3.1 ty=-7.2",
+        "confirmOp": 1,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 400,
+      "actualMs": 523,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 205,
+        "y": 246,
+        "w": 747,
+        "h": 281,
+        "boxH": 260,
+        "opacity": 0.995396,
+        "transform": "scale=1.0116 shear=0.0249 tx=28.3 ty=-12.2",
+        "confirmOp": 0.354501,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 460,
+      "actualMs": 626,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 252,
+        "y": 235,
+        "w": 742,
+        "h": 108,
+        "boxH": 87,
+        "opacity": 0.889474,
+        "transform": "scale=1.0097 shear=0.0280 tx=72.6 ty=-15.2",
+        "confirmOp": 0,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 520,
+      "actualMs": 713,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 352,
+        "y": 223,
+        "w": 736,
+        "h": 41,
+        "boxH": 16,
+        "opacity": 0.549892,
+        "transform": "scale=1.0054 shear=0.0348 tx=170.0 ty=-21.8",
+        "confirmOp": 0,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 580,
+      "actualMs": 783,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 496,
+        "y": 209,
+        "w": 731,
+        "h": 36,
+        "boxH": 3,
+        "opacity": 0.500869,
+        "transform": "scale=0.9990 shear=0.0447 tx=312.0 ty=-31.5",
+        "confirmOp": 0,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 640,
+      "actualMs": 829,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 670,
+        "y": 193,
+        "w": 726,
+        "h": 43,
+        "boxH": 2,
+        "opacity": 0.371756,
+        "transform": "scale=0.9913 shear=0.0563 tx=483.1 ty=-43.1",
+        "confirmOp": 0,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 700,
+      "actualMs": 910,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 983,
+        "y": 165,
+        "w": 715,
+        "h": 56,
+        "boxH": 0,
+        "opacity": 0,
+        "transform": "scale=0.9770 shear=0.0769 tx=790.6 ty=-64.0",
+        "confirmOp": 0,
+        "cards": 1,
+        "rows": 0
+      }
+    },
+    {
+      "at": 780,
+      "actualMs": 975,
+      "probe": {
+        "exists": false,
+        "cards": 0,
+        "boxH": 66,
+        "empty": "暂无待审批，写操作会出现在这里。"
+      }
+    },
+    {
+      "at": 880,
+      "actualMs": 1044,
+      "probe": {
+        "exists": false,
+        "cards": 0,
+        "boxH": 66,
+        "empty": "暂无待审批，写操作会出现在这里。"
+      }
+    }
+  ],
+  "dom_after": {
+    "cards": 0,
+    "leaving": 0,
+    "boxH": 66,
+    "empty": "暂无待审批，写操作会出现在这里。",
+    "kpi": [
+      "30",
+      "9",
+      "4",
+      "7",
+      "1",
+      "0"
+    ],
+    "toast": "已批准，回豆包重发同一条才执行",
+    "rows": []
+  },
+  "dom_final": {
+    "cards": 0,
+    "empty": "暂无待审批，写操作会出现在这里。",
+    "kpi": [
+      "31",
+      "10",
+      "4",
+      "7",
+      "0",
+      "0"
+    ],
+    "traceText": "#7 拦截 fs.write_fileR5已拒绝，重发仍被拒 78 ms ▾ #6 转发 fs.write_fileR5批准→执行成功 d5-console-a.txt 94 ms ▾ #5 审批 fs.write_fileR5待审批 apr-94e857ae36 78 ms ▾ #4 审批 fs.write_fileR5待审批 apr-a1f96a2297 62 ms ▾ #3 拦截 fs.read_text_file密钥密钥文件，拒绝读取 16 ms ▾ #2 缓存 fs.read_text_fileR1重复读取，回填上次结果 31 ms ▾ #1 转发 fs.read_text_file读取成功 203 ms ▾ 11:46:55 审批 fs.write_fileR5已批准 apr-2fe91491f4，"
+  },
+  "resend": {
+    "is_error": false,
+    "text": "Successfully wrote to E:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-20270101-114630.txt\n[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-2fe91491f4 | tool=fs.write_file | approved_at=2027-01-01T11:46:55+08:00 | approval_expires_at=2027-01-01T11:48:55+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。"
+  },
+  "file_exists": true,
+  "content_matches": true
+}

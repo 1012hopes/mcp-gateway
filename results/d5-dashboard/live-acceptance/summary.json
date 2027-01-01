@@ -1,0 +1,278 @@
+{
+  "approval_id": "apr-355d183cb4",
+  "path": "E:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-20270101-114514.txt",
+  "content_len": 55,
+  "overlayDetectedMs": 87,
+  "shots": [
+    {
+      "at": 0,
+      "actualMs": 0,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "top": 269,
+        "left": 184,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "confirm": true,
+        "confirmOp": 0,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:37 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 110,
+      "actualMs": 121,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "top": 269,
+        "left": 184,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "confirm": true,
+        "confirmOp": 0.829785,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 220,
+      "actualMs": 231,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "top": 269,
+        "left": 184,
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "confirm": true,
+        "confirmOp": 0.995102,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 290,
+      "actualMs": 291,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "top": 269,
+        "left": 184,
+        "opacity": 1,
+        "transform": "matrix(1.00048, 0.000260167, -0.000260167, 1.00048, 0.0595975, -0.208591)",
+        "confirm": true,
+        "confirmOp": 1,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 350,
+      "actualMs": 362,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 182,
+        "y": 264,
+        "w": 737,
+        "h": 264,
+        "top": 264,
+        "left": 182,
+        "opacity": 1,
+        "transform": "matrix(1.00602, 0.00330816, -0.00330816, 1.00602, 0.753632, -2.63771)",
+        "confirm": true,
+        "confirmOp": 1,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 410,
+      "actualMs": 431,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 180,
+        "y": 256,
+        "w": 746,
+        "h": 271,
+        "top": 256,
+        "left": 180,
+        "opacity": 1,
+        "transform": "matrix(1.01576, 0.00962403, -0.00962403, 1.01576, 3.14246, -7.23801)",
+        "confirm": true,
+        "confirmOp": 1,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 470,
+      "actualMs": 500,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 200,
+        "y": 247,
+        "w": 747,
+        "h": 280,
+        "top": 247,
+        "left": 200,
+        "opacity": 1,
+        "transform": "matrix(1.01208, 0.0233486, -0.0233486, 1.01208, 23.9087, -11.5643)",
+        "confirm": true,
+        "confirmOp": 0.812151,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 530,
+      "actualMs": 567,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 213,
+        "y": 245,
+        "w": 747,
+        "h": 282,
+        "top": 245,
+        "left": 213,
+        "opacity": 0.97841,
+        "transform": "matrix(1.01125, 0.025448, -0.025448, 1.01125, 36.244, -12.6967)",
+        "confirm": true,
+        "confirmOp": 0.115168,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 590,
+      "actualMs": 657,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 267,
+        "y": 233,
+        "w": 740,
+        "h": 85,
+        "top": 233,
+        "left": 267,
+        "opacity": 0.849729,
+        "transform": "matrix(1.00904, 0.0290045, -0.0290045, 1.00904, 86.7937, -16.1348)",
+        "confirm": true,
+        "confirmOp": 0,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 660,
+      "actualMs": 732,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 381,
+        "y": 220,
+        "w": 735,
+        "h": 38,
+        "top": 220,
+        "left": 381,
+        "opacity": 0.546501,
+        "transform": "matrix(1.00409, 0.0368349, -0.0368349, 1.00409, 198.876, -23.7578)",
+        "confirm": true,
+        "confirmOp": 0,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    },
+    {
+      "at": 760,
+      "actualMs": 799,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 546,
+        "y": 205,
+        "w": 730,
+        "h": 37,
+        "top": 205,
+        "left": 546,
+        "opacity": 0.469729,
+        "transform": "matrix(0.996808, 0.0480478, -0.0480478, 0.996808, 361.325, -34.8064)",
+        "confirm": true,
+        "confirmOp": 0,
+        "cards": 1,
+        "empty": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:36 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容"
+      }
+    }
+  ],
+  "dom_before": {
+    "cls": "approval enter",
+    "x": 184,
+    "y": 269,
+    "w": 732,
+    "h": 260,
+    "confirm": false,
+    "html": "fs.write_file\n中风险 · 需确认\napr-355d183cb4\n4:37 后过期\n豆包连接器 · 本机回环发起 · 新建/覆盖写文件会改动磁盘内容，确认内容无误再放行\nE:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-20270101-114514.txt\n发起时间 11:45:16\n内容长度 55 字节\ncontent_sha256 2043527e…8854\nargs_hash 400721c3…fc54\nD5 live"
+  },
+  "dom_after": {
+    "cards": 0,
+    "leaving": 0,
+    "empty": "暂无待审批，写操作会出现在这里。",
+    "kpi": [
+      "28",
+      "8",
+      "4",
+      "7",
+      "0",
+      "0"
+    ],
+    "toast": "已批准，回豆包重发同一条才执行",
+    "top": []
+  },
+  "dom_final": {
+    "cards": 0,
+    "empty": "暂无待审批，写操作会出现在这里。",
+    "kpi": [
+      "29",
+      "9",
+      "4",
+      "7",
+      "0",
+      "0"
+    ],
+    "rule": [
+      "4",
+      "0",
+      "0",
+      "0",
+      "4"
+    ],
+    "top": []
+  },
+  "resend": {
+    "is_error": false,
+    "text": "Successfully wrote to E:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-20270101-114514.txt\n[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-355d183cb4 | tool=fs.write_file | approved_at=2027-01-01T11:45:40+08:00 | approval_expires_at=2027-01-01T11:47:40+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。"
+  },
+  "file_exists": true,
+  "content_matches": true
+}

@@ -377,6 +377,7 @@ def _proxy_row(
     meta: Mapping[str, Any],
     *,
     observed_epoch: Optional[float],
+    history_epoch: Optional[float] = None,
     approval_paths: Mapping[str, Mapping[str, Any]],
     interception_events: set,
     fp_marked: set,
@@ -523,9 +524,15 @@ def _proxy_row(
     event_id = rec.get("event_id") if isinstance(rec.get("event_id"), str) else None
     markable = bool(event_id and event_id in interception_events)
     marked = bool(event_id and event_id in fp_marked)
-    sort_epoch = observed_epoch if observed_epoch is not None else (
-        float(meta["mtime"]) + (meta["seq"] % 100000) * 1e-6
-    )
+    if observed_epoch is not None:
+        sort_epoch = observed_epoch
+    elif history_epoch is not None:
+        # Rows that predate the console keep the ordering they had when the
+        # console first saw them; later appends update the shared file mtime
+        # and must not float old "#seq" rows above newly observed calls.
+        sort_epoch = history_epoch
+    else:
+        sort_epoch = float(meta["mtime"]) + (meta["seq"] % 100000) * 1e-6
     time_label = _fmt_time(observed_epoch) if observed_epoch is not None else f"#{meta['seq']}"
     key = f"px:{meta['run_id']}:{meta['seq']}"
     return {
@@ -675,6 +682,7 @@ class ConsoleApp:
         self._decision_lock = threading.Lock()
         self._service_lock = threading.Lock()
         self._seen: Dict[str, Optional[float]] = {}
+        self._history_sort: Dict[str, float] = {}
         self._primed = False
         self._verify_cache: Dict[str, Tuple[int, int, bool, int, str, str, float]] = {}
         self._autostart_cache: Tuple[float, str] = (0.0, "")
@@ -1020,7 +1028,11 @@ class ConsoleApp:
             for meta in proxy_metas:
                 key = f"px:{meta['run_id']}:{meta['seq']}"
                 if key not in self._seen:
-                    self._seen[key] = now if self._primed else None
+                    if self._primed:
+                        self._seen[key] = now
+                    else:
+                        self._seen[key] = None
+                        self._history_sort[key] = float(meta["mtime"]) + (meta["seq"] % 100000) * 1e-6
                 observed[key] = self._seen[key]
             self._primed = True
             r3_max_minute = governance["r3"]["max_minute"]
@@ -1041,6 +1053,7 @@ class ConsoleApp:
                     _proxy_row(
                         meta,
                         observed_epoch=observed.get(key),
+                        history_epoch=self._history_sort.get(key),
                         approval_paths=approval_paths,
                         interception_events=interception_events,
                         fp_marked=fp_marked,

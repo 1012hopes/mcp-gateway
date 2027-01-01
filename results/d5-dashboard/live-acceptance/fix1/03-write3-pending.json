@@ -1,0 +1,4 @@
+{
+  "is_error": true,
+  "text": "[gateway] pending_approval | rule=R5 | action=await_approval | decision=halt_write_pending | approval_id=apr-f75b163348 | tool=fs.write_file | tier=medium(中风险) | args_hash=319d2ca81f319741 | path=E:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-fix-20270101-115206.txt | content_len=76 | content_sha256=dfa20cf6a612d1c9 | expires_at=2027-01-01T11:57:06+08:00 | expires_in=300s | retry=no | reason=写操作 fs.write_file（中风险）默认需要用户在本机带外确认；本次调用未转发上游，文件没有被改动。请把审批编号 apr-f75b163348 和待审批摘要原样告诉用户，请用户在本机运行审批命令查看并处理：.venv\\Scripts\\python.exe scripts\\r5_approve.py list 查看待审批，.venv\\Scripts\\python.exe scripts\\r5_approve.py approve apr-f75b163348 批准，.venv\\Scripts\\python.exe scripts\\r5_approve.py deny apr-f75b163348 拒绝。只有在用户本机批准之后，重新发送同一条调用（工具名和参数必须完全一致）才会转发执行，且该批准只能使用一次；在此之前重复发送同一条调用仍然会被拦下。不要声称已经确认或已经写入；不要换用其他写工具、改参数、改名或拆分内容来绕过审批；在用户明确告知已在本机批准之前，请停下等待用户回复。"
+}

@@ -1,0 +1,376 @@
+{
+  "approval_id": "apr-f75b163348",
+  "path": "E:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-fix-20270101-115206.txt",
+  "content_len": 76,
+  "overlayDetectedMs": 80,
+  "shots": [
+    {
+      "at": 110,
+      "actualMs": 123,
+      "bytes": 65958,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0000 shear=0.0000 tx=0.0 ty=0.0",
+        "confirmOp": 0.829306,
+        "cards": 1
+      }
+    },
+    {
+      "at": 220,
+      "actualMs": 233,
+      "bytes": 70442,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "x": 184,
+        "y": 269,
+        "w": 732,
+        "h": 260,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0000 shear=0.0000 tx=0.0 ty=0.0",
+        "confirmOp": 0.995098,
+        "cards": 1
+      }
+    },
+    {
+      "at": 280,
+      "actualMs": 325,
+      "bytes": 78309,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 183,
+        "y": 266,
+        "w": 735,
+        "h": 262,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0038 shear=0.0021 tx=0.5 ty=-1.6",
+        "confirmOp": 1,
+        "cards": 1
+      }
+    },
+    {
+      "at": 340,
+      "actualMs": 423,
+      "bytes": 95890,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 180,
+        "y": 256,
+        "w": 746,
+        "h": 271,
+        "boxH": 260,
+        "opacity": 1,
+        "transform": "scale=1.0158 shear=0.0095 tx=3.1 ty=-7.2",
+        "confirmOp": 1,
+        "cards": 1
+      }
+    },
+    {
+      "at": 400,
+      "actualMs": 514,
+      "bytes": 108376,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 205,
+        "y": 246,
+        "w": 747,
+        "h": 281,
+        "boxH": 260,
+        "opacity": 0.995387,
+        "transform": "scale=1.0119 shear=0.0246 tx=28.3 ty=-12.2",
+        "confirmOp": 0.354219,
+        "cards": 1
+      }
+    },
+    {
+      "at": 480,
+      "actualMs": 604,
+      "bytes": 104465,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 237,
+        "y": 243,
+        "w": 747,
+        "h": 283,
+        "boxH": 260,
+        "opacity": 0.920758,
+        "transform": "scale=1.0106 shear=0.0269 tx=60.6 ty=-14.4",
+        "confirmOp": 0.00233902,
+        "cards": 1
+      }
+    },
+    {
+      "at": 540,
+      "actualMs": 716,
+      "bytes": 74801,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 380,
+        "y": 223,
+        "w": 737,
+        "h": 93,
+        "boxH": 66,
+        "opacity": 0.546518,
+        "transform": "scale=1.0048 shear=0.0367 tx=198.8 ty=-23.8",
+        "confirmOp": 0,
+        "cards": 1
+      }
+    },
+    {
+      "at": 600,
+      "actualMs": 811,
+      "bytes": 63800,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 670,
+        "y": 193,
+        "w": 726,
+        "h": 46,
+        "boxH": 4,
+        "opacity": 0.371783,
+        "transform": "scale=0.9929 shear=0.0568 tx=483.1 ty=-43.1",
+        "confirmOp": 0,
+        "cards": 1
+      }
+    },
+    {
+      "at": 660,
+      "actualMs": 888,
+      "bytes": 64070,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "x": 983,
+        "y": 165,
+        "w": 715,
+        "h": 58,
+        "boxH": 2,
+        "opacity": 0,
+        "transform": "scale=0.9800 shear=0.0787 tx=790.6 ty=-64.0",
+        "confirmOp": 0,
+        "cards": 1
+      }
+    },
+    {
+      "at": 720,
+      "actualMs": 980,
+      "bytes": 60177,
+      "probe": {
+        "exists": false,
+        "cards": 0,
+        "boxH": 66,
+        "empty": ""
+      }
+    },
+    {
+      "at": 780,
+      "actualMs": 1066,
+      "bytes": 60890,
+      "probe": {
+        "exists": false,
+        "cards": 0,
+        "boxH": 66,
+        "empty": ""
+      }
+    },
+    {
+      "at": 840,
+      "actualMs": 1148,
+      "bytes": 60961,
+      "probe": {
+        "exists": false,
+        "cards": 0,
+        "boxH": 66,
+        "empty": ""
+      }
+    },
+    {
+      "at": 920,
+      "actualMs": 1234,
+      "bytes": 60861,
+      "probe": {
+        "exists": false,
+        "cards": 0,
+        "boxH": 66,
+        "empty": ""
+      }
+    }
+  ],
+  "dom_after": {
+    "cards": 0,
+    "leaving": 0,
+    "boxH": 66,
+    "empty": "暂无待审批，写操作会出现在这里。",
+    "kpi": [],
+    "toast": "已批准，回豆包重发同一条才执行"
+  },
+  "resend": {
+    "is_error": false,
+    "text": "Successfully wrote to E:\\mcp-gateway\\var\\d1-proxy-allowed\\d5-live-fix-20270101-115206.txt\n[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-f75b163348 | tool=fs.write_file | approved_at=2027-01-01T11:52:09+08:00 | approval_expires_at=2027-01-01T11:54:09+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。"
+  },
+  "file_exists_after": true,
+  "content_matches": true,
+  "trace_order": [
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:13",
+      "time_label": "11:52:11",
+      "act": "forward",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775531.9699595
+    },
+    {
+      "key": "ch:approved:apr-f75b163348:44",
+      "time_label": "11:52:09",
+      "act": "approval",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775529.737
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:12",
+      "time_label": "11:52:03",
+      "act": "approval",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775523.9987652
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:11",
+      "time_label": "#11",
+      "act": "forward",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707733
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:10",
+      "time_label": "#10",
+      "act": "approval",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707732
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:9",
+      "time_label": "#9",
+      "act": "forward",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707731
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:8",
+      "time_label": "#8",
+      "act": "approval",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.70773
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:7",
+      "time_label": "#7",
+      "act": "block",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.7077289
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:6",
+      "time_label": "#6",
+      "act": "forward",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707728
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:5",
+      "time_label": "#5",
+      "act": "approval",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707727
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:4",
+      "time_label": "#4",
+      "act": "approval",
+      "title": "fs.write_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707726
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:3",
+      "time_label": "#3",
+      "act": "block",
+      "title": "fs.read_text_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707725
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:2",
+      "time_label": "#2",
+      "act": "cache",
+      "title": "fs.read_text_file",
+      "summary": "",
+      "sort_epoch": 1798775217.7077239
+    },
+    {
+      "key": "px:proxy-20270101T032329Z-14766ddd:1",
+      "time_label": "#1",
+      "act": "forward",
+      "title": "fs.read_text_file",
+      "summary": "",
+      "sort_epoch": 1798775217.707723
+    }
+  ],
+  "today": {
+    "date": "2027-01-01",
+    "counts": {
+      "total_calls": 33,
+      "forwarded": 11,
+      "r1_cache": 4,
+      "r2_blocks": 0,
+      "r3_blocks": 0,
+      "secret_blocks": 4,
+      "secret_filtered": 0,
+      "r5_pending": 10,
+      "r5_approved": 7,
+      "r5_denied": 3,
+      "r5_delete_denied": 0,
+      "false_positives": 0,
+      "gateway_off": 0
+    },
+    "total": 33,
+    "forwarded": 11,
+    "cache": 4,
+    "blocked": 7,
+    "pending_live": 0,
+    "fp": 0
+  },
+  "approvals_counts": {
+    "pending": 0,
+    "approved": 0,
+    "denied": 3,
+    "consumed": 9,
+    "expired": 3,
+    "total": 15
+  },
+  "mcpctl_status_rc": 0,
+  "mcpctl_status_head": "MCP Gateway 日常状态（D4）\n运行状态: 运行中（mcpctl 托管） | pid=31704 listen_pid=17824 | 地址 http://127.0.0.1:8765/mcp | 启动于 2027-01-01T11:23:31+08:00\n          健康检查: 通过（端口可连）\n配置: E:\\mcp-gateway\\config\\local.d1-proxy.json | 治理模式: enforce | 规则: R1=on, R2=on, R3=on, R5=on\n允许目录: E:\\mcp-gateway\\var\\d1-proxy-allowed, E:\\mcp-gateway, E:\\Career Coaching\n密钥保护: 开启（26 条模式）| 默认拒绝读取、写入、搜索命中与列表展示（转发上游前拦截）\n令牌: 持久化文件 E:\\mcp-gateway\\.d1-probe-token | 存在 | 权限: 已收紧（仅当前用户，1 条 ACE） | 修改时间: 2026-12-31T19:20:37+08:00（重启复用不换，值不显示）\n规则命中: R1=1 R2=0 R3=0 | 动作计数: forward=1 cache=1 block=0 | 快照: 2027-01-01T11:52:11+08:00 (enforce)\n待审批: 0 条 | 审批队列计数: pending=0 approved=0 denied=3 consumed=9 expired=3 total=15\n按日计数（最近7天，本地日期，口径固定；数据仅计数与哈希）:\n  2026-12-26: 总调用=0 转发=0 R1缓存=0 R2拦截=0 R3拦截=0 密钥拦截=0 密钥过滤=0 R5待审批=0 R5批准=0 R5拒绝=0 删除拒绝=0 误伤=0 关网关=0\n  2026-12-27: 总调用=0 转发=0 R1缓存=0 R2拦截=0 R3拦截=0 密钥拦截=0 密钥过滤=0 R5待审批=0 R5批准=0 R5拒绝=0 删除拒绝=0 误伤=0 关网关=0\n  2026-12-28: 总调用=0 转发=0 R1缓存=0 R2拦截=0 R3拦截=0 密钥拦截=0 密钥过滤=0 R5待审批=0 R5批准=0 R5拒绝=0 删除拒绝=0 误伤=0 关网关=0\n  2026-12-29: 总调用=0 转发=0 R1缓存=0 R2拦截=0 R3拦截=0 密钥拦截=0 密钥过滤=0 R5待审批=0 R5批准=0 R5拒绝=0 删除拒绝=0 误伤=0 关网关=0\n  2026-12-30: 总调用=0 转发=0 R1缓存=0 R2拦截=0 R3拦截=0 密钥拦截=0 密钥过滤=0 R5待审批=0 R5批准=0 R5拒绝=0 删除拒绝=0 误伤=0 关网关=0\n  2026-12-31: 总调用=16 转发=8 R1缓存=1 R2拦截=0 R3拦截=0 密钥拦截=5 密钥过滤=4 R5待审批=1 R5批准=1 R5拒绝=0 删除拒绝=1 误伤=0 关网关=0\n  2027-01-01: 总调用=33 转发=11 R1缓存=4 R2拦截=0 R3拦截=0 密钥拦截=4 密钥过滤=0 R5待审批=10 R5批准=7 R5拒绝=3 删除拒绝=0 误伤=0 关网关=0\n  今日可标记误伤的拦截编号: evt-574be369071f evt-850e378e7f65 evt-2424385f41b0 evt-6be3f5a60815 evt-c5b48d3126bd（mcpctl false-positive <编号> --reason \"原因\"）\n  口径: 总调用=全部 tools/call；转发=实际转发上游；R1缓存=R1重复回填；R2拦截/R3拦截=实际拦截；密钥拦截=密钥保护拒绝；密钥过滤=结果隐藏密钥条目；R5待审批=新建待审批；R5批准/R5拒绝=本机审批决定；删除拒绝=高风险删除类拒绝；误伤=用户标记；关网关=显式 stop 成功次数\n轨迹校验: 最新代理轨迹 proxy-20270101T032329Z-14766ddd.jsonl PASS (records=13) | 审批链 r5-approval-chain.jsonl PASS (records=46) | 轨迹目录: E:\\mcp-gateway\\traces\\d1-proxy\n开机自启: 未注册（任务 MCPGatewayDaily；默认不自动开启，仅显式运行 mcpctl autostart install 才注册）\n日志: E:\\mcp-gateway\\var\\mcpctl\\logs（mcpctl logs 查看 stdout/stderr/autostart 日志）"
+}

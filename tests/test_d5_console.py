@@ -520,6 +520,48 @@ class ConsoleHttpTests(unittest.TestCase):
 
     # -- approve / deny ----------------------------------------------------
 
+    def test_history_trace_rows_stay_below_new_observed_calls(self) -> None:
+        common = dict(
+            offered=["fs.read_text_file"],
+            chosen="fs.read_text_file",
+            arguments={"path": "README.md"},
+            result_payload={"content": [{"type": "text", "text": "hello"}]},
+            latency_ms=5,
+            decision="forward",
+            outcome="success",
+            upstream="fs",
+            upstream_tool="read_text_file",
+            action="forward",
+        )
+        writer = ProxyTraceWriter(self.trace_dir, run_id="proxy-d5-order")
+        writer.record(**common)
+        writer.close()
+        state1 = self._get_state()
+        old1 = next(r for r in state1["traces"]["rows"] if r["key"] == "px:proxy-d5-order:1")
+        self.assertEqual(old1["time_label"], "#1")
+        old_sort = old1["sort_epoch"]
+
+        writer2 = ProxyTraceWriter(self.trace_dir, run_id="proxy-d5-order")
+        writer2.record(**common)
+        writer2.close()
+        # Simulate a long-lived live proxy file whose mtime jumps forward on append.
+        future = time.time() + 30
+        os.utime(writer2.path, (future, future))
+        state2 = self._get_state()
+        rows = state2["traces"]["rows"]
+        keys = [r["key"] for r in rows]
+        self.assertLess(
+            keys.index("px:proxy-d5-order:2"),
+            keys.index("px:proxy-d5-order:1"),
+            keys,
+        )
+        new_row = next(r for r in rows if r["key"] == "px:proxy-d5-order:2")
+        old2 = next(r for r in rows if r["key"] == "px:proxy-d5-order:1")
+        self.assertNotEqual(new_row["time_label"], "#2")
+        self.assertEqual(old2["time_label"], "#1")
+        self.assertEqual(old2["sort_epoch"], old_sort)
+        self.assertTrue(state2["side"]["chain"]["ok"], state2["side"]["chain"])
+
     def test_approve_and_deny_flow_through_engine_and_counters(self) -> None:
         today = time.strftime("%Y-%m-%d")
         d1 = _pending(self.engine, "approve-me.txt", SECRET_MARKER)

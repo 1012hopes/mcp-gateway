@@ -1,0 +1,21 @@
+{
+  "kpi": {
+    "total": "35",
+    "forward": "12",
+    "cache": "4",
+    "block": "7",
+    "pending": "0",
+    "fp": "0"
+  },
+  "r5": "待审批 0 · 已批准 0 · 已拒绝 3 · 已执行 10 · 已过期 3",
+  "pendingCount": "0",
+  "empty": "暂无待审批，写操作会出现在这里。",
+  "rows": [
+    "11:53:03转发fs.write_fileR5批准→执行成功 d5-live-fix-20270101-115259.txt110 ms▾",
+    "11:53:03审批fs.write_fileR5已批准 apr-985e1272f6，等待豆包重发—▾",
+    "11:53:00审批fs.write_fileR5待审批 apr-985e1272f662 ms▾",
+    "#13转发fs.write_fileR5批准→执行成功 d5-live-fix-20270101-115206.txt62 ms▾",
+    "#12审批fs.write_fileR5待审批 apr-f75b16334862 ms▾",
+    "#11转发fs.write_fileR5批准→执行成功 d5-live-20270101-114630.txt79 ms▾"
+  ]
+}

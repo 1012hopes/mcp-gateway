@@ -147,9 +147,9 @@
 
   /* 审批生命周期：待审批是待办，处理完就离开队列，证据进轨迹 */
   .approval.leaving{pointer-events:none;z-index:5;will-change:transform,opacity;
-    transition:height .34s var(--ease) .3s,margin-top .34s var(--ease) .3s,
-    padding-top .34s var(--ease) .3s,padding-bottom .34s var(--ease) .3s,
-    border-width .34s var(--ease) .3s}
+    transition:height .26s var(--ease) .58s,margin-top .26s var(--ease) .58s,
+    padding-top .26s var(--ease) .58s,padding-bottom .26s var(--ease) .58s,
+    border-width .26s var(--ease) .58s}
   .approval.leaving-right{animation:extract-right .62s cubic-bezier(.55,0,.85,.4) both}
   .approval.leaving-left{animation:extract-left .62s cubic-bezier(.55,0,.85,.4) both}
   .approval.leaving-fade{opacity:0;transform:translateY(-6px) scale(.99);
@@ -846,7 +846,7 @@
       el.style.paddingBottom = "0px";
       el.style.borderWidth = "0px";
     });
-    setTimeout(function(){ removeCard(id); }, direction === "fade" ? 560 : 680);
+    setTimeout(function(){ removeCard(id); }, direction === "fade" ? 560 : 900);
   }
   function onApprove(id){
     var a = S.cardData[id], el = S.cardEls[id];

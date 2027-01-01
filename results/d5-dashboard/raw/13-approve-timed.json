@@ -1,0 +1,69 @@
+{
+  "clicked": true,
+  "overlayDetectedMs": 123,
+  "shots": [
+    {
+      "path": "E:\\mcp-gateway\\results\\d5-dashboard\\13-approve-flash.png",
+      "bytes": 30056,
+      "clip": {
+        "x": 170,
+        "y": 254,
+        "width": 760,
+        "height": 289,
+        "scale": 1
+      },
+      "atMs": 30,
+      "actualMs": 42,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "overlay": "ap-confirm ok",
+        "cards": 2,
+        "empty": false,
+        "bTop": 541
+      }
+    },
+    {
+      "path": "E:\\mcp-gateway\\results\\d5-dashboard\\14-approve-extract.png",
+      "bytes": 82113,
+      "clip": {
+        "x": 170,
+        "y": 254,
+        "width": 760,
+        "height": 561,
+        "scale": 1
+      },
+      "atMs": 450,
+      "actualMs": 460,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-right",
+        "overlay": "ap-confirm ok",
+        "cards": 2,
+        "empty": false,
+        "bTop": 541
+      }
+    },
+    {
+      "path": "E:\\mcp-gateway\\results\\d5-dashboard\\15-after-approve.png",
+      "bytes": 268587,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1981,
+        "scale": 1
+      },
+      "atMs": 1500,
+      "actualMs": 1503,
+      "probe": {
+        "exists": false,
+        "cls": null,
+        "overlay": null,
+        "cards": 1,
+        "empty": false,
+        "bTop": 269
+      }
+    }
+  ]
+}

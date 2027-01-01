@@ -1,0 +1,5 @@
+{
+  "text": "为什么路径命中密钥拒绝清单（.env / *.key / token 文件），在转发上游前拒绝，文件内容没有被读取但也没有发给云端模型。参数哈希args_hash 652fec4b828bd479e052c6234247960e309faae3aa244ecf25e69f85b3b07a55决策block_secret · RUNNING结果密钥保护拒绝，未转发上游 · 延迟 16 ms误伤标记误伤标了会计入日常统计，用来判断规则是不是拦太宽",
+  "hasFpButton": true,
+  "expanded": "true"
+}

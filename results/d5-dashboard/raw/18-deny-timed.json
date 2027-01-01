@@ -1,0 +1,66 @@
+{
+  "clicked": true,
+  "overlayDetectedMs": 78,
+  "shots": [
+    {
+      "path": "E:\\mcp-gateway\\results\\d5-dashboard\\16a-deny-confirm.png",
+      "bytes": 29235,
+      "clip": {
+        "x": 170,
+        "y": 254,
+        "width": 760,
+        "height": 289,
+        "scale": 1
+      },
+      "atMs": 30,
+      "actualMs": 35,
+      "probe": {
+        "exists": true,
+        "cls": "approval enter",
+        "overlay": "ap-confirm no",
+        "cards": 1,
+        "emptyText": null
+      }
+    },
+    {
+      "path": "E:\\mcp-gateway\\results\\d5-dashboard\\16-deny-extract.png",
+      "bytes": 53741,
+      "clip": {
+        "x": 170,
+        "y": 254,
+        "width": 760,
+        "height": 288,
+        "scale": 1
+      },
+      "atMs": 450,
+      "actualMs": 451,
+      "probe": {
+        "exists": true,
+        "cls": "approval leaving leaving-left",
+        "overlay": "ap-confirm no",
+        "cards": 1,
+        "emptyText": null
+      }
+    },
+    {
+      "path": "E:\\mcp-gateway\\results\\d5-dashboard\\17-queue-empty.png",
+      "bytes": 243994,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1787,
+        "scale": 1
+      },
+      "atMs": 1500,
+      "actualMs": 1516,
+      "probe": {
+        "exists": false,
+        "cls": null,
+        "overlay": null,
+        "cards": 0,
+        "emptyText": "暂无待审批，写操作会出现在这里。"
+      }
+    }
+  ]
+}

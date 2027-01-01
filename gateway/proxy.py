@@ -66,6 +66,7 @@ from .version import GATEWAY_VERSION
 from .write_governance import (
     WriteGovernanceEngine,
     WritePolicy,
+    preview_root_for,
     summary_trace_extra,
     write_args_digest,
 )
@@ -816,6 +817,7 @@ class ProxyRuntime:
                 mode=self.config.governance.mode,
                 trace_dir=self.trace.path.parent,
                 write_tools=write_tools,
+                preview_dir=preview_root_for(self.trace.path.parent),
             )
         return self.write_governance
 

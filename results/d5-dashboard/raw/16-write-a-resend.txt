@@ -1,0 +1,2 @@
+Successfully wrote to E:\mcp-gateway\var\d5-console\write-probe\d5-console-a.txt
+[gateway] approved | rule=R5 | action=approve_execute | approval_id=apr-a1f96a2297 | tool=fs.write_file | approved_at=2027-01-01T11:23:47+08:00 | approval_expires_at=2027-01-01T11:25:47+08:00 | 本条写调用已在本机带外批准并执行；审批凭据一次性使用，现已失效，再次写入需要重新提请本机审批。

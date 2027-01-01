@@ -66,6 +66,7 @@ __all__ = [
     "DEFAULT_DENIAL_TTL_S",
     "DEFAULT_MAX_PENDING",
     "DEFAULT_REQUEST_TTL_S",
+    "PREVIEW_SCHEMA",
     "R5_ACTIONS",
     "R5_STATUS_SCHEMA",
     "R5_TIERS",
@@ -77,8 +78,12 @@ __all__ = [
     "WritePolicy",
     "WritePolicyEntry",
     "WriteToolSpec",
+    "build_approval_preview",
+    "default_preview_base",
     "format_summary_line",
     "load_classification",
+    "preview_file_path",
+    "preview_root_for",
     "summarize_arguments",
     "summary_trace_extra",
     "write_args_digest",
@@ -456,6 +461,135 @@ def format_summary_line(summary: Mapping[str, Any]) -> str:
     if summary.get("extra_argument_names"):
         parts.append("extra_args=" + ",".join(str(x) for x in summary["extra_argument_names"]))
     return " | ".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# D5 local-only approval preview (never part of evidence or approval store)
+# ---------------------------------------------------------------------------
+#
+# The SQLite approval store and the hash-chained log persist only lengths and
+# hashes.  For the local interactive console (D5) the user still needs to see
+# *what* a pending write is about to change.  When a WriteGovernanceEngine is
+# given a ``preview_dir`` it writes one bounded JSON preview per pending
+# approval into a user-local directory outside the gateway allowed dirs (so it
+# is never exposed through the MCP filesystem upstream) and deletes it as soon
+# as the pending request is approved / denied / expired / consumed.
+
+PREVIEW_SCHEMA = "d5-approval-preview-v1"
+PREVIEW_TEXT_LIMIT = 800
+PREVIEW_EDIT_LIMIT = 400
+PREVIEW_MAX_EDITS = 4
+
+
+def default_preview_base() -> Path:
+    """User-local base directory for pending-approval previews (outside allowed dirs)."""
+    override = os.environ.get("MCP_GATEWAY_R5_PREVIEW_DIR", "").strip()
+    if override:
+        return Path(override)
+    if os.name == "nt" and os.environ.get("LOCALAPPDATA"):
+        return Path(os.environ["LOCALAPPDATA"]) / "mcp-gateway" / "r5-preview"
+    xdg = os.environ.get("XDG_STATE_HOME", "").strip()
+    if xdg:
+        return Path(xdg) / "mcp-gateway" / "r5-preview"
+    return Path.home() / ".local" / "state" / "mcp-gateway" / "r5-preview"
+
+
+def preview_root_for(trace_dir: Path | str, base: Optional[Path | str] = None) -> Path:
+    """Per-trace-dir preview directory so isolated configs never share previews."""
+    root = Path(base) if base is not None else default_preview_base()
+    key = hashlib.sha256(str(Path(trace_dir).resolve()).encode("utf-8")).hexdigest()[:16]
+    return root / key
+
+
+def preview_file_path(preview_dir: Path | str, approval_id: str) -> Path:
+    safe = "".join(ch for ch in str(approval_id) if ch.isalnum() or ch in "-_")
+    return Path(preview_dir) / f"{safe}.json"
+
+
+def _clip_preview(value: Any, limit: int) -> Tuple[str, bool]:
+    text = value if isinstance(value, str) else str(value)
+    if len(text) <= limit:
+        return text, False
+    return text[:limit], True
+
+
+def build_approval_preview(
+    upstream_tool: str, arguments: Mapping[str, Any]
+) -> Optional[Dict[str, Any]]:
+    """Bounded plaintext preview for the local approval card only.
+
+    Returns ``None`` for tools without a meaningful content preview.  The
+    caller decides where (and whether) to persist it; nothing here touches the
+    approval store or the trace/approval chains.
+    """
+    args = dict(arguments or {})
+    bare = str(upstream_tool).split(".")[-1]
+    if bare in {"write_file", "append_file"}:
+        content = args.get("content", "")
+        text = content if isinstance(content, str) else str(content)
+        clipped, truncated = _clip_preview(text, PREVIEW_TEXT_LIMIT)
+        return {
+            "kind": "text",
+            "label": "写入内容" if bare == "write_file" else "追加内容",
+            "text": clipped,
+            "truncated": truncated,
+            "total_chars": len(text),
+        }
+    if bare == "edit_file":
+        raw_edits = args.get("edits", [])
+        edit_list = raw_edits if isinstance(raw_edits, list) else [raw_edits]
+        edits: List[Dict[str, Any]] = []
+        for item in edit_list[:PREVIEW_MAX_EDITS]:
+            if not isinstance(item, Mapping):
+                continue
+            old_text, old_truncated = _clip_preview(item.get("oldText", ""), PREVIEW_EDIT_LIMIT)
+            new_text, new_truncated = _clip_preview(item.get("newText", ""), PREVIEW_EDIT_LIMIT)
+            edits.append(
+                {
+                    "old": old_text,
+                    "new": new_text,
+                    "old_truncated": old_truncated,
+                    "new_truncated": new_truncated,
+                }
+            )
+        return {
+            "kind": "edits",
+            "label": "替换内容",
+            "edits": edits,
+            "edits_total": len(edit_list),
+            "truncated": len(edit_list) > PREVIEW_MAX_EDITS,
+        }
+    if bare in {"move_file", "copy_file"}:
+        return {
+            "kind": "paths",
+            "label": "移动" if bare == "move_file" else "复制",
+            "source": str(args.get("source", "")),
+            "destination": str(args.get("destination", "")),
+        }
+    if bare == "create_directory":
+        return {
+            "kind": "paths",
+            "label": "新建目录",
+            "source": None,
+            "destination": str(args.get("path", "")),
+        }
+    return None
+
+
+def _write_private_json(path: Path, document: Mapping[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    fd = os.open(str(temp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            json.dump(document, handle, ensure_ascii=False)
+    except BaseException:
+        try:
+            temp.unlink()
+        except OSError:
+            pass
+        raise
+    os.replace(temp, path)
 
 
 # ---------------------------------------------------------------------------
@@ -908,10 +1042,13 @@ class WriteGovernanceEngine:
         store: Optional[ApprovalStore] = None,
         chain: Optional[ApprovalChain] = None,
         write_tools: Sequence[str] = (),
+        preview_dir: Optional[Path] = None,
     ) -> None:
         self.config = config
         self.mode = mode
         self.trace_dir = Path(trace_dir)
+        #: D5: user-local pending-approval preview directory (None = disabled).
+        self.preview_dir: Optional[Path] = Path(preview_dir) if preview_dir is not None else None
         self._clock = clock or _time.time
         self.policy = policy or WritePolicy(config)
         self.db_path = (
@@ -977,6 +1114,51 @@ class WriteGovernanceEngine:
         self._recent.append(entry)
         if len(self._recent) > 40:
             self._recent = self._recent[-40:]
+
+    # -- D5 local-only preview helpers --------------------------------------
+
+    def _save_preview(
+        self,
+        approval_id: str,
+        preview: Optional[Mapping[str, Any]],
+        *,
+        now: Optional[float] = None,
+    ) -> None:
+        if self.preview_dir is None or not preview:
+            return
+        try:
+            document = {
+                "schema": PREVIEW_SCHEMA,
+                "approval_id": approval_id,
+                "created_epoch": round(float(now if now is not None else self._now()), 3),
+                **dict(preview),
+            }
+            _write_private_json(preview_file_path(self.preview_dir, approval_id), document)
+            self._prune_previews()
+        except OSError:
+            pass  # preview is a local UI convenience, never blocks R5 decisions
+
+    def _drop_preview(self, approval_id: Optional[str]) -> None:
+        if self.preview_dir is None or not approval_id:
+            return
+        try:
+            preview_file_path(self.preview_dir, approval_id).unlink()
+        except OSError:
+            pass
+
+    def _prune_previews(self) -> None:
+        if self.preview_dir is None:
+            return
+        try:
+            cutoff = self._now() - (float(self.config.request_ttl_s) + 60.0)
+            for item in self.preview_dir.glob("apr-*.json"):
+                try:
+                    if item.stat().st_mtime < cutoff:
+                        item.unlink()
+                except OSError:
+                    continue
+        except OSError:
+            pass
 
     # -- chain helpers ------------------------------------------------------
 
@@ -1164,7 +1346,12 @@ class WriteGovernanceEngine:
                 },
             )
 
-        return self._evaluate_confirm(
+        preview = (
+            build_approval_preview(upstream_tool, arguments)
+            if policy_action == "confirm"
+            else None
+        )
+        decision = self._evaluate_confirm(
             exposed_tool=exposed_tool,
             upstream_tool=upstream_tool,
             tier=tier,
@@ -1173,6 +1360,14 @@ class WriteGovernanceEngine:
             summary_line=summary_line,
             now=now,
         )
+        if decision.approval_id:
+            if decision.action == "await_approval":
+                # pending_new / pending_resend: (re)write the local card preview
+                self._save_preview(decision.approval_id, preview, now=now)
+            else:
+                # approved credential consumed or local denial re-asserted
+                self._drop_preview(decision.approval_id)
+        return decision
 
     def _evaluate_confirm(
         self,
@@ -1259,6 +1454,7 @@ class WriteGovernanceEngine:
                     expired_ids.append(row["approval_id"])
                     previous_events.append("approval_expired")
                     self.counters["expired"] += 1
+                    self._drop_preview(row["approval_id"])
                     self._record_recent(
                         {
                             "time": _iso(now),
@@ -1425,6 +1621,7 @@ class WriteGovernanceEngine:
                     expired_ids.append(row["approval_id"])
                     previous_events.append("request_expired")
                     self.counters["expired"] += 1
+                    self._drop_preview(row["approval_id"])
                     self._record_recent(
                         {
                             "time": _iso(now),
@@ -1667,6 +1864,7 @@ class WriteGovernanceEngine:
                     extra={"source": "request_expired", "discovered": "local_decide"},
                 )
                 self.counters["expired"] += 1
+                self._drop_preview(approval_id)
                 return {
                     "ok": False,
                     "error": (
@@ -1711,6 +1909,7 @@ class WriteGovernanceEngine:
                         "approval_id": approval_id,
                     }
                 )
+                self._drop_preview(approval_id)
                 return {
                     "ok": True,
                     "action": "approved",
@@ -1757,6 +1956,7 @@ class WriteGovernanceEngine:
                     "approval_id": approval_id,
                 }
             )
+            self._drop_preview(approval_id)
             return {
                 "ok": True,
                 "action": "denied",

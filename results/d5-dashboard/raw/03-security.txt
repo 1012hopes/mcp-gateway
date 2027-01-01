@@ -1,0 +1,30 @@
+{
+  "no_token": {
+    "status": 401,
+    "code": "unauthorized"
+  },
+  "wrong_token": {
+    "status": 401,
+    "code": "unauthorized"
+  },
+  "bad_host": {
+    "status": 403,
+    "code": "forbidden_host"
+  },
+  "cross_origin_get": {
+    "status": 403,
+    "code": "forbidden_origin"
+  },
+  "post_missing_origin": {
+    "status": 403,
+    "code": "forbidden_origin"
+  },
+  "post_missing_token": {
+    "status": 401,
+    "code": "unauthorized"
+  },
+  "options_preflight": {
+    "status": 403,
+    "code": "forbidden"
+  }
+}

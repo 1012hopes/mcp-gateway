@@ -1,0 +1,126 @@
+=== D5 console selftest | 2027-01-01T11:23:19+08:00 ===
+results_dir: E:\mcp-gateway\results\d5-dashboard
+PASS token_present | length>=32 (value hidden)
+$ .venv\Scripts\python.exe scripts\mcpctl.py restart
+PASS gateway_restart_rc0 | rc=0
+PASS gateway_port_8765_open | port 8765 open
+PASS token_unchanged_after_restart | same token / same mtime (value hidden)
+PASS restart_output_no_token | token hidden
+$ .venv\Scripts\python.exe scripts\mcpctl.py status
+PASS status_before_rc0 | rc=0
+PASS status_before_no_token | token hidden
+daily counts before: total_calls=20 forwarded=6 r1_cache=3 r2_blocks=0 r3_blocks=0 secret_blocks=3 secret_filtered=0 r5_pending=5 r5_approved=3 r5_denied=2 r5_delete_denied=0 false_positives=0 gateway_off=0
+PASS console_started_address_printed | 地址: http://127.0.0.1:8766/
+PASS console_startup_no_token | token hidden
+PASS console_page_served | http=200 bytes=65702
+PASS console_page_meta_token_present | meta token present (value hidden)
+PASS console_page_no_proxy_token | proxy token hidden
+PASS console_page_offline_no_demo | no demo/simulate button, no external font/script
+PASS console_headers_csp_frame_deny | CSP + X-Frame-Options DENY
+PASS security_guards_reject | 401/401/403/403/403/401/403
+PASS state_schema_v1 | d5-console-state-v1
+PASS state_service_running | 运行中
+PASS baseline_pending_empty | pending=0
+PASS baseline_chain_ok | 11:23 校验通过 · 链完整
+PASS baseline_state_matches_daily_before | today.counts == day_counts(before)
+  screenshot 00-prototype.png (184627 bytes)
+PASS dom_live_badge | 实时数据 · 网关运行中
+PASS dom_run_label_running | 运行中
+PASS dom_kpi_today_matches_state | {'total': '20', 'forward': '6', 'cache': '3', 'block': '5', 'pending': '0', 'fp': '0'}
+PASS dom_empty_approvals_quiet_state | 暂无待审批，写操作会出现在这里。
+PASS dom_trace_rows_and_chart | rows=30 cols=7
+PASS dom_no_simulate_button | simulate button absent
+PASS dom_folds_collapsed_default | folds=2 open=0
+PASS dom_url_has_no_token | http://127.0.0.1:8766/
+  screenshot 10-console-full.png (241398 bytes)
+
+--- MCP: read probe (forward then R1 cache) ---
+PASS mcp_read1_forward_ok | is_error=False len=39
+PASS mcp_read2_r1_cache | is_error=False len=398
+
+--- MCP: secret probe .env blocked ---
+PASS mcp_secret_env_blocked | is_error=True event=evt-c5b48d3126bd content_not_leaked=True
+PASS mcp_secret_event_id | evt-c5b48d3126bd
+
+--- MCP: write A and B enter R5 pending ---
+PASS mcp_write_a_pending | is_error=True approval_id=apr-a1f96a2297 file_exists=False
+PASS mcp_write_b_pending | is_error=True approval_id=apr-94e857ae36 file_exists=False
+PASS state_pending_two | ['apr-a1f96a2297', 'apr-94e857ae36']
+PASS pending_card_metadata | tool=fs.write_file tier=medium why_len=25 expires_in=299.1
+PASS pending_card_facts_len_hash | ['内容长度', 'content_sha256', 'args_hash']
+PASS pending_card_preview_matches_content | kind=text len=35 text_sha256=81b8eb9f540c
+PASS preview_files_exist_local_only | preview_dir_outside_trace=True a_exists=True b_exists=True
+PASS preview_file_has_content | preview file text == probe marker (local only)
+PASS sqlite_and_chain_no_plaintext | content plaintext absent from sqlite/chain
+PASS state_pending_counts | counts.pending=2 pending_live=2
+PASS trace_pending_row_observed_time | row=yes time=11:23:45
+PASS trace_secret_row_markable | row=yes markable=True
+PASS dom_two_approval_cards | count=2 ids=['apr-a1f96a2297', 'apr-94e857ae36']
+  screenshot 12-approval-card.png (72215 bytes)
+PASS trace_detail_expanded_fields | has_fp_button=True text_len=223
+  screenshot 11-trace-detail.png (25366 bytes)
+
+--- UI: approve A (flash -> extract right -> re-send MCP write) ---
+PASS approve_flash_overlay_visible | overlay_at=123ms shot_t=42ms overlay=ap-confirm ok
+PASS approve_extract_animation_active | t=460ms cls=approval leaving leaving-right
+PASS approve_card_removed_dom | cardA_exists=False cards=1
+PASS approve_queue_reflow_b_moved_up | B top 541 -> 269
+PASS state_after_approve_pending_b_only | pending=['apr-94e857ae36'] approved=1
+PASS preview_a_removed_after_approve | a_exists=False b_exists=True
+PASS trace_has_approved_event | desc=已批准 apr-a1f96a2297，等待豆包重发
+PASS daily_r5_approved_incremented | 3 -> 4
+
+--- MCP: re-send exact same write A -> approved execute ---
+PASS mcp_resend_a_success_written | is_error=False file_exists=True content_matches=True
+PASS trace_has_approved_execute_row | desc=批准→执行成功 d5-console-a.txt rule=R5
+PASS state_after_resend_counts_approved_consumed | approved=0 consumed=6 (before=5)
+
+--- UI: deny B (overlay -> extract left -> quiet empty state) ---
+PASS deny_overlay_visible | overlay_at=78ms shot_t=35ms overlay=ap-confirm no
+PASS deny_extract_animation_active | t=451ms cls=approval leaving leaving-left
+PASS deny_card_removed_dom | cardB_exists=False cards=0
+PASS deny_queue_empty_state_shown | 暂无待审批，写操作会出现在这里。
+PASS state_after_deny_pending_empty | pending=0 denied 2->3 consumed 5->6
+PASS preview_b_removed_after_deny | b_exists=False
+PASS trace_has_denied_event | desc=已拒绝 apr-94e857ae36
+PASS daily_r5_denied_incremented | 2 -> 3
+
+--- MCP: re-send denied write B -> refused, file untouched ---
+PASS mcp_resend_b_denied_file_absent | is_error=True file_exists=False
+PASS dom_final_shows_approved_and_executed_rows | trace_rows_dom=30
+PASS dom_final_pending_zero | pending=0
+PASS dom_final_shows_denied_rows | denied rows present in top trace rows
+  screenshot 18-trace-after-resend.png (243513 bytes)
+PASS folds_open_reveal_real_dirs_and_system | open=2 dirs=E:\mcp-gateway\var\d1-proxy-allowed测试目录E:\mcp-gateway读写（写需审批）E:\Career Coaching读写（写需审批）
+  screenshot 19-dirs-open.png (67687 bytes)
+  screenshot 20-side-by-side.png (339979 bytes)
+
+--- reconcile: console state vs mcpctl status ---
+$ .venv\Scripts\python.exe scripts\mcpctl.py status
+PASS reconcile_daily_all_13_fields_match_status | fields=13
+PASS reconcile_queue_counts_match_status | status_queue={'pending': 0, 'approved': 0, 'denied': 3, 'consumed': 6, 'expired': 3, 'total': 12}
+PASS reconcile_status_no_token | token hidden
+PASS daily_delta_expected | total=7 fwd=2 cache=1 secret=1 pending=2 approved=1 denied=1
+PASS kpi_formula_matches_counts | total=27 forward=8 cache=4 blocked=7 pending=0
+PASS final_queue_state_relative_to_baseline | before={'pending': 0, 'approved': 0, 'denied': 2, 'consumed': 5, 'expired': 3, 'total': 10} after={'pending': 0, 'approved': 0, 'denied': 3, 'consumed': 6, 'expired': 3, 'total': 12}
+$ .venv\Scripts\python.exe scripts\mcpctl.py verify
+PASS verify_rc0_chain_ok | rc=0 label=11:23 校验通过 · 链完整
+$ .venv\Scripts\python.exe scripts\mcpctl.py list
+PASS list_shows_no_pending | rc=0 out=待审批 (0 条):
+  (无)
+已批准待豆包重发 (0 条，一次性凭据):
+  (无)
+PASS screenshot::00-prototype.png | bytes=184627
+PASS screenshot::10-console-full.png | bytes=241398
+PASS screenshot::11-trace-detail.png | bytes=25366
+PASS screenshot::12-approval-card.png | bytes=72215
+PASS screenshot::13-approve-flash.png | bytes=30056
+PASS screenshot::14-approve-extract.png | bytes=82113
+PASS screenshot::15-after-approve.png | bytes=268587
+PASS screenshot::16a-deny-confirm.png | bytes=29235
+PASS screenshot::16-deny-extract.png | bytes=53741
+PASS screenshot::17-queue-empty.png | bytes=243994
+PASS screenshot::18-trace-after-resend.png | bytes=243513
+PASS screenshot::19-dirs-open.png | bytes=67687
+PASS screenshot::20-side-by-side.png | bytes=339979
+PASS tokens_absent_from_evidence | scanned_files=50 leaks=0

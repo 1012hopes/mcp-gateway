@@ -1,0 +1,16 @@
+{
+  "kpiPending": "0",
+  "emptyText": "暂无待审批，写操作会出现在这里。",
+  "traceTexts": [
+    "11:23:50审批fs.write_fileR5已拒绝 apr-94e857ae36—▾",
+    "11:23:50转发fs.write_fileR5批准→执行成功 d5-console-a.txt94 ms▾",
+    "11:23:47审批fs.write_fileR5已批准 apr-a1f96a2297，等待豆包重发—▾",
+    "11:23:45审批fs.write_fileR5待审批 apr-94e857ae3678 ms▾",
+    "11:23:45审批fs.write_fileR5待审批 apr-a1f96a229762 ms▾",
+    "11:23:45拦截fs.read_text_file密钥密钥文件，拒绝读取16 ms▾",
+    "11:23:45缓存fs.read_text_fileR1重复读取，回填上次结果31 ms▾",
+    "11:23:44转发fs.read_text_file读取成功203 ms▾"
+  ],
+  "traceCount": 30,
+  "liveNote": "实时数据 · 自动刷新"
+}

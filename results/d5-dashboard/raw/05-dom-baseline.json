@@ -1,0 +1,32 @@
+{
+  "title": "MCP Gateway 控制台",
+  "badge": "实时数据 · 网关运行中",
+  "meta": "127.0.0.1:8765/mcp · enforce",
+  "runLabel": "运行中",
+  "runDotClass": "dot",
+  "clock": "11:23:43",
+  "uptime": "00:00:11",
+  "kpi": {
+    "total": "20",
+    "forward": "6",
+    "cache": "3",
+    "block": "5",
+    "pending": "0",
+    "fp": "0"
+  },
+  "pendingCount": "0",
+  "emptyApprovals": "暂无待审批，写操作会出现在这里。",
+  "traceRows": 30,
+  "chartCols": 7,
+  "chartHasToday": true,
+  "foldCount": 2,
+  "foldOpen": 0,
+  "hasSimulateBtn": false,
+  "liveBtn": "暂停刷新",
+  "liveNote": "实时数据 · 自动刷新",
+  "dirsCount": "3 处",
+  "tools": "18 个（只读 10 · 写 8 分级）",
+  "upstream": "fs · 已连接",
+  "chainVerify": "11:23 校验通过 · 链完整",
+  "location": "http://127.0.0.1:8766/"
+}

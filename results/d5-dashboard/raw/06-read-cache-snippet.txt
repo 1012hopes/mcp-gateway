@@ -1,0 +1,3 @@
+D5 console selftest read probe 112319
+
+[gateway] cache | rule=R1 | action=cache | decision=halt_duplicate | cached_from_upstream=false | first_called_at=2027-01-01T11:23:44+08:00 | cached_from_seq=1 | window_expires_at=2027-01-01T11:28:44+08:00 | retry=no | reason=网关命中重复读取（R1）：窗口内已有相同工具和参数的成功结果，本次未转发上游，直接回填上次结果。文件可能已变化（可能自首次调用后已发生变化；首次调用时间 2027-01-01T11:23:44+08:00）；如非必要不要重复同一调用，窗口过期后网关会重新转发上游。

@@ -1,0 +1,249 @@
+{
+  "schema": "d5-console-selftest-v1",
+  "generated_at": "2027-01-01T11:24:09+08:00",
+  "today": "2027-01-01",
+  "checks_total": 92,
+  "checks_passed": 92,
+  "checks_failed": [],
+  "approval_ids": [
+    "apr-a1f96a2297",
+    "apr-94e857ae36"
+  ],
+  "secret_event_id": "evt-c5b48d3126bd",
+  "counts_before": {
+    "total_calls": 20,
+    "forwarded": 6,
+    "r1_cache": 3,
+    "r2_blocks": 0,
+    "r3_blocks": 0,
+    "secret_blocks": 3,
+    "secret_filtered": 0,
+    "r5_pending": 5,
+    "r5_approved": 3,
+    "r5_denied": 2,
+    "r5_delete_denied": 0,
+    "false_positives": 0,
+    "gateway_off": 0
+  },
+  "counts_after": {
+    "total_calls": 27,
+    "forwarded": 8,
+    "r1_cache": 4,
+    "r2_blocks": 0,
+    "r3_blocks": 0,
+    "secret_blocks": 4,
+    "secret_filtered": 0,
+    "r5_pending": 7,
+    "r5_approved": 4,
+    "r5_denied": 3,
+    "r5_delete_denied": 0,
+    "false_positives": 0,
+    "gateway_off": 0
+  },
+  "counts_delta": {
+    "total_calls": 7,
+    "forwarded": 2,
+    "r1_cache": 1,
+    "r2_blocks": 0,
+    "r3_blocks": 0,
+    "secret_blocks": 1,
+    "secret_filtered": 0,
+    "r5_pending": 2,
+    "r5_approved": 1,
+    "r5_denied": 1,
+    "r5_delete_denied": 0,
+    "false_positives": 0,
+    "gateway_off": 0
+  },
+  "reconcile": {
+    "daily": {
+      "total_calls": {
+        "console": 27,
+        "status": 27
+      },
+      "forwarded": {
+        "console": 8,
+        "status": 8
+      },
+      "r1_cache": {
+        "console": 4,
+        "status": 4
+      },
+      "r2_blocks": {
+        "console": 0,
+        "status": 0
+      },
+      "r3_blocks": {
+        "console": 0,
+        "status": 0
+      },
+      "secret_blocks": {
+        "console": 4,
+        "status": 4
+      },
+      "secret_filtered": {
+        "console": 0,
+        "status": 0
+      },
+      "r5_pending": {
+        "console": 7,
+        "status": 7
+      },
+      "r5_approved": {
+        "console": 4,
+        "status": 4
+      },
+      "r5_denied": {
+        "console": 3,
+        "status": 3
+      },
+      "r5_delete_denied": {
+        "console": 0,
+        "status": 0
+      },
+      "false_positives": {
+        "console": 0,
+        "status": 0
+      },
+      "gateway_off": {
+        "console": 0,
+        "status": 0
+      }
+    },
+    "queue": {
+      "pending": {
+        "console": 0,
+        "status": 0
+      },
+      "approved": {
+        "console": 0,
+        "status": 0
+      },
+      "denied": {
+        "console": 3,
+        "status": 3
+      },
+      "consumed": {
+        "console": 6,
+        "status": 6
+      },
+      "expired": {
+        "console": 3,
+        "status": 3
+      },
+      "total": {
+        "console": 12,
+        "status": 12
+      }
+    }
+  },
+  "screenshots": [
+    "00-prototype.png",
+    "10-console-full.png",
+    "12-approval-card.png",
+    "11-trace-detail.png",
+    "13-approve-flash.png",
+    "14-approve-extract.png",
+    "15-after-approve.png",
+    "16a-deny-confirm.png",
+    "16-deny-extract.png",
+    "17-queue-empty.png",
+    "18-trace-after-resend.png",
+    "19-dirs-open.png",
+    "20-side-by-side.png"
+  ],
+  "details": {
+    "token_present": "length>=32 (value hidden)",
+    "gateway_restart_rc0": "rc=0",
+    "gateway_port_8765_open": "port 8765 open",
+    "token_unchanged_after_restart": "same token / same mtime (value hidden)",
+    "restart_output_no_token": "token hidden",
+    "status_before_rc0": "rc=0",
+    "status_before_no_token": "token hidden",
+    "console_started_address_printed": "地址: http://127.0.0.1:8766/",
+    "console_startup_no_token": "token hidden",
+    "console_page_served": "http=200 bytes=65702",
+    "console_page_meta_token_present": "meta token present (value hidden)",
+    "console_page_no_proxy_token": "proxy token hidden",
+    "console_page_offline_no_demo": "no demo/simulate button, no external font/script",
+    "console_headers_csp_frame_deny": "CSP + X-Frame-Options DENY",
+    "security_guards_reject": "401/401/403/403/403/401/403",
+    "state_schema_v1": "d5-console-state-v1",
+    "state_service_running": "运行中",
+    "baseline_pending_empty": "pending=0",
+    "baseline_chain_ok": "11:23 校验通过 · 链完整",
+    "baseline_state_matches_daily_before": "today.counts == day_counts(before)",
+    "dom_live_badge": "实时数据 · 网关运行中",
+    "dom_run_label_running": "运行中",
+    "dom_kpi_today_matches_state": "{'total': '20', 'forward': '6', 'cache': '3', 'block': '5', 'pending': '0', 'fp': '0'}",
+    "dom_empty_approvals_quiet_state": "暂无待审批，写操作会出现在这里。",
+    "dom_trace_rows_and_chart": "rows=30 cols=7",
+    "dom_no_simulate_button": "simulate button absent",
+    "dom_folds_collapsed_default": "folds=2 open=0",
+    "dom_url_has_no_token": "http://127.0.0.1:8766/",
+    "mcp_read1_forward_ok": "is_error=False len=39",
+    "mcp_read2_r1_cache": "is_error=False len=398",
+    "mcp_secret_env_blocked": "is_error=True event=evt-c5b48d3126bd content_not_leaked=True",
+    "mcp_secret_event_id": "evt-c5b48d3126bd",
+    "mcp_write_a_pending": "is_error=True approval_id=apr-a1f96a2297 file_exists=False",
+    "mcp_write_b_pending": "is_error=True approval_id=apr-94e857ae36 file_exists=False",
+    "state_pending_two": "['apr-a1f96a2297', 'apr-94e857ae36']",
+    "pending_card_metadata": "tool=fs.write_file tier=medium why_len=25 expires_in=299.1",
+    "pending_card_facts_len_hash": "['内容长度', 'content_sha256', 'args_hash']",
+    "pending_card_preview_matches_content": "kind=text len=35 text_sha256=81b8eb9f540c",
+    "preview_files_exist_local_only": "preview_dir_outside_trace=True a_exists=True b_exists=True",
+    "preview_file_has_content": "preview file text == probe marker (local only)",
+    "sqlite_and_chain_no_plaintext": "content plaintext absent from sqlite/chain",
+    "state_pending_counts": "counts.pending=2 pending_live=2",
+    "trace_pending_row_observed_time": "row=yes time=11:23:45",
+    "trace_secret_row_markable": "row=yes markable=True",
+    "dom_two_approval_cards": "count=2 ids=['apr-a1f96a2297', 'apr-94e857ae36']",
+    "trace_detail_expanded_fields": "has_fp_button=True text_len=223",
+    "approve_flash_overlay_visible": "overlay_at=123ms shot_t=42ms overlay=ap-confirm ok",
+    "approve_extract_animation_active": "t=460ms cls=approval leaving leaving-right",
+    "approve_card_removed_dom": "cardA_exists=False cards=1",
+    "approve_queue_reflow_b_moved_up": "B top 541 -> 269",
+    "state_after_approve_pending_b_only": "pending=['apr-94e857ae36'] approved=1",
+    "preview_a_removed_after_approve": "a_exists=False b_exists=True",
+    "trace_has_approved_event": "desc=已批准 apr-a1f96a2297，等待豆包重发",
+    "daily_r5_approved_incremented": "3 -> 4",
+    "mcp_resend_a_success_written": "is_error=False file_exists=True content_matches=True",
+    "trace_has_approved_execute_row": "desc=批准→执行成功 d5-console-a.txt rule=R5",
+    "state_after_resend_counts_approved_consumed": "approved=0 consumed=6 (before=5)",
+    "deny_overlay_visible": "overlay_at=78ms shot_t=35ms overlay=ap-confirm no",
+    "deny_extract_animation_active": "t=451ms cls=approval leaving leaving-left",
+    "deny_card_removed_dom": "cardB_exists=False cards=0",
+    "deny_queue_empty_state_shown": "暂无待审批，写操作会出现在这里。",
+    "state_after_deny_pending_empty": "pending=0 denied 2->3 consumed 5->6",
+    "preview_b_removed_after_deny": "b_exists=False",
+    "trace_has_denied_event": "desc=已拒绝 apr-94e857ae36",
+    "daily_r5_denied_incremented": "2 -> 3",
+    "mcp_resend_b_denied_file_absent": "is_error=True file_exists=False",
+    "dom_final_shows_approved_and_executed_rows": "trace_rows_dom=30",
+    "dom_final_pending_zero": "pending=0",
+    "dom_final_shows_denied_rows": "denied rows present in top trace rows",
+    "folds_open_reveal_real_dirs_and_system": "open=2 dirs=E:\\mcp-gateway\\var\\d1-proxy-allowed测试目录E:\\mcp-gateway读写（写需审批）E:\\Career Coaching读写（写需审批）",
+    "reconcile_daily_all_13_fields_match_status": "fields=13",
+    "reconcile_queue_counts_match_status": "status_queue={'pending': 0, 'approved': 0, 'denied': 3, 'consumed': 6, 'expired': 3, 'total': 12}",
+    "reconcile_status_no_token": "token hidden",
+    "daily_delta_expected": "total=7 fwd=2 cache=1 secret=1 pending=2 approved=1 denied=1",
+    "kpi_formula_matches_counts": "total=27 forward=8 cache=4 blocked=7 pending=0",
+    "final_queue_state_relative_to_baseline": "before={'pending': 0, 'approved': 0, 'denied': 2, 'consumed': 5, 'expired': 3, 'total': 10} after={'pending': 0, 'approved': 0, 'denied': 3, 'consumed': 6, 'expired': 3, 'total': 12}",
+    "verify_rc0_chain_ok": "rc=0 label=11:23 校验通过 · 链完整",
+    "list_shows_no_pending": "rc=0 out=待审批 (0 条):\n  (无)\n已批准待豆包重发 (0 条，一次性凭据):\n  (无)",
+    "screenshot::00-prototype.png": "bytes=184627",
+    "screenshot::10-console-full.png": "bytes=241398",
+    "screenshot::11-trace-detail.png": "bytes=25366",
+    "screenshot::12-approval-card.png": "bytes=72215",
+    "screenshot::13-approve-flash.png": "bytes=30056",
+    "screenshot::14-approve-extract.png": "bytes=82113",
+    "screenshot::15-after-approve.png": "bytes=268587",
+    "screenshot::16a-deny-confirm.png": "bytes=29235",
+    "screenshot::16-deny-extract.png": "bytes=53741",
+    "screenshot::17-queue-empty.png": "bytes=243994",
+    "screenshot::18-trace-after-resend.png": "bytes=243513",
+    "screenshot::19-dirs-open.png": "bytes=67687",
+    "screenshot::20-side-by-side.png": "bytes=339979",
+    "tokens_absent_from_evidence": "scanned_files=50 leaks=0"
+  }
+}

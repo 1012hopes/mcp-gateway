@@ -1,0 +1,130 @@
+{
+  "schema": "d5-console-state-v1",
+  "today": {
+    "date": "2027-01-01",
+    "counts": {
+      "total_calls": 27,
+      "forwarded": 8,
+      "r1_cache": 4,
+      "r2_blocks": 0,
+      "r3_blocks": 0,
+      "secret_blocks": 4,
+      "secret_filtered": 0,
+      "r5_pending": 7,
+      "r5_approved": 4,
+      "r5_denied": 3,
+      "r5_delete_denied": 0,
+      "false_positives": 0,
+      "gateway_off": 0
+    },
+    "total": 27,
+    "forwarded": 8,
+    "cache": 4,
+    "blocked": 7,
+    "pending_live": 0,
+    "fp": 0
+  },
+  "governance": {
+    "mode": "enforce",
+    "rule_hits": {
+      "R1": 1,
+      "R2": 0,
+      "R3": 0
+    },
+    "action_counts": {
+      "forward": 1,
+      "cache": 1,
+      "block": 0
+    },
+    "r3": {
+      "minute_calls": 2,
+      "max_minute": 120,
+      "hour_calls": 2,
+      "max_hour": 1800
+    }
+  },
+  "approvals": {
+    "counts": {
+      "pending": 0,
+      "approved": 0,
+      "denied": 3,
+      "consumed": 6,
+      "expired": 3,
+      "total": 12
+    },
+    "raw_counts": {
+      "pending": 0,
+      "approved": 0,
+      "denied": 3,
+      "consumed": 6,
+      "expired": 3,
+      "total": 12
+    },
+    "pending": []
+  },
+  "traces": {
+    "counts": {
+      "all": 63,
+      "forward": 19,
+      "cache": 5,
+      "block": 14,
+      "approval": 25
+    },
+    "row_count": 63
+  },
+  "side": {
+    "chain": {
+      "ok": true,
+      "label": "11:23 校验通过 · 链完整",
+      "checked_at": "2027-01-01T11:23:54+08:00",
+      "proxy_records": 7,
+      "chain_records": 37,
+      "proxy_file": "proxy-20270101T032329Z-14766ddd.jsonl",
+      "chain_file": "r5-approval-chain.jsonl",
+      "error": null
+    },
+    "latency": {
+      "p50_ms": 219.0,
+      "samples": 13
+    },
+    "tools": {
+      "exposed_total": 18,
+      "read_only": 10,
+      "write_tiered": 8
+    },
+    "upstreams": [
+      {
+        "name": "fs",
+        "server": "@modelcontextprotocol/server-filesystem@2.6.0",
+        "connected": true
+      }
+    ],
+    "allowed_dirs": [
+      {
+        "path": "E:\\mcp-gateway\\var\\d1-proxy-allowed",
+        "label": "测试目录",
+        "test": true
+      },
+      {
+        "path": "E:\\mcp-gateway",
+        "label": "读写（写需审批）",
+        "test": false
+      },
+      {
+        "path": "E:\\Career Coaching",
+        "label": "读写（写需审批）",
+        "test": false
+      }
+    ],
+    "system": {
+      "delete_default": "默认拒绝",
+      "autostart": "未注册（任务 MCPGatewayDaily，手动启动）",
+      "trace_rel": "traces/d1-proxy/"
+    },
+    "tiers": {
+      "read": "放行",
+      "write": "需批准",
+      "delete": "拒绝"
+    }
+  }
+}

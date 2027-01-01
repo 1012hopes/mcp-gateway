@@ -1,0 +1,9 @@
+正在重启 MCP Gateway...
+MCP Gateway 已停止（PID 35332, 30288），端口 127.0.0.1:8765 已释放。
+MCP Gateway 已启动
+  PID: 31704 (listener 17824) | 地址: http://127.0.0.1:8765/mcp
+  配置: E:\mcp-gateway\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d1-proxy-allowed, E:\mcp-gateway, E:\Career Coaching
+  令牌: 沿用已有持久令牌 E:\mcp-gateway\.d1-probe-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 同令牌继续可用，无需重建。
+  日志目录: E:\mcp-gateway\var\mcpctl\logs

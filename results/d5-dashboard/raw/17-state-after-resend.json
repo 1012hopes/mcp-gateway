@@ -1,0 +1,167 @@
+{
+  "schema": "d5-console-state-v1",
+  "today": {
+    "date": "2027-01-01",
+    "counts": {
+      "total_calls": 26,
+      "forwarded": 8,
+      "r1_cache": 4,
+      "r2_blocks": 0,
+      "r3_blocks": 0,
+      "secret_blocks": 4,
+      "secret_filtered": 0,
+      "r5_pending": 7,
+      "r5_approved": 4,
+      "r5_denied": 2,
+      "r5_delete_denied": 0,
+      "false_positives": 0,
+      "gateway_off": 0
+    },
+    "total": 26,
+    "forwarded": 8,
+    "cache": 4,
+    "blocked": 6,
+    "pending_live": 1,
+    "fp": 0
+  },
+  "governance": {
+    "mode": "enforce",
+    "rule_hits": {
+      "R1": 1,
+      "R2": 0,
+      "R3": 0
+    },
+    "action_counts": {
+      "forward": 1,
+      "cache": 1,
+      "block": 0
+    },
+    "r3": {
+      "minute_calls": 2,
+      "max_minute": 120,
+      "hour_calls": 2,
+      "max_hour": 1800
+    }
+  },
+  "approvals": {
+    "counts": {
+      "pending": 1,
+      "approved": 0,
+      "denied": 2,
+      "consumed": 6,
+      "expired": 3,
+      "total": 12
+    },
+    "raw_counts": {
+      "pending": 1,
+      "approved": 0,
+      "denied": 2,
+      "consumed": 6,
+      "expired": 3,
+      "total": 12
+    },
+    "pending": [
+      {
+        "approval_id": "apr-94e857ae36",
+        "tool": "fs.write_file",
+        "tier": "medium",
+        "tier_label": "中风险",
+        "path": "E:\\mcp-gateway\\var\\d5-console\\write-probe\\d5-console-b.txt",
+        "summary_line": "path=E:\\mcp-gateway\\var\\d5-console\\write-probe\\d5-console-b.txt | content_len=35 | content_sha256=f2827bdcdb4bfc07",
+        "facts": [
+          [
+            "内容长度",
+            "35 字节"
+          ],
+          [
+            "content_sha256",
+            "f2827bdc…6543"
+          ],
+          [
+            "args_hash",
+            "aa148582…767b"
+          ]
+        ],
+        "why": "新建/覆盖写文件会改动磁盘内容，确认内容无误再放行",
+        "args_hash": "aa148582aa35dc3918fe039b6b330a236252510d3824cd0e584ee571d7fb767b",
+        "expires_in_s": 294.0,
+        "ttl_s": 300.0,
+        "client": "豆包连接器 · 本机回环",
+        "preview_available": true,
+        "preview": {
+          "kind": "text",
+          "label": "写入内容",
+          "text_length": 35,
+          "text_sha256": "f2827bdcdb4bfc070d00f4d20ab45043367b1983c53df80d5563736838156543",
+          "truncated": false,
+          "total_chars": 35
+        }
+      }
+    ]
+  },
+  "traces": {
+    "counts": {
+      "all": 61,
+      "forward": 19,
+      "cache": 5,
+      "block": 13,
+      "approval": 24
+    },
+    "row_count": 61
+  },
+  "side": {
+    "chain": {
+      "ok": true,
+      "label": "11:23 校验通过 · 链完整",
+      "checked_at": "2027-01-01T11:23:50+08:00",
+      "proxy_records": 6,
+      "chain_records": 35,
+      "proxy_file": "proxy-20270101T032329Z-14766ddd.jsonl",
+      "chain_file": "r5-approval-chain.jsonl",
+      "error": null
+    },
+    "latency": {
+      "p50_ms": 219.0,
+      "samples": 13
+    },
+    "tools": {
+      "exposed_total": 18,
+      "read_only": 10,
+      "write_tiered": 8
+    },
+    "upstreams": [
+      {
+        "name": "fs",
+        "server": "@modelcontextprotocol/server-filesystem@2.6.0",
+        "connected": true
+      }
+    ],
+    "allowed_dirs": [
+      {
+        "path": "E:\\mcp-gateway\\var\\d1-proxy-allowed",
+        "label": "测试目录",
+        "test": true
+      },
+      {
+        "path": "E:\\mcp-gateway",
+        "label": "读写（写需审批）",
+        "test": false
+      },
+      {
+        "path": "E:\\Career Coaching",
+        "label": "读写（写需审批）",
+        "test": false
+      }
+    ],
+    "system": {
+      "delete_default": "默认拒绝",
+      "autostart": "未注册（任务 MCPGatewayDaily，手动启动）",
+      "trace_rel": "traces/d1-proxy/"
+    },
+    "tiers": {
+      "read": "放行",
+      "write": "需批准",
+      "delete": "拒绝"
+    }
+  }
+}

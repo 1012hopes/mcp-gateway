@@ -56,7 +56,7 @@ from .proxy import (
 )
 from .secret_guard import default_secret_guard_document
 from .trace.verify import verify_path
-from .write_governance import WriteGovernanceEngine, format_summary_line
+from .write_governance import WriteGovernanceEngine, format_summary_line, preview_root_for
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "config" / "local.d1-proxy.json"
@@ -1213,7 +1213,12 @@ def _load_cfg_or_error(args: argparse.Namespace) -> Tuple[Optional[Any], int]:
 
 def _build_write_engine(cfg: Any, trace_dir: Path) -> WriteGovernanceEngine:
     r5 = cfg.governance.r5
-    return WriteGovernanceEngine(r5, mode=cfg.governance.mode, trace_dir=trace_dir)
+    return WriteGovernanceEngine(
+        r5,
+        mode=cfg.governance.mode,
+        trace_dir=trace_dir,
+        preview_dir=preview_root_for(trace_dir),
+    )
 
 
 def _print_pending(payload: Dict[str, Any], as_json: bool = False) -> int:
@@ -1668,6 +1673,12 @@ def cmd_autostart_run(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 
+def cmd_console(args: argparse.Namespace) -> int:
+    from .console import run_console
+
+    return run_console(args)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mcpctl",
@@ -1702,6 +1713,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("status", help="一屏查看运行/模式/规则命中/待审批/允许目录/轨迹校验")
     p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser(
+        "console", help="启动本机控制台（仅 127.0.0.1；实时状态 / 审批队列 / 轨迹 / 按日计数）"
+    )
+    p.add_argument(
+        "--console-port",
+        "--port",
+        dest="console_port",
+        type=int,
+        default=8766,
+        help="控制台监听端口（默认 8766；始终只绑定 127.0.0.1）",
+    )
+    p.add_argument("--no-open", action="store_true", help="不自动打开系统默认浏览器")
+    p.set_defaults(func=cmd_console)
 
     p = sub.add_parser("list", help="列出待审批与已批准待重发的写调用")
     p.add_argument("--json", action="store_true")

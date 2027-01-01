@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-01",
+  "daily": {
+    "total_calls": {
+      "console": 27,
+      "status": 27
+    },
+    "forwarded": {
+      "console": 8,
+      "status": 8
+    },
+    "r1_cache": {
+      "console": 4,
+      "status": 4
+    },
+    "r2_blocks": {
+      "console": 0,
+      "status": 0
+    },
+    "r3_blocks": {
+      "console": 0,
+      "status": 0
+    },
+    "secret_blocks": {
+      "console": 4,
+      "status": 4
+    },
+    "secret_filtered": {
+      "console": 0,
+      "status": 0
+    },
+    "r5_pending": {
+      "console": 7,
+      "status": 7
+    },
+    "r5_approved": {
+      "console": 4,
+      "status": 4
+    },
+    "r5_denied": {
+      "console": 3,
+      "status": 3
+    },
+    "r5_delete_denied": {
+      "console": 0,
+      "status": 0
+    },
+    "false_positives": {
+      "console": 0,
+      "status": 0
+    },
+    "gateway_off": {
+      "console": 0,
+      "status": 0
+    }
+  },
+  "queue": {
+    "pending": {
+      "console": 0,
+      "status": 0
+    },
+    "approved": {
+      "console": 0,
+      "status": 0
+    },
+    "denied": {
+      "console": 3,
+      "status": 3
+    },
+    "consumed": {
+      "console": 6,
+      "status": 6
+    },
+    "expired": {
+      "console": 3,
+      "status": 3
+    },
+    "total": {
+      "console": 12,
+      "status": 12
+    }
+  },
+  "all_daily_match": true,
+  "all_queue_match": true
+}

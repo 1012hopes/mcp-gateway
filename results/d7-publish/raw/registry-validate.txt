@@ -1,0 +1,25 @@
+$ mcp-publisher validate server.json --offline   # before shortening description
+❌ Validation failed with 1 issue(s):
+
+1. [error] description (schema)
+   length must be <= 100, but got 129
+   Reference: https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json#/definitions/ServerDetail/properties/description/maxLength from: [#/definitions/ServerDetail]/properties/description/maxLength
+
+Error: validation failed
+
+$ mcp-publisher validate server.json --offline   # after shortening description to 97 chars
+✅ server.json is valid
+
+$ mcp-publisher validate server.json
+Validating against https://registry.modelcontextprotocol.io...
+✅ server.json is valid
+
+$ mcp-publisher validate server.json --online
+Validating against https://registry.modelcontextprotocol.io...
+❌ Validation failed with 1 issue(s):
+
+1. [error] packages[0] (online)
+   PyPI package 'mcp-gateway-cli' ownership validation failed. The server name 'io.github.1012hopes/mcp-gateway' must appear as 'mcp-name: io.github.1012hopes/mcp-gateway' in the package README
+   Reference: package_ownership_failed
+
+Error: validation failed

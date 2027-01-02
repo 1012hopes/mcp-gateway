@@ -1,0 +1,38 @@
+$ C:\Users\k'k\.local\bin\uvx.exe --from mcp-gateway-cli mcp-gateway --port 18865 setup --yes --no-env-write --no-open --console-port 18866
+# cwd=E:\mcp-gateway\var\d7-publish\cleanroom\project
+# env: USERPROFILE/HOME/APPDATA/LOCALAPPDATA=<clean room home>, MCP_GATEWAY_HOME=<clean room data>, UV_CACHE_DIR=<clean cache>, UV_DEFAULT_INDEX=https://pypi.org/simple
+# elapsed=51.81s rc=0
+--- stdout ---
+MCP Gateway 本地配置向导
+目标配置文件: E:\mcp-gateway\var\d7-publish\cleanroom\data\config\local.d1-proxy.json
+已生成本地配置: E:\mcp-gateway\var\d7-publish\cleanroom\data\config\local.d1-proxy.json
+  允许目录: E:\mcp-gateway\var\d7-publish\cleanroom\project
+  治理模式: enforce
+  写分级: 默认（低风险 allow / 中风险 confirm / 高风险 deny）
+MCP Gateway 已启动
+  PID: 21724 (listener 9164) | 地址: http://127.0.0.1:18865/mcp
+  配置: E:\mcp-gateway\var\d7-publish\cleanroom\data\config\local.d1-proxy.json | 治理模式: enforce
+  允许目录: E:\mcp-gateway\var\d7-publish\cleanroom\project
+  令牌: 首次生成并保存到 E:\mcp-gateway\var\d7-publish\cleanroom\data\.d1-probe-token（权限: 已收紧（仅当前用户，1 条 ACE）；重启不换）
+  豆包连接器: 只需创建一次（URL + Authorization: Bearer <令牌>），以后重启无需重建。
+  复制到剪贴板: Set-Clipboard -Value "Bearer $((Get-Content -Raw 'E:\mcp-gateway\var\d7-publish\cleanroom\data\.d1-probe-token').Trim())"
+  日志目录: E:\mcp-gateway\var\d7-publish\cleanroom\data\var\mcpctl\logs
+客户端配置:
+  豆包: 已检测到安装，但没有本地 MCP 配置文件（需在豆包界面新建连接器）:
+    URL: http://127.0.0.1:18865/mcp | 传输: Streamable HTTP
+    Header: Authorization: Bearer <token>（令牌不显示，先复制到剪贴板）
+    复制令牌: Set-Clipboard -Value "Bearer $((Get-Content -Raw -LiteralPath 'E:\mcp-gateway\var\d7-publish\cleanroom\data\.d1-probe-token').Trim())"
+  Codex: 已更新 E:\mcp-gateway\var\d7-publish\cleanroom\home\.codex\config.toml；写前备份: E:\mcp-gateway\var\d7-publish\cleanroom\home\.codex\config.toml.mcp-gateway.bak-20270102-192544
+    环境变量 MCP_GATEWAY_TOKEN: 按 --no-env-write 跳过；可手动设置: $env:MCP_GATEWAY_TOKEN = (Get-Content -Raw -LiteralPath 'E:\mcp-gateway\var\d7-publish\cleanroom\data\.d1-probe-token').Trim()
+  Cursor: 已更新 E:\mcp-gateway\var\d7-publish\cleanroom\home\.cursor\mcp.json；写前备份: E:\mcp-gateway\var\d7-publish\cleanroom\home\.cursor\mcp.json.mcp-gateway.bak-20270102-192544
+  Claude Code: 已更新 E:\mcp-gateway\var\d7-publish\cleanroom\home\.claude.json；写前备份: E:\mcp-gateway\var\d7-publish\cleanroom\home\.claude.json.mcp-gateway.bak-20270102-192544
+控制台: http://127.0.0.1:18866/（后台运行；mcp-gateway uninstall 会一并停止）
+运行自检（连通性 + 读文件）...
+  [OK] unauthenticated_401: HTTP 401
+  [OK] mcp_tools_list: 18 tools
+  [OK] read_file_roundtrip: 读取 .mcp-gateway-selftest-24ba27ca.txt 内容匹配
+自检结果: 全部通过
+完成：网关已启动，控制台在本机 127.0.0.1。写操作会先进入待审批，本机执行 mcp-gateway approve <approval_id> 后由客户端原样重发才会执行。
+
+--- stderr ---
+

@@ -1,0 +1,76 @@
+{
+  "started_at": "2027-01-02T19:23:21+08:00",
+  "uvx": "C:\\Users\\k'k\\.local\\bin\\uvx.exe",
+  "ports": {
+    "proxy": 18865,
+    "console": 18866
+  },
+  "version": {
+    "rc": 0,
+    "elapsed_s": 98.09,
+    "output": "mcp-gateway 0.1.0 (gateway 0.11.0)"
+  },
+  "checks": {
+    "version_rc0": true,
+    "version_is_0_1_0": true,
+    "setup_rc0": true,
+    "setup_selfcheck_all_pass": true,
+    "setup_proxy_port_open": true,
+    "setup_console_port_open": true,
+    "setup_config_written": true,
+    "setup_token_file_created": true,
+    "setup_token_not_printed": true,
+    "setup_allowed_dir_is_project": true,
+    "setup_codex_entry_written": true,
+    "setup_cursor_entry_written": true,
+    "setup_claude_entry_written": true,
+    "setup_console_url_printed": true,
+    "start_rc0": true,
+    "start_reports_running": true,
+    "start_proxy_port_open": true,
+    "status_rc0": true,
+    "alias_entrypoint_rc0": true,
+    "cleanup_proxy_port_closed": true,
+    "cleanup_console_port_closed": true
+  },
+  "setup": {
+    "rc": 0,
+    "elapsed_s": 51.81,
+    "selfcheck_pass": true,
+    "token_length": 43,
+    "proxy_port_open": true,
+    "console_port_open": true,
+    "allowed_dirs": [
+      "E:\\mcp-gateway\\var\\d7-publish\\cleanroom\\project"
+    ],
+    "clients_written": {
+      "codex": true,
+      "cursor": true,
+      "claude": true
+    }
+  },
+  "start": {
+    "rc": 0,
+    "elapsed_s": 3.08,
+    "output_tail": "MCP Gateway 已在运行（幂等：不重复启动）。\n  PID: 21724 | 地址: http://127.0.0.1:18865/mcp\n  启动时间: 2027-01-02T19:25:44+08:00\n  令牌文件: E:\\mcp-gateway\\var\\d7-publish\\cleanroom\\data\\.d1-probe-token（持久化，重启不换）",
+    "proxy_port_open": true
+  },
+  "status": {
+    "rc": 0,
+    "elapsed_s": 3.16,
+    "output_head": "MCP Gateway 日常状态（D4）\n运行状态: 运行中（mcpctl 托管） | pid=21724 listen_pid=9164 | 地址 http://127.0.0.1:18865/mcp | 启动于 2027-01-02T19:25:44+08:00\n          健康检查: 通过（端口可连）\n配置: E:\\mcp-gateway\\var\\d7-publish\\cleanroom\\data\\config\\local.d1-proxy.json | 治理模式: enforce | 规则: R1=on, R2=on, R3=on, R5=on\n允许目录: E:\\mcp-gateway\\var\\d7-publish\\cleanroom\\project\n密钥保护: 开启（26 条模式）| 默认拒绝读取、写入、搜索命中与列表展示（转发上游前拦截）\n令牌: 持久化文件 E:\\mcp-gateway\\var\\d7-publish\\cleanroom\\data\\.d1-probe-token | 存在 | 权限: 已收紧（仅当前用户，1 条 ACE） | 修改时间: 2027-01-02T19:25:03+08:00（重启复用不换，值不显示）\n规则命中: R1=0 R2=0 R3=0 | 动作计数: forward=1 cache=0 block=0 | 快照: 2027-01-02T19:25:50+08:00 (enforce)"
+  },
+  "alias_entrypoint": {
+    "cmd": "uvx --from mcp-gateway-cli mcp-gateway-cli start",
+    "rc": 0,
+    "elapsed_s": 3.17,
+    "ok": true
+  },
+  "uninstall": {
+    "rc": 0,
+    "elapsed_s": 9.04
+  },
+  "passed": 21,
+  "failed": [],
+  "finished_at": "2027-01-02T19:26:10+08:00"
+}

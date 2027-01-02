@@ -1,0 +1,16 @@
+$ mcp-publisher login github
+Logging in with github...
+To authenticate, please:
+1. Go to: https://github.com/login/device
+2. Enter code: <one-time code>
+3. Authorize this application
+Waiting for authorization...
+Successfully authenticated!
+✓ Successfully logged in
+
+$ mcp-publisher publish server.json
+Publishing io.github.1012hopes/mcp-gateway@0.1.0 to https://registry.modelcontextprotocol.io...
+Error: publish failed: server returned status 400: Failed to publish server
+  packages[0]: PyPI package 'mcp-gateway-cli' ownership validation failed. The server name 'io.github.1012hopes/mcp-gateway' must appear as 'mcp-name: io.github.1012hopes/mcp-gateway' in the package README
+   registry validation failed for package 0 (mcp-gateway-cli): PyPI package 'mcp-gateway-cli' ownership validation failed. The server name 'io.github.1012hopes/mcp-gateway' must appear as 'mcp-name: io.github.1012hopes/mcp-gateway' in the package README
+exit code: 1

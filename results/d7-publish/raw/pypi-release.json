@@ -1,0 +1,32 @@
+{
+  "checked_at": "2027-01-02T19:37:11+08:00",
+  "name": "mcp-gateway-cli",
+  "version": "0.1.0",
+  "summary": "Local MCP governance gateway: stop rules, write approvals, auditable hash-chain traces",
+  "requires_python": ">=3.11",
+  "license": "MIT",
+  "project_urls": {
+    "Homepage": "https://github.com/1012hopes/mcp-gateway",
+    "Issues": "https://github.com/1012hopes/mcp-gateway/issues",
+    "Repository": "https://github.com/1012hopes/mcp-gateway"
+  },
+  "releases": [
+    "0.1.0"
+  ],
+  "files": [
+    {
+      "filename": "mcp_gateway_cli-0.1.0-py3-none-any.whl",
+      "size": 308137,
+      "sha256": "37674d12797672e8d8e1eab60c20248aa45602cd103c811db896eaac76b0d283",
+      "upload_time": "2027-01-02T11:21:28.605381Z",
+      "url": "https://files.pythonhosted.org/packages/45/d9/ddb3cdb8b0579b93b8e2749ab44a4a323078413695ce1f1638b75a7028c4/mcp_gateway_cli-0.1.0-py3-none-any.whl"
+    },
+    {
+      "filename": "mcp_gateway_cli-0.1.0.tar.gz",
+      "size": 308878,
+      "sha256": "ef22cad9d4a8fc8904413c200f949da1c100985d44529e8a843bfd6381f0d4bd",
+      "upload_time": "2027-01-02T11:21:33.623828Z",
+      "url": "https://files.pythonhosted.org/packages/d5/c2/97d799df389fd6278be9821b86b455e72a71a71969849df0a6ba51ab1e58/mcp_gateway_cli-0.1.0.tar.gz"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+$ C:\Users\k'k\.local\bin\uvx.exe --from mcp-gateway-cli mcp-gateway --port 18865 --version
+# cwd=E:\mcp-gateway\var\d7-publish\cleanroom\project
+# env: USERPROFILE/HOME/APPDATA/LOCALAPPDATA=<clean room home>, MCP_GATEWAY_HOME=<clean room data>, UV_CACHE_DIR=<clean cache>, UV_DEFAULT_INDEX=https://pypi.org/simple
+# elapsed=98.09s rc=0
+--- stdout ---
+mcp-gateway 0.1.0 (gateway 0.11.0)
+
+--- stderr ---
+Downloading pywin32 (6.6MiB)
+Downloading cryptography (3.8MiB)
+Downloading pydantic-core (2.2MiB)
+ Downloaded pydantic-core
+ Downloaded cryptography
+ Downloaded pywin32
+Installed 30 packages in 815ms
+

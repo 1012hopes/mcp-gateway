@@ -1,5 +1,9 @@
 # mcp-gateway
 
+<!-- mcp-name: io.github.1012hopes/mcp-gateway -->
+
+[![PyPI](https://img.shields.io/pypi/v/mcp-gateway-cli.svg)](https://pypi.org/project/mcp-gateway-cli/)
+
 **本地 MCP 治理网关**：坐在 Agent 与 MCP server 之间，治理危险动作（写操作分级审批、密钥文件拦截、确定性判停）并留下可校验的审计轨迹。**它管的是「动作」与「审计」，不检测恶意意图**（不做提示词注入 / 越狱 / 内容安全 / 恶意软件检测，也不做语义风控）。
 
 ## 快速开始（两条命令）
@@ -11,7 +15,7 @@ uvx --from mcp-gateway-cli mcp-gateway setup   # ① 向导：选允许目录（
 uvx --from mcp-gateway-cli mcp-gateway start   # ② 确保网关在跑（幂等；setup 完成后通常已在运行）
 ```
 
-> 分发名暂定 `mcp-gateway-cli`（PyPI 的 `mcp-gateway` 已被其他项目占用，发布前待确认）；安装后的命令始终是 `mcp-gateway`。也可以 `uv tool install mcp-gateway-cli` 固定命令，之后直接用 `mcp-gateway setup` / `mcp-gateway status`。`setup` 不会覆盖已有配置，重复运行不会重复添加客户端条目。
+> 分发名 `mcp-gateway-cli`（PyPI 的 `mcp-gateway` 已被其他项目占用）；安装后的命令始终是 `mcp-gateway`。也可以 `uv tool install mcp-gateway-cli` 固定命令，之后直接用 `mcp-gateway setup` / `mcp-gateway status`。`setup` 不会覆盖已有配置，重复运行不会重复添加客户端条目。
 
 ![MCP Gateway 控制台（干净环境 setup 后）](docs/images/console-quickstart.png)
 

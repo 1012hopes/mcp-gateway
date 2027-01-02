@@ -1,8 +1,8 @@
 [project]
 # PyPI distribution name: `mcp-gateway` is already taken by an unrelated
-# project (PyPI v1.2.1). `mcp-gateway-cli` was verified available on
-# 2027-01-01 and is the provisional name pending maintainer confirmation;
-# the installed command is always `mcp-gateway` regardless of this field.
+# project (PyPI v1.2.1). `mcp-gateway-cli` is the confirmed distribution name
+# (first published 2027-01-02); the installed command is always `mcp-gateway`
+# regardless of this field.
 name = "mcp-gateway-cli"
 dynamic = ["version"]
 description = "Local MCP governance gateway: stop rules, write approvals, auditable hash-chain traces"

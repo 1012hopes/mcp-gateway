@@ -91,7 +91,7 @@ class PackagingMetadataTests(unittest.TestCase):
             self.assertIn(command, parser._subparsers._group_actions[0].choices)
         proc = _run_cli(["--version"])
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertIn("mcp-gateway 0.1.0", proc.stdout)
+        self.assertIn(f"mcp-gateway {GATEWAY_PACKAGE_VERSION}", proc.stdout)
 
     def test_uninstall_and_setup_flags_parse(self) -> None:
         args = ctl.build_parser().parse_args(

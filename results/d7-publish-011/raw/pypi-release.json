@@ -1,0 +1,27 @@
+{
+  "checked_at": "2027-01-02T20:23:09+08:00",
+  "name": "mcp-gateway-cli",
+  "version": "0.1.1",
+  "releases": [
+    "0.1.0",
+    "0.1.1"
+  ],
+  "description_has_mcp_name": true,
+  "description_has_provisional_wording": false,
+  "files": [
+    {
+      "filename": "mcp_gateway_cli-0.1.1-py3-none-any.whl",
+      "size": 308189,
+      "sha256": "7a00016c5a568c429b591a97778842d7e580fa8cacc306aaa0c7052e401f0af8",
+      "upload_time": "2027-01-02T12:19:48.803183Z",
+      "url": "https://files.pythonhosted.org/packages/f8/80/d43e254582718d87128cb945b4d0e84e310c21cfd9eb7405012a5b318f3f/mcp_gateway_cli-0.1.1-py3-none-any.whl"
+    },
+    {
+      "filename": "mcp_gateway_cli-0.1.1.tar.gz",
+      "size": 308967,
+      "sha256": "81f4329b67edeff18d9d772a9039d0b545c992d8f1a76532705f3be146dd235e",
+      "upload_time": "2027-01-02T12:19:52.590376Z",
+      "url": "https://files.pythonhosted.org/packages/fd/48/0fe04989b534ed784ee87a48835eeeff28ceafb727156a454614ecd01514/mcp_gateway_cli-0.1.1.tar.gz"
+    }
+  ]
+}

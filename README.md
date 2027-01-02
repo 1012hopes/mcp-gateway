@@ -40,9 +40,11 @@ uvx --from mcp-gateway-cli mcp-gateway start   # ② 确保网关在跑（幂等
 | Codex CLI | `setup` 写 `~/.codex/config.toml`，令牌经 `MCP_GATEWAY_TOKEN` | D7 干净环境：真实 Codex app-server 按写入配置完成读 / 写审批 / 删除拒绝 |
 | Cursor | `setup` 写 `~/.cursor/mcp.json` | D7 干净环境：按写入配置完成同样流程 |
 | Claude Code | `setup` 写 `~/.claude.json` | D7 干净环境：按写入配置完成同样流程 |
-| Windows 10/11 | 完整支持（含任务计划自启 `mcp-gateway autostart`） | 本地实跑 + clean-room 证据 `results/d7-distribution/` |
+| Windows 10/11 | 完整支持（含任务计划自启 `mcp-gateway autostart`） | 本地实跑 + clean-room 证据 `results/d7-distribution/`；PyPI 0.1.1 干净环境 `uvx` 冒烟 21/21（`results/d7-publish-011/raw/smoke-summary.json`） |
 | Linux / macOS | 服务、向导、客户端写入按同一代码路径实现；Linux 跑 CI 单测 | 未做真机端到端验证；开机自启仅 Windows |
 | Python / Node | Python ≥ 3.11（3.12.1 验证）；Node.js 运行 `npx -y @modelcontextprotocol/server-filesystem@2.6.0`（首次联网下载） | 上游版本固定 2.6.0 |
+
+官方 MCP Registry 条目 `io.github.1012hopes/mcp-gateway@0.1.1` 已按 `streamable-http` 形态发布（状态查询：https://registry.modelcontextprotocol.io/v0/servers?search=io.github.1012hopes/mcp-gateway ；证据 `results/d7-publish-011/raw/registry-get.json`）。
 
 **能力边界（如实）**
 

@@ -1,0 +1,7 @@
+Publishing io.github.1012hopes/mcp-gateway@0.1.1 to https://registry.modelcontextprotocol.io...
+1. [inconclusive] repository.url (online)
+   Repository check deferred. Retry later.
+   Reference: probe-busy
+
+✓ Successfully published
+✓ Server io.github.1012hopes/mcp-gateway version 0.1.1

@@ -1,0 +1,10 @@
+$ C:\Users\k'k\.local\bin\uvx.exe --from mcp-gateway-cli mcp-gateway-cli --port 18865 start
+# elapsed=2.41s rc=0
+--- stdout ---
+MCP Gateway 已在运行（幂等：不重复启动）。
+  PID: 8688 | 地址: http://127.0.0.1:18865/mcp
+  启动时间: 2027-01-02T20:27:33+08:00
+  令牌文件: E:\mcp-gateway\var\d7-publish-011\cleanroom\data\.d1-probe-token（持久化，重启不换）
+
+--- stderr ---
+
